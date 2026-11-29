@@ -241,10 +241,24 @@
   .ae-srcitem li.hit { background: var(--tint); font-weight: 600; border-radius: 6px; }
   .ae-term { font-weight: 600; margin: 8px 0 0; }
   .ae-term small { display: block; font-weight: 400; font-size: 12px; color: var(--sub); }
-  table.ae-ref td { font-size: 13px; line-height: 1.5; overflow-wrap: anywhere; }
+  table.ae-ref td { font-size: 13px; line-height: 1.5; overflow-wrap: break-word; }
   table.tier.ae-ref td:first-child { text-align: center; }
   table.ae-ref td.na { color: #C8C0CF; }
   table.ae-ref small.ae-en { display: block; color: var(--sub); font-size: 11px; margin-top: 3px; }
+  .tbl3.ae-in { grid-template-columns: 4.6em repeat(3, minmax(0, 1fr)); }
+  .tbl3.ae-in .rh[hidden], .tbl3.ae-in [hidden] { display: none; }
+  #ae-base h3 small { font-weight: 400; font-size: 12px; color: var(--sub); margin-left: 4px; }
+  table.ae-ref small.ae-f { display: block; color: var(--sub); font-size: 11px; margin-top: 2px; }
+  .ae-br { font-size: 12px; margin: 4px 0 2px; padding: 4px 8px; border-radius: 8px; background: var(--tint); }
+  .ae-calc { margin-top: 16px; border-top: 1px solid var(--line, #E6E1EA); padding-top: 10px; }
+  .ae-calc > summary { font-size: 14px; font-weight: 700; color: var(--acc); cursor: pointer; padding: 4px 0; }
+  .ae-calc > summary small { font-weight: 400; color: var(--sub); margin-left: 6px; font-size: 12px; }
+  #ae-qres { display: flex; flex-wrap: wrap; gap: 6px; margin: 2px 0 6px; }
+  #ae-qres:empty { display: none; }
+  #ae-qres button { border: 1px solid var(--acc); color: var(--acc); background: #fff; border-radius: 999px; padding: 5px 11px; font-size: 13px; text-align: left; }
+  #ae-qres button small { color: var(--sub); font-size: 11px; margin-left: 4px; }
+  #ae-qres p { font-size: 12px; color: var(--sub); margin: 0; }
+  .ae-grp { font-size: 12px; color: var(--sub); margin: 10px 0 0; }
   .ae-d { display: inline-block; font-size: 10px; font-weight: 600; color: #A0660A; background: #FFF1D6; border-radius: 999px; padding: 0 6px; margin-right: 4px; }
   .grid.heme-genes { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: end; }
   .heme-genes select { font-size: 16px; padding-inline: 8px; }
@@ -444,7 +458,7 @@
 <body>
 <header>
   <div class="hrow">
-    <h1>Medi<span>Cal</span><em>for Hematologist</em><small id="build">ver 2.05<br>最終更新 2026-11-29 20:55</small></h1>
+    <h1>Medi<span>Cal</span><em>for Hematologist</em><small id="build">ver 2.06<br>最終更新 2026-11-29 22:12</small></h1>
     <div class="hright">
       <div class="icons">
         <button class="icbtn" id="casebtn" type="button" aria-label="症例リスト">
@@ -2378,85 +2392,40 @@
         <ellipse cx="20" cy="18" rx="5" ry="2.6" transform="rotate(-28 20 18)" fill="#FFFFFF" opacity="0.85"/>
       </svg>
     </div>
-    <div class="ttl"><b>CTCAE Grade</b><small>有害事象の Grade ・ v5.0 と v6.0 を併記 ・ 検査値の自動判定 ・ 症状の Grade 表</small></div>
+    <div class="ttl"><b>CTCAE Grade</b><small>有害事象の Grade の基準表 ・ v5.0 と v6.0 を併記 ・ 検査値（血球減少・肝障害などまとめて）と症状 ・ 施設の基準値と治療前の値で数字を表示</small></div>
     <svg class="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
   </button>
   <div class="body">
     <div class="resets"><span class="rl">入力値をクリア</span><button class="reset" type="button">このツールだけ</button><button class="reset all" type="button">症例全体</button></div>
     <div class="grid">
-      <div class="f full" style="font-size:12px;color:var(--sub)">性別（Hb・ALT・Cr の基準値の初期値に使う）
-        <div class="seg">
-          <label><input type="radio" name="ae-sex" value="M" data-sync="sex"><span>男性</span></label>
-          <label><input type="radio" name="ae-sex" value="F" data-sync="sex"><span>女性</span></label>
-        </div>
-      </div>
+      <label class="f full">項目を探す<input type="search" id="ae-q" data-nosave="1" placeholder="例：好中球・肝・GOT・低K・しびれ" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="search"></label>
     </div>
-    <h3>血球</h3>
-    <div class="tbl3 ae-c2">
-      <span></span><span class="th">現在</span><span class="th">基準下限</span>
-      <span class="rh">好中球<small>/μL</small></span><input type="number" inputmode="numeric" id="ae-neu" data-sync="neu" aria-label="好中球 現在"><input type="number" inputmode="numeric" id="ae-neul" placeholder="施設値" aria-label="好中球 基準下限">
-      <span class="rh">血小板<small>/μL</small></span><input type="number" inputmode="numeric" id="ae-plt" data-sync="plt" placeholder="例 80000" aria-label="血小板 現在"><input type="number" inputmode="numeric" id="ae-pltl" value="158000" aria-label="血小板 基準下限">
-      <span class="rh">Hb<small>g/dL</small></span><input type="number" inputmode="decimal" id="ae-hb" data-sync="hb" aria-label="Hb 現在"><input type="number" inputmode="decimal" id="ae-hbl" data-auto="1" placeholder="性別で自動" aria-label="Hb 基準下限">
-      <span class="rh">白血球<small>/μL</small></span><input type="number" inputmode="numeric" id="ae-wbc" data-sync="wbc" aria-label="白血球 現在"><input type="number" inputmode="numeric" id="ae-wbcl" value="3300" aria-label="白血球 基準下限">
-      <span class="rh">リンパ球<small>/μL</small></span><input type="number" inputmode="numeric" id="ae-alc" data-sync="alc" aria-label="リンパ球 現在"><input type="number" inputmode="numeric" id="ae-lyml" placeholder="施設値" aria-label="リンパ球 基準下限">
-    </div>
-    <div class="checks sub">
-      <label class="chk"><input type="checkbox" id="ae-txrbc"><span>赤血球輸血の適応あり（貧血を Grade 3 以上に）</span></label>
-      <label class="chk"><input type="checkbox" id="ae-txplt"><span>血小板輸血の適応あり（v6.0 の血小板減少症を Grade 3 以上に）</span></label>
-    </div>
-    <h3>肝・腎・凝固（治療前の値と比べる項目）</h3>
-    <div class="tbl3">
-      <span></span><span class="th">現在</span><span class="th">治療前</span><span class="th">基準上限</span>
-      <span class="rh">AST<small>U/L</small></span><input type="number" inputmode="decimal" id="ae-ast" aria-label="AST 現在"><input type="number" inputmode="decimal" id="ae-astb" aria-label="AST 治療前"><input type="number" inputmode="decimal" id="ae-astu" value="30" aria-label="AST 基準上限">
-      <span class="rh">ALT<small>U/L</small></span><input type="number" inputmode="decimal" id="ae-alt" aria-label="ALT 現在"><input type="number" inputmode="decimal" id="ae-altb" aria-label="ALT 治療前"><input type="number" inputmode="decimal" id="ae-altu" data-auto="1" placeholder="性別で自動" aria-label="ALT 基準上限">
-      <span class="rh">T-Bil<small>mg/dL</small></span><input type="number" inputmode="decimal" id="ae-bil" aria-label="総ビリルビン 現在"><input type="number" inputmode="decimal" id="ae-bilb" aria-label="総ビリルビン 治療前"><input type="number" inputmode="decimal" id="ae-bilu" value="1.5" aria-label="総ビリルビン 基準上限">
-      <span class="rh">ALP<small>U/L（IFCC）</small></span><input type="number" inputmode="decimal" id="ae-alp" aria-label="ALP 現在"><input type="number" inputmode="decimal" id="ae-alpb" aria-label="ALP 治療前"><input type="number" inputmode="decimal" id="ae-alpu" value="113" aria-label="ALP 基準上限">
-      <span class="rh">Cr<small>mg/dL</small></span><input type="number" inputmode="decimal" id="ae-cr" data-sync="cr" aria-label="Cr 現在"><input type="number" inputmode="decimal" id="ae-crb" aria-label="Cr 治療前"><input type="number" inputmode="decimal" id="ae-cru" data-auto="1" placeholder="性別で自動" aria-label="Cr 基準上限">
-      <span class="rh">Fib<small>mg/dL・下限</small></span><input type="number" inputmode="decimal" id="ae-fib" aria-label="フィブリノゲン 現在"><input type="number" inputmode="decimal" id="ae-fibb" aria-label="フィブリノゲン 治療前"><input type="number" inputmode="decimal" id="ae-fibl" placeholder="施設値" aria-label="フィブリノゲン 基準下限">
-    </div>
-    <div class="grid" style="margin-top:8px">
-      <label class="f full">Cr 基準下限 <span class="unit">mg/dL（v6.0 で治療前の値と比べるかの判断に使う）</span><input type="number" inputmode="decimal" id="ae-crl" data-auto="1" placeholder="性別で自動"></label>
-    </div>
-    <p class="ae-hint">治療前は治療開始前の直近の値（ベースライン）。空欄の項目は、治療前が正常だったものとして判定します。フィブリノゲンの右端は基準下限です。</p>
-    <h3>電解質・アルブミン</h3>
-    <div class="tbl3">
-      <span></span><span class="th">現在</span><span class="th">基準下限</span><span class="th">基準上限</span>
-      <span class="rh">Na<small>mmol/L</small></span><input type="number" inputmode="decimal" id="ae-na" aria-label="Na 現在"><input type="number" inputmode="decimal" id="ae-nal" value="138" aria-label="Na 基準下限"><input type="number" inputmode="decimal" id="ae-nau" value="145" aria-label="Na 基準上限">
-      <span class="rh">K<small>mmol/L</small></span><input type="number" inputmode="decimal" id="ae-k" aria-label="K 現在"><input type="number" inputmode="decimal" id="ae-kl" value="3.6" aria-label="K 基準下限"><input type="number" inputmode="decimal" id="ae-ku" value="4.8" aria-label="K 基準上限">
-      <span class="rh">補正Ca<small>mg/dL</small></span><input type="number" inputmode="decimal" id="ae-ca" data-sync="ca" aria-label="補正Ca 現在"><input type="number" inputmode="decimal" id="ae-cal" value="8.8" aria-label="補正Ca 基準下限"><input type="number" inputmode="decimal" id="ae-cau" value="10.1" aria-label="補正Ca 基準上限">
-      <span class="rh">Mg<small>mg/dL</small></span><input type="number" inputmode="decimal" id="ae-mg" aria-label="Mg 現在"><input type="number" inputmode="decimal" id="ae-mgl" placeholder="施設値" aria-label="Mg 基準下限"><span></span>
-      <span class="rh">Alb<small>g/dL</small></span><input type="number" inputmode="decimal" id="ae-alb" data-sync="alb" aria-label="Alb 現在"><input type="number" inputmode="decimal" id="ae-albl" value="4.1" aria-label="Alb 基準下限"><span></span>
-    </div>
-    <div class="checks sub">
-      <label class="chk"><input type="checkbox" id="ae-nasym"><span>低 Na の症状あり</span></label>
-      <label class="chk"><input type="checkbox" id="ae-ksym"><span>低 K で症状があり、補充を要する</span></label>
-      <label class="chk"><input type="checkbox" id="ae-casym"><span>Ca 異常の症状あり</span></label>
-    </div>
-    <div class="results">
-      <div class="res full txt" id="r-ae"></div>
-    </div>
-    <div id="ae-out"></div>
-    <h3>症状・所見の Grade 表</h3>
+    <div id="ae-qres"></div>
     <div class="grid">
-      <label class="f full">項目<select id="ae-sym">
-        <option value="">選んでください</option>
-        <optgroup label="全身・感染"><option value="fn">発熱性好中球減少症</option><option value="fever">発熱</option><option value="fat">疲労</option><option value="sep">敗血症</option><option value="lung">肺感染（v6.0：肺炎）</option><option value="tls">腫瘍崩壊症候群</option></optgroup>
-        <optgroup label="消化器"><option value="nau">悪心</option><option value="vom">嘔吐</option><option value="dia">下痢</option><option value="con">便秘</option><option value="muc">口腔粘膜炎</option><option value="ano">食欲不振</option></optgroup>
-        <optgroup label="神経"><option value="psn">末梢性感覚ニューロパチー</option><option value="pmn">末梢性運動ニューロパチー</option></optgroup>
-        <optgroup label="皮膚・注入"><option value="rash">斑状丘疹状皮疹</option><option value="irr">注入に伴う反応</option></optgroup>
-        <optgroup label="循環・呼吸"><option value="htn">高血圧</option><option value="vte">血栓塞栓症（v6.0：静脈血栓塞栓症）</option><option value="pneu">肺臓炎</option></optgroup>
-        <optgroup label="代謝"><option value="phos">低リン血症</option><option value="ua">高尿酸血症</option></optgroup>
-      </select></label>
+      <label class="f full">項目<select id="ae-sym"><option value="">選んでください</option></select></label>
     </div>
     <div class="checks sub">
       <label class="chk"><input type="checkbox" id="ae-en"><span>原文（英語）も表示</span></label>
     </div>
+    <div id="ae-base" hidden>
+      <h3>基準値・治療前の値<small>（入れると表の数字がその値になる）</small></h3>
+      <div class="grid" id="ae-sexrow">
+        <div class="f full" style="font-size:12px;color:var(--sub)">性別（基準値の初期値に使う）
+          <div class="seg">
+            <label><input type="radio" name="ae-sex" value="M" data-sync="sex"><span>男性</span></label>
+            <label><input type="radio" name="ae-sex" value="F" data-sync="sex"><span>女性</span></label>
+          </div>
+        </div>
+      </div>
+      <div class="tbl3 ae-in" id="ae-inrows"></div>
+      <p class="ae-hint" id="ae-basehint"></p>
+    </div>
     <div id="ae-ref"></div>
-    <p class="note">NCI CTCAE v5.0（2017年11月27日）と v6.0（2025年7月22日公開、2026年1月20日の正誤表を反映）の Excel 版（Clean Copy）から転記した。日本語は本アプリでの訳で、正式な日本語訳ではない。迷うときは原文（表の下の「原文」）を確認する。<br>
-      原文の「;」は「または」で、いずれかの条件を満たす最も高い Grade をとる。検査値だけで決まる部分を自動判定し、症状・治療・入院など臨床所見で Grade が上がる場合は表に注記する。基準下限が空欄で Grade 0 か 1 か決まらないときは「0〜1」と表示する。<br>
-      主な変更点（v6.0）：好中球数減少は区切りがずれ、同じ値で Grade が1段低くなる（1,000〜1,500 未満が Grade 1、100 未満が Grade 4）。血小板数減少は「血小板減少症」になり、Grade 3 は 1万〜5万未満・輸血の適応、Grade 4 は 1万未満。リンパ球数減少は「リンパ球減少症」になり Grade 1 のみ。AST・ALT・ビリルビン・GGT は治療前が基準上限を超える場合の倍率が変わり、ALP は Grade 1 のみ。クレアチニンで治療前の倍数を使うのは治療前が基準下限未満のときだけ。<br>
-      v5.0 の「baseline was abnormal」は、治療前が基準上限を超える場合として扱う。v6.0 の AST・ALT Grade 3 にある「up to 5 x ULN」は原文のまま表示し、判定では治療前の 2.0〜4.0 倍で区切る（治療前が 5×ULN を超えるときは注記を出す）。<br>
-      基準値の初期値は JCCLS 共用基準範囲（成人）。好中球・リンパ球・Mg・フィブリノゲンには共用基準範囲がないため空欄。施設の基準値に置き換える。</p>
+    <p class="note">NCI CTCAE v5.0（2017年11月27日）と v6.0（2025年7月22日公開、2026年1月20日の正誤表を反映）の Excel 版（Clean Copy）から転記した。日本語は本アプリでの訳で、正式な日本語訳ではない。迷うときは「原文（英語）も表示」で原文を確認する。<br>
+      表の数字は、上の欄の基準値・治療前の値を当てはめたもの（各欄の下の小さい字が元の式）。空欄の値は「ULN」「LLN」「治療前」のまま表示する。「&gt;a〜b」は a を超え b 以下、「&lt;a〜b」は a 未満 b 以上。原文の「;」は「または」で、いずれかを満たす最も高い Grade をとる。<br>
+      治療前の値で基準が変わる項目：AST・ALT・ビリルビン・ALP・GGT は治療前が基準上限を超えるとき治療前の倍率で（v5.0 の「baseline was abnormal」も基準上限超として扱う）、Cr は v5.0 では常に、v6.0 では治療前が基準下限未満のときだけ治療前の倍率も使う。フィブリノゲンは治療前が基準下限未満なら治療前からの減少率で示す。<br>
+      主な変更点（v6.0）：好中球数減少は区切りがずれ、同じ値で Grade が1段低くなる（1,000〜1,500 未満が Grade 1、100 未満が Grade 4）。血小板数減少は「血小板減少症」になり、Grade 3 は 1万〜5万未満・輸血の適応、Grade 4 は 1万未満。リンパ球数減少は「リンパ球減少症」になり Grade 1 のみ。AST・ALT・ビリルビン・GGT は治療前が基準上限を超える場合の倍率が変わり、ALP は Grade 1 のみ。<br>
+      基準値の初期値は JCCLS 共用基準範囲（成人）。好中球・リンパ球・Mg・フィブリノゲン・APTT には共用基準範囲がなく、尿酸は確認できなかったため空欄。施設の基準値に置き換える。</p>
   </div>
 </section>
 
@@ -2615,7 +2584,7 @@
 
     <h4>ツールごとのポイント</h4>
     <ul>
-      <li><b>CTCAE Grade</b> 検査値を入れると、v5.0 と v6.0 の Grade を並べて表示し、違う項目に色をつけます。肝機能・Cr・フィブリノゲンは治療前の値も入れます（空欄なら治療前は正常として判定）。基準値は JCCLS 共用基準範囲を初期値にしているので、施設の値に置き換えてください。症状（悪心・下痢・末梢神経障害など）は項目を選ぶと両版の Grade 表を表示します。</li>
+      <li><b>CTCAE Grade</b> 項目を選ぶと v5.0 と v6.0 の Grade の基準表を並べて表示し、v6.0 で変わった欄に印をつけます。「まとめて見る」の血球減少・肝障害・腎障害・電解質異常・凝固異常を選ぶと、関係する項目の表を続けて出します。項目が多いので、上の「項目を探す」に日本語・英語・略語（ANC・GOT・γ-GTP・しびれ など）を入れると候補が出ます。検査値の項目では表の上に「基準値・治療前の値」の欄が出ます。施設の基準値と治療前の値を入れると、表の ULN・LLN・治療前の倍率が実際の数値になるので、手元の検査結果と見比べてください（基準値は JCCLS 共用基準範囲が初期値。肝機能・Cr・フィブリノゲンは治療前の値で使う基準が変わり、どちらで表示しているかを表の上に書きます）。</li>
       <li><b>HCT-CI</b> 移植前の基準日までの併存症・検査値を入力します。DLco は Hb 補正後の値を優先します。肺機能検査の未入力で点数が確定しないときは範囲を表示します。検査が実施できない場合は該当欄をチェックしてください。</li>
       <li><b>CHLリスク分類</b> I〜II 期は各分類の領域数と、胸郭の最大内径・第5・6胸椎の高さの内径を分けて入力します。III〜IV 期と GHSG で進行期に該当する IIB 期は IPS を表示します。</li>
       <li><b>ATL病型分類</b> 血算・LDH・補正Ca と、ATL 病変の部位・組織で確認した部位を入力します。フローチャートで病型を判定し、該当する予後指標を表示します。組織で確認していない病変で判定したときは「組織未確認」と出るので、生検で確認してください。</li>
@@ -6231,6 +6200,9 @@ const AE_EN = {                                                  // 原文（NCI
   alt: { t5: "Alanine aminotransferase increased", t6: "Alanine aminotransferase increased", v5: [">ULN - 3.0 x ULN if baseline was normal; 1.5 - 3.0 x baseline if baseline was abnormal", ">3.0 - 5.0 x ULN if baseline was normal; >3.0 - 5.0 x baseline if baseline was abnormal", ">5.0 - 20.0 x ULN if baseline was normal; >5.0 - 20.0 x baseline if baseline was abnormal", ">20.0 x ULN if baseline was normal; >20.0 x baseline if baseline was abnormal", null], v6: [">ULN - 3.0 x ULN if baseline was normal or less than normal; 1.0 - 1.5 x baseline if baseline was >ULN", ">3.0 - 5.0 x ULN if baseline was normal or less than normal; >1.5 - 2.0 x baseline if baseline was >ULN", ">5.0 - 20.0 x ULN if baseline was normal or less than normal; >2.0 - 4.0 x baseline if baseline was >ULN up to 5 x ULN", ">20.0 x ULN if baseline was normal or less than normal; >4.0 x baseline if baseline was >ULN", null] },
   bil: { t5: "Blood bilirubin increased", t6: "Blood bilirubin increased", v5: [">ULN - 1.5 x ULN if baseline was normal; > 1.0 - 1.5 x baseline if baseline was abnormal", ">1.5 - 3.0 x ULN if baseline was normal; >1.5 - 3.0 x baseline if baseline was abnormal", ">3.0 - 10.0 x ULN if baseline was normal; >3.0 - 10.0 x baseline if baseline was abnormal", ">10.0 x ULN if baseline was normal; >10.0 x baseline if baseline was abnormal", null], v6: [">ULN - 1.5 x ULN if baseline was normal or less than normal; 1.0 - 1.5 x baseline if baseline was >ULN", ">1.5 - 3.0 x ULN if baseline was normal or less than normal; >1.5 - 2.5 x baseline if baseline was >ULN", ">3.0 - 10.0 x ULN if baseline was normal or less than normal; >2.5 - 10.0 x baseline if baseline was >ULN", ">10.0 x ULN if baseline was normal or less than normal; >10.0 x baseline if baseline was >ULN", null] },
   alp: { t5: "Alkaline phosphatase increased", t6: "Alkaline phosphatase increased", v5: [">ULN - 2.5 x ULN if baseline was normal; 2.0 - 2.5 x baseline if baseline was abnormal", ">2.5 - 5.0 x ULN if baseline was normal; >2.5 - 5.0 x baseline if baseline was abnormal", ">5.0 - 20.0 x ULN if baseline was normal; >5.0 - 20.0 x baseline if baseline was abnormal", ">20.0 x ULN if baseline was normal; >20.0 x baseline if baseline was abnormal", null], v6: [">Baseline and ULN", null, null, null, null] },
+  ggt: { t5: "GGT increased", t6: "GGT increased", v5: [">ULN - 2.5 x ULN if baseline was normal; 2.0 - 2.5 x baseline if baseline was abnormal", ">2.5 - 5.0 x ULN if baseline was normal; >2.5 - 5.0 x baseline if baseline was abnormal", ">5.0 - 20.0 x ULN if baseline was normal; >5.0 - 20.0 x baseline if baseline was abnormal", ">20.0 x ULN if baseline was normal; >20.0 x baseline if baseline was abnormal", null], v6: [">ULN - 2.5 x ULN if baseline was normal or less than normal; 1.0 - 1.5 x baseline if baseline was >ULN", ">2.5 - 5.0 x ULN if baseline was normal or less than normal; >1.5 - 3.0 x baseline if baseline was >ULN", ">5.0 - 20.0 x ULN if baseline was normal or less than normal; >3.0 - 10.0 x baseline if baseline was >ULN", ">20.0 x ULN if baseline was normal or less than normal; >10.0 x baseline if baseline was >ULN", null] },
+  inr: { t5: "INR increased", t6: "INR increased", v5: [">1.2 - 1.5; >1 - 1.5 x baseline if on anticoagulation; monitoring only indicated", ">1.5 - 2.5; >1.5 - 2.5 x baseline if on anticoagulation; dose adjustment indicated", ">2.5; >2.5 x baseline if on anticoagulation; bleeding", null, null], v6: [">1.2 - 1.5; >1 - 1.5 x baseline if on anticoagulation; monitoring only indicated", ">1.5 - 2.5; >1.5 - 2.5 x baseline if on anticoagulation; dose adjustment indicated", ">2.5; >2.5 x baseline if on anticoagulation; bleeding", null, null] },
+  aptt: { t5: "Activated partial thromboplastin time prolonged", t6: "Activated partial thromboplastin time prolonged", v5: [">ULN - 1.5 x ULN", ">1.5 - 2.5 x ULN", ">2.5 x ULN; bleeding", null, null], v6: [">ULN - 1.5 x ULN", ">1.5 - 2.5 x ULN", ">2.5 x ULN; bleeding", null, null] },
   cr: { t5: "Creatinine increased", t6: "Creatinine increased", v5: [">ULN - 1.5 x ULN", ">1.5 - 3.0 x baseline; >1.5 - 3.0 x ULN", ">3.0 x baseline; >3.0 - 6.0 x ULN", ">6.0 x ULN", null], v6: [">ULN - 1.5 x ULN", ">1.5 - 3.0 x baseline if baseline is below LLN; >1.5 - 3.0 x ULN", ">3.0 x baseline if baseline is below LLN; >3.0 - 6.0 x ULN", ">6.0 x ULN", null] },
   fib: { t5: "Fibrinogen decreased", t6: "Fibrinogen decreased", v5: ["<1.0 - 0.75 x LLN; if abnormal, <25% decrease from baseline", "<0.75 - 0.5 x LLN; if abnormal, 25 - <50% decrease from baseline", "<0.5 - 0.25 x LLN; if abnormal, 50 - <75% decrease from baseline", "<0.25 x LLN; if abnormal, 75% decrease from baseline; absolute value <50 mg/dL", null], v6: ["<1.0 - 0.75 x LLN; if abnormal, <25% decrease from baseline", "<0.75 - 0.5 x LLN; if abnormal, 25 - <50% decrease from baseline", "<0.5 - 0.25 x LLN; if abnormal, 50 - <75% decrease from baseline", "<0.25 x LLN; if abnormal, 75% decrease from baseline; absolute value <50 mg/dL", null] },
   nah: { t5: "Hypernatremia", t6: "Hypernatremia", v5: [">ULN - 150 mmol/L", ">150 - 155 mmol/L; intervention initiated", ">155 - 160 mmol/L; hospitalization indicated", ">160 mmol/L; life-threatening consequences", "Death"], v6: [">ULN - 150 mmol/L", ">150 - 155 mmol/L; intervention initiated", ">155 - 160 mmol/L; hospitalization indicated", ">160 mmol/L; life-threatening consequences", "Death"] },
@@ -6268,130 +6240,93 @@ const AE_EN = {                                                  // 原文（NCI
 // 原文の「;」は「または」。いずれかの条件を満たす最も高い Grade をとる。
 // 検査値で決まる部分だけを自動判定し、症状・処置・入院など臨床所見で上がる分は注記する。
 // Grade は { lo, hi }（判定できない幅があれば lo < hi）。null は判定に必要な値が足りないとき。
-const aeG = (lo, hi = lo) => ({ lo, hi });
-const aeTol = b => 1e-9 * Math.max(1, Math.abs(b));             // 上限の乗算で生じる浮動小数点誤差を吸収する
-const aeGt = (a, b) => a - b > aeTol(b);
-const aeLt = (a, b) => b - a > aeTol(b);
-// 値が低いほど重い項目。cuts = [G1 の上端（LLN）, G2 の上端, G3, G4]、いずれも「<」。LLN が空欄なら Grade 0〜1 の幅で返す
-function aeLow(v, cuts) {
-  for (let i = cuts.length - 1; i >= 1; i--) if (has(cuts[i]) && aeLt(v, cuts[i])) return aeG(i + 1);
-  if (!has(cuts[0])) return aeG(0, 1);
-  return aeG(aeLt(v, cuts[0]) ? 1 : 0);
-}
-// 値が高いほど重い項目。cuts = [G1 の下端（ULN）, G2 の下端, G3, G4]、いずれも「>」
-function aeHigh(v, cuts) {
-  for (let i = cuts.length - 1; i >= 1; i--) if (has(cuts[i]) && aeGt(v, cuts[i])) return aeG(i + 1);
-  if (!has(cuts[0])) return aeG(0, 1);
-  return aeG(aeGt(v, cuts[0]) ? 1 : 0);
-}
-const aeFloor = (g, min) => g && aeG(Math.max(g.lo, min), Math.max(g.hi, min));
-
-// 肝機能。治療前が基準上限以下なら ULN の倍数、超えていれば治療前の倍数で判定する
-// first：G1 の下端（v5.0 の ALT/AST は「1.5 - 3.0 x baseline」、v6.0 は「1.0 - 1.5 x baseline」で下端を含む。v5.0 のビリルビンは「> 1.0」）
-const AE_LIVER = {
-  ast: { uln: [3, 5, 20], v5: { first: 1.5, incl: true, cuts: [3, 5, 20] }, v6: { first: 1, incl: true, cuts: [1.5, 2, 4] } },
-  bil: { uln: [1.5, 3, 10], v5: { first: 1, incl: false, cuts: [1.5, 3, 10] }, v6: { first: 1, incl: true, cuts: [1.5, 2.5, 10] } },
-  alp: { uln: [2.5, 5, 20], v5: { first: 2, incl: true, cuts: [2.5, 5, 20] } },
-};
-AE_LIVER.alt = AE_LIVER.ast;
-function aeLiver(kind, ver, v, bl, uln, notes) {
-  if (!(uln > 0)) { notes.push('基準上限が未入力'); return null; }
-  const L = AE_LIVER[kind];
-  if (kind === 'alp' && ver === 'v6') {                            // v6.0 は Grade 1（>Baseline and ULN）だけ。Grade 2 以上は削除
-    if (!has(bl)) notes.push('v6.0 は治療前を上回ることも条件（空欄のため基準上限だけで判定）');
-    return aeG(aeGt(v, uln) && (!has(bl) || aeGt(v, bl)) ? 1 : 0);
-  }
-  if (!has(bl) || !aeGt(bl, uln)) {
-    if (!has(bl)) notes.push('治療前が空欄のため、治療前は正常として判定');
-    return aeHigh(v, [uln, ...L.uln.map(m => m * uln)]);
-  }
-  const R = L[ver];
-  for (let i = R.cuts.length - 1; i >= 0; i--) if (aeGt(v, R.cuts[i] * bl)) {
-    // v6.0 AST/ALT の Grade 3「>2.0 - 4.0 x baseline if baseline was >ULN up to 5 x ULN」：限定句を「治療前が 5×ULN 以下」と読むと、治療前が 5×ULN を超えるときは当てはまらない
-    if (ver === 'v6' && kind !== 'bil' && i + 2 === 3 && aeGt(bl, 5 * uln)) notes.push('治療前が基準上限の 5 倍を超える。v6.0 Grade 3 の「up to 5 x ULN」を治療前の上限と読むと Grade 3 の条件に当てはまらない（ここでは治療前の倍率だけで判定。要確認）');
-    return aeG(i + 2);
-  }
-  const atFirst = R.incl ? !aeLt(v, R.first * bl) : aeGt(v, R.first * bl);
-  if (!atFirst) notes.push(`治療前（基準上限超）からの上昇が Grade 1 の下限（治療前の ${R.first} 倍${R.incl ? '' : 'を超える'}）に届かない`);
-  return aeG(atFirst ? 1 : 0);
-}
-
-// クレアチニン。v5.0 は治療前の倍数を常に使い、v6.0 は治療前が基準下限未満のときだけ使う
-function aeCr(ver, x, notes) {
-  if (!(x.cru > 0)) { notes.push('基準上限が未入力'); return null; }
-  const u = x.cru, byUln = aeHigh(x.cr, [u, 1.5 * u, 3 * u, 6 * u]);
-  if (!has(x.crb)) { notes.push('治療前が空欄のため、基準上限の倍数だけで判定'); return byUln; }
-  const byBl = aeGt(x.cr, 3 * x.crb) ? 3 : aeGt(x.cr, 1.5 * x.crb) ? 2 : 0;
-  if (ver === 'v5') return aeG(Math.max(byUln.lo, byBl));
-  if (!has(x.crl)) {
-    if (byBl > byUln.lo) { notes.push('Cr 基準下限が未入力（治療前が基準下限未満なら治療前の倍数でも判定）'); return aeG(byUln.lo, byBl); }
-    return byUln;
-  }
-  return aeG(aeLt(x.crb, x.crl) ? Math.max(byUln.lo, byBl) : byUln.lo);
-}
-
-// フィブリノゲン。治療前が基準下限未満（if abnormal）なら治療前からの減少率で判定。<50 mg/dL は Grade 4
-function aeFib(x, notes) {
-  if (x.fib < 50) return aeG(4);
-  if (!(x.fibl > 0)) { notes.push('基準下限が未入力'); return null; }
-  if (has(x.fibb) && aeLt(x.fibb, x.fibl)) {
-    if (!aeLt(x.fib, x.fibb)) return aeG(0);
-    const d = (x.fibb - x.fib) / x.fibb;
-    notes.push(`治療前が基準下限未満のため、治療前からの減少率（${fmt(d * 100, 0)}%）で判定`);
-    return aeG(d < 0.25 ? 1 : d < 0.5 ? 2 : d < 0.75 ? 3 : 4);
-  }
-  if (!has(x.fibb)) notes.push('治療前が空欄のため、治療前は正常として判定');
-  return aeLow(x.fib, [x.fibl, 0.75 * x.fibl, 0.5 * x.fibl, 0.25 * x.fibl]);
-}
-
-// 電解質（高・低の両方向）。悪化方向の Grade だけを表示する
-const aeHypoNa = (v, lln, sym) => v < 120 ? aeG(4) : v < 125 ? aeG(3) : v < 130 ? aeG(sym ? 3 : 2) : !has(lln) ? aeG(0, 1) : aeG(aeLt(v, lln) ? 1 : 0);
-const aeHypoK = (v, lln, sym) => v < 2.5 ? aeG(4) : v < 3.0 ? aeG(3) : !has(lln) ? aeG(0, sym ? 2 : 1) : aeG(aeLt(v, lln) ? (sym ? 2 : 1) : 0);
-const aeSymCa = (g, sym) => sym && g && g.lo >= 1 ? aeFloor(g, 2) : g;
-
-// [キー, v5.0 の名前, v6.0 の名前（変わったときだけ）, 単位, 判定（版ごと）, 数値以外で Grade が上がる条件の注記]
-const AE_LAB = [
-  ['neu', '好中球数減少', '', '/μL', {
-    v5: x => aeLow(x.neu, [x.neul, 1500, 1000, 500]),
-    v6: x => aeLow(x.neu, [1500, 1000, 500, 100]) }, ''],
-  ['plt', '血小板数減少', '血小板減少症', '/μL', {
-    v5: x => aeLow(x.plt, [x.pltl, 75000, 50000, 25000]),
-    v6: x => { const g = aeLow(x.plt, [x.pltl, 75000, 50000, 10000]); return x.txplt ? aeFloor(g, 3) : g; } },
-    'v6.0 は輸血の適応で Grade 3、生命を脅かす・緊急処置を要する場合は Grade 4'],
-  ['hb', '貧血', '', 'g/dL', {
-    v5: x => { const g = aeLow(x.hb, [x.hbl, 10, 8]); return x.txrbc ? aeFloor(g, 3) : g; } },
-    '輸血の適応で Grade 3、生命を脅かす・緊急処置を要する場合は Grade 4（Hb の区切りはない）'],
-  ['wbc', '白血球減少', '', '/μL', { v5: x => aeLow(x.wbc, [x.wbcl, 3000, 2000, 1000]) }, ''],
-  ['lym', 'リンパ球数減少', 'リンパ球減少症', '/μL', {
-    v5: x => aeLow(x.alc, [x.lyml, 800, 500, 200]),
-    v6: x => !has(x.lyml) ? aeG(0, 1) : aeG(aeLt(x.alc, x.lyml) ? 1 : 0) },
-    'v6.0 はリンパ球減少があれば Grade 1（Present）のみで、数値の区切りはない'],
-  ['ast', 'AST 増加', '', 'U/L', { v5: (x, n) => aeLiver('ast', 'v5', x.ast, x.astb, x.astu, n), v6: (x, n) => aeLiver('ast', 'v6', x.ast, x.astb, x.astu, n) }, ''],
-  ['alt', 'ALT 増加', '', 'U/L', { v5: (x, n) => aeLiver('alt', 'v5', x.alt, x.altb, x.altu, n), v6: (x, n) => aeLiver('alt', 'v6', x.alt, x.altb, x.altu, n) }, ''],
-  ['bil', '血中ビリルビン増加', '', 'mg/dL', { v5: (x, n) => aeLiver('bil', 'v5', x.bil, x.bilb, x.bilu, n), v6: (x, n) => aeLiver('bil', 'v6', x.bil, x.bilb, x.bilu, n) }, ''],
-  ['alp', 'ALP 増加', '', 'U/L', { v5: (x, n) => aeLiver('alp', 'v5', x.alp, x.alpb, x.alpu, n), v6: (x, n) => aeLiver('alp', 'v6', x.alp, x.alpb, x.alpu, n) },
-    'v6.0 は Grade 1 のみ（Grade 2 以上は削除）'],
-  ['cr', 'クレアチニン増加', '', 'mg/dL', { v5: (x, n) => aeCr('v5', x, n), v6: (x, n) => aeCr('v6', x, n) }, ''],
-  ['fib', 'フィブリノゲン減少', '', 'mg/dL', { v5: (x, n) => aeFib(x, n) }, ''],
-  ['nah', '高ナトリウム血症', '', 'mmol/L', { v5: x => aeHigh(x.na, [x.nau, 150, 155, 160]) }, '治療の開始で Grade 2、入院を要すれば Grade 3、生命を脅かせば Grade 4', 'na'],
-  ['nal', '低ナトリウム血症', '', 'mmol/L', { v5: x => aeHypoNa(x.na, x.nal, x.nasym) }, '125〜130 未満は症状があれば Grade 3。生命を脅かせば Grade 4', 'na'],
-  ['kh', '高カリウム血症', '', 'mmol/L', { v5: x => aeHigh(x.k, [x.ku, 5.5, 6.0, 7.0]) }, '治療の開始で Grade 2、入院を要すれば Grade 3、生命を脅かせば Grade 4', 'k'],
-  ['kl', '低カリウム血症', '', 'mmol/L', { v5: x => aeHypoK(x.k, x.kl, x.ksym) }, '基準下限〜3.0 で症状があり治療を要すれば Grade 2。入院を要すれば Grade 3、生命を脅かせば Grade 4', 'k'],
-  ['cah', '高カルシウム血症', '', 'mg/dL', { v5: x => aeSymCa(aeHigh(x.ca, [x.cau, 11.5, 12.5, 13.5]), x.casym) }, '補正 Ca で判定。症状があれば Grade 2、入院を要すれば Grade 3、生命を脅かせば Grade 4', 'ca'],
-  ['cal', '低カルシウム血症', '', 'mg/dL', { v5: x => aeSymCa(aeLow(x.ca, [x.cal, 8.0, 7.0, 6.0]), x.casym) }, '補正 Ca で判定。症状があれば Grade 2、入院を要すれば Grade 3、生命を脅かせば Grade 4', 'ca'],
-  ['mgl', '低マグネシウム血症', '', 'mg/dL', { v5: x => aeLow(x.mg, [x.mgl, 1.2, 0.9, 0.7]) }, '生命を脅かせば Grade 4', 'mg'],
-  ['albl', '低アルブミン血症', '', 'g/dL', { v5: x => aeLow(x.alb, [x.albl, 3, 2]) }, '生命を脅かす・緊急処置を要する場合は Grade 4'],
+// 基準値・治療前の値の欄 [行キー, 名前, 単位, { L: 基準下限, U: 基準上限, B: 治療前 } の id と初期値]。初期値の '' は空欄、'sex' は性別で入れる
+const AE_ROWS = [
+  ['wbc', '白血球', '/μL', { L: ['wbcl', '3300'] }], ['neu', '好中球', '/μL', { L: ['neul', ''] }], ['lym', 'リンパ球', '/μL', { L: ['lyml', ''] }],
+  ['hb', 'Hb', 'g/dL', { L: ['hbl', 'sex'] }], ['plt', '血小板', '/μL', { L: ['pltl', '158000'] }],
+  ['ast', 'AST', 'U/L', { U: ['astu', '30'], B: ['astb', ''] }], ['alt', 'ALT', 'U/L', { U: ['altu', 'sex'], B: ['altb', ''] }],
+  ['bil', 'T-Bil', 'mg/dL', { U: ['bilu', '1.5'], B: ['bilb', ''] }], ['alp', 'ALP', 'U/L', { U: ['alpu', '113'], B: ['alpb', ''] }],
+  ['ggt', 'γ-GT', 'U/L', { U: ['ggtu', 'sex'], B: ['ggtb', ''] }], ['alb', 'Alb', 'g/dL', { L: ['albl', '4.1'] }],
+  ['cr', 'Cr', 'mg/dL', { L: ['crl', 'sex'], U: ['cru', 'sex'], B: ['crb', ''] }], ['ua', '尿酸', 'mg/dL', { U: ['uau', ''] }],
+  ['na', 'Na', 'mmol/L', { L: ['nal', '138'], U: ['nau', '145'] }], ['k', 'K', 'mmol/L', { L: ['kl', '3.6'], U: ['ku', '4.8'] }],
+  ['ca', '補正Ca', 'mg/dL', { L: ['cal', '8.8'], U: ['cau', '10.1'] }], ['mg', 'Mg', 'mg/dL', { L: ['mgl', ''] }],
+  ['inr', 'PT-INR', '抗凝固中', { B: ['inrb', ''] }], ['aptt', 'APTT', '秒', { U: ['apttu', ''] }],
+  ['fib', 'Fib', 'mg/dL', { L: ['fibl', ''], B: ['fibb', ''] }],
 ];
-const AE_VAL = { neu: 'neu', plt: 'plt', hb: 'hb', wbc: 'wbc', lym: 'alc', ast: 'ast', alt: 'alt', bil: 'bil', alp: 'alp', cr: 'cr', fib: 'fib',
-  nah: 'na', nal: 'na', kh: 'k', kl: 'k', cah: 'ca', cal: 'ca', mgl: 'mg', albl: 'alb' };
-const AE_NUM = ['neu', 'neul', 'plt', 'pltl', 'hb', 'hbl', 'wbc', 'wbcl', 'alc', 'lyml', 'ast', 'astb', 'astu', 'alt', 'altb', 'altu',
-  'bil', 'bilb', 'bilu', 'alp', 'alpb', 'alpu', 'cr', 'crb', 'cru', 'crl', 'fib', 'fibb', 'fibl', 'na', 'nal', 'nau', 'k', 'kl', 'ku',
-  'ca', 'cal', 'cau', 'mg', 'mgl', 'alb', 'albl'];
-// 性別で変わる基準値の初期値（JCCLS 共用基準範囲、成人）。手で変えない限り性別に合わせて入れ替える
-const AE_SEXREF = { hbl: ['13.7', '11.6'], altu: ['42', '23'], cru: ['1.07', '0.79'], crl: ['0.65', '0.46'] };
+// 性別で変わる初期値（JCCLS 共用基準範囲、成人）[男, 女]。手で変えない限り性別に合わせて入れ替える
+const AE_SEXREF = { hbl: ['13.7', '11.6'], altu: ['42', '23'], ggtu: ['64', '32'], cru: ['1.07', '0.79'], crl: ['0.65', '0.46'] };
+const AE_ROW_OF = { albl: 'alb', nah: 'na', nal: 'na', kh: 'k', kl: 'k', cah: 'ca', cal: 'ca', mgl: 'mg', ua: 'ua' };   // 項目キー → 欄の行（同名は省略）
+$('ae-inrows').innerHTML = '<span></span><span class="th">基準下限</span><span class="th">基準上限</span><span class="th">治療前</span>'
+  + AE_ROWS.map(([r, n, u, f]) => `<span class="rh" data-r="${r}" hidden>${n}<small>${u}</small></span>` + ['L', 'U', 'B'].map(c => f[c]
+    ? `<input type="number" inputmode="decimal" id="ae-${f[c][0]}" data-r="${r}" hidden${f[c][1] === 'sex' ? ' data-auto="1" placeholder="性別で自動"' : f[c][1] ? ` value="${f[c][1]}"` : ` placeholder="${c === 'B' ? '空欄可' : '施設値'}"`} aria-label="${n} ${{ L: '基準下限', U: '基準上限', B: '治療前' }[c]}">`
+    : `<span data-r="${r}" hidden></span>`).join('')).join('');
 
-const aeTxt = g => g === null ? '—' : g.lo === g.hi ? String(g.lo) : `${g.lo}〜${g.hi}`;
-const aeCls = g => g === null ? '' : `g${g.hi}`;
+// 表の数字の当てはめ。テンプレートの {U*3} は「基準上限×3」、{L}・{B} は基準下限・治療前。値がなければ「3.0×ULN」のような式のまま
+const aeNum = v => v >= 1000 ? Math.round(v).toLocaleString() : String(parseFloat(v.toFixed(3)));
+const AE_SYMB = { U: 'ULN', L: 'LLN', B: '治療前' };
+const aeFill = (t, x, symbolic) => t.replace(/\{([ULB])(?:\*([\d.]+))?\}/g, (m, c, k) => {
+  const f = k ? parseFloat(k) : 1;
+  if (!symbolic && has(x[c])) return aeNum(x[c] * f);
+  return k ? `${k.includes('.') ? k : k + '.0'}×${AE_SYMB[c]}` : AE_SYMB[c];
+});
+// 肝機能の2系統：n＝治療前が基準上限以下（空欄を含む）、a＝治療前が基準上限超
+const AE_LIVN = (u, m, unit) => [`>{U}〜{U*${m[0]}} ${unit}`, `>{U*${m[0]}}〜{U*${m[1]}} ${unit}`, `>{U*${m[1]}}〜{U*${m[2]}} ${unit}`, `>{U*${m[2]}} ${unit}`, null];
+const AE_LIVA = (first, incl, m, unit) => [`${incl ? '' : '>'}{B${first === 1 ? '' : '*' + first}}〜{B*${m[0]}} ${unit}`, `>{B*${m[0]}}〜{B*${m[1]}} ${unit}`, `>{B*${m[1]}}〜{B*${m[2]}} ${unit}`, `>{B*${m[2]}} ${unit}`, null];
+const AE_TPL = {
+  wbc: { v5: ['<{L}〜3,000/mm³', '<3,000〜2,000/mm³', '<2,000〜1,000/mm³', '<1,000/mm³', null] },
+  neu: { v6: null, v5: ['<{L}〜1,500/mm³', '<1,500〜1,000/mm³', '<1,000〜500/mm³', '<500/mm³', null] },
+  lym: { v6: null, v5: ['<{L}〜800/mm³', '<800〜500/mm³', '<500〜200/mm³', '<200/mm³', null] },
+  hb: { v5: ['Hb <{L}〜10.0 g/dL', 'Hb <10.0〜8.0 g/dL', 'Hb <8.0 g/dL；輸血の適応', '生命を脅かす；緊急処置を要する', '死亡'] },
+  plt: { v5: ['<{L}〜75,000/mm³', '<75,000〜50,000/mm³', '<50,000〜25,000/mm³', '<25,000/mm³', null],
+    v6: ['<{L}〜75,000/mm³', '<75,000〜50,000/mm³', '<50,000〜10,000/mm³；輸血の適応', '<10,000/mm³；生命を脅かす；緊急処置を要する', '死亡'] },
+  ast: { liver: { n: AE_LIVN(1, [3, 5, 20], 'U/L'), a5: AE_LIVA(1.5, true, [3, 5, 20], 'U/L'), a6: AE_LIVA(1, true, [1.5, 2, 4], 'U/L') } },
+  bil: { liver: { n: AE_LIVN(1, [1.5, 3, 10], 'mg/dL'), a5: AE_LIVA(1, false, [1.5, 3, 10], 'mg/dL'), a6: AE_LIVA(1, true, [1.5, 2.5, 10], 'mg/dL') } },
+  alp: { liver: { n: AE_LIVN(1, [2.5, 5, 20], 'U/L'), a5: AE_LIVA(2, true, [2.5, 5, 20], 'U/L') },
+    v6: ['>{U} U/L かつ >{B} U/L（治療前の値と ULN の両方を超える）', null, null, null, null] },
+  ggt: { liver: { n: AE_LIVN(1, [2.5, 5, 20], 'U/L'), a5: AE_LIVA(2, true, [2.5, 5, 20], 'U/L'), a6: AE_LIVA(1, true, [1.5, 3, 10], 'U/L') } },
+  albl: { v5: ['<{L}〜3 g/dL', '<3〜2 g/dL', '<2 g/dL', '生命を脅かす；緊急処置を要する', '死亡'] },
+  cr: { v5: ['>{U}〜{U*1.5} mg/dL', '>{B*1.5}〜{B*3} mg/dL；>{U*1.5}〜{U*3} mg/dL', '>{B*3} mg/dL；>{U*3}〜{U*6} mg/dL', '>{U*6} mg/dL', null],
+    v6: x => {                                                     // 治療前の倍率は治療前が基準下限未満のときだけ
+      const use = has(x.B) && has(x.L) ? x.B < x.L : null, pre = use === null ? '治療前が LLN 未満なら ' : '';
+      return ['>{U}〜{U*1.5} mg/dL', (use === false ? '' : `${pre}>{B*1.5}〜{B*3} mg/dL；`) + '>{U*1.5}〜{U*3} mg/dL',
+        (use === false ? '' : `${pre}>{B*3} mg/dL；`) + '>{U*3}〜{U*6} mg/dL', '>{U*6} mg/dL', null];
+    } },
+  ua: { v5: ['>{U} mg/dL で生理機能への影響なし', null, '>{U} mg/dL で生理機能への影響あり', '生命を脅かす', '死亡'] },
+  nah: { v5: ['>{U}〜150 mmol/L', '>150〜155 mmol/L；治療を開始', '>155〜160 mmol/L；入院を要する', '>160 mmol/L；生命を脅かす', '死亡'] },
+  nal: { v5: ['<{L}〜130 mmol/L', '125〜129 mmol/L で症状なし', '125〜129 mmol/L で症状あり；120〜124 mmol/L（症状を問わない）', '<120 mmol/L；生命を脅かす', '死亡'],
+    v6: ['<{L}〜130 mmol/L', '125〜<130 mmol/L で症状なし', '125〜<130 mmol/L で症状あり；120〜<125 mmol/L（症状を問わない）', '<120 mmol/L；生命を脅かす', '死亡'] },
+  kh: { v5: ['>{U}〜5.5 mmol/L', '>5.5〜6.0 mmol/L；治療を開始', '>6.0〜7.0 mmol/L；入院を要する', '>7.0 mmol/L；生命を脅かす', '死亡'] },
+  kl: { v5: ['<{L}〜3.0 mmol/L', '<{L}〜3.0 mmol/L で症状があり；治療を要する', '<3.0〜2.5 mmol/L；入院を要する', '<2.5 mmol/L；生命を脅かす', '死亡'] },
+  cah: { v5: ['補正 Ca >{U}〜11.5 mg/dL；イオン化 Ca >ULN〜1.5 mmol/L', '補正 Ca >11.5〜12.5 mg/dL；イオン化 Ca >1.5〜1.6 mmol/L；症状あり', '補正 Ca >12.5〜13.5 mg/dL；イオン化 Ca >1.6〜1.8 mmol/L；入院を要する', '補正 Ca >13.5 mg/dL；イオン化 Ca >1.8 mmol/L；生命を脅かす', '死亡'] },
+  cal: { v5: ['補正 Ca <{L}〜8.0 mg/dL；イオン化 Ca <LLN〜1.0 mmol/L', '補正 Ca <8.0〜7.0 mg/dL；イオン化 Ca <1.0〜0.9 mmol/L；症状あり', '補正 Ca <7.0〜6.0 mg/dL；イオン化 Ca <0.9〜0.8 mmol/L；入院を要する', '補正 Ca <6.0 mg/dL；イオン化 Ca <0.8 mmol/L；生命を脅かす', '死亡'] },
+  mgl: { v5: ['<{L}〜1.2 mg/dL', '<1.2〜0.9 mg/dL', '<0.9〜0.7 mg/dL', '<0.7 mg/dL；生命を脅かす', '死亡'] },
+  inr: { v5: ['>1.2〜1.5；抗凝固療法中なら >{B}〜{B*1.5}；経過観察のみ', '>1.5〜2.5；抗凝固療法中なら >{B*1.5}〜{B*2.5}；用量調整を要する', '>2.5；抗凝固療法中なら >{B*2.5}；出血', null, null] },
+  aptt: { v5: ['>{U}〜{U*1.5} 秒', '>{U*1.5}〜{U*2.5} 秒', '>{U*2.5} 秒；出血', null, null] },
+  fib: { v5: x => has(x.B) && has(x.L) && x.B < x.L
+    ? ['治療前から <25% の減少（>{B*0.75}〜<{B} mg/dL）', '25〜<50% の減少（>{B*0.5}〜{B*0.75} mg/dL）', '50〜<75% の減少（>{B*0.25}〜{B*0.5} mg/dL）', '75% 以上の減少（{B*0.25} mg/dL 以下）；絶対値 <50 mg/dL', null]
+    : ['<{L}〜{L*0.75} mg/dL', '<{L*0.75}〜{L*0.5} mg/dL', '<{L*0.5}〜{L*0.25} mg/dL', '<{L*0.25} mg/dL；絶対値 <50 mg/dL', null] },
+};
+AE_TPL.ast.liver.a6[2] += '（原文は「up to 5 x ULN」つき）';
+AE_TPL.alt = AE_TPL.ast;
+// 項目キーの入力値 { L, U, B }
+function aeIn(k) {
+  const row = AE_ROWS.find(r => r[0] === (AE_ROW_OF[k] || k)), x = {};
+  if (row) for (const [c, [id]] of Object.entries(row[3])) { const v = num('ae-' + id); x[c] = Number.isFinite(v) && v >= 0 ? v : null; }
+  return x;
+}
+// 版ごとのテンプレート（なければ null＝訳の文をそのまま使う）と、肝機能の系統の説明
+function aeTpl(k, ver, x) {
+  const T = AE_TPL[k]; if (!T) return null;
+  if (T.liver && !(ver === 'v6' && T.v6)) {
+    if (!has(x.U)) return { t: null, br: '基準上限が空欄のため、両方の系統を式のまま表示' };
+    const ab = has(x.B) && x.B > x.U;
+    return { t: ab ? T.liver[ver === 'v5' ? 'a5' : 'a6'] || T.liver.a5 : T.liver.n,
+      br: ab ? `治療前 ${aeNum(x.B)} が基準上限 ${aeNum(x.U)} を超えるため、治療前の倍率で表示` : has(x.B) ? `治療前 ${aeNum(x.B)} が基準上限以下のため、基準上限の倍率で表示` : '治療前が空欄のため、治療前は正常として基準上限の倍率で表示' };
+  }
+  const t = ver in T ? T[ver] : T.v5;                             // v6: null は「v6.0 は基準値を使わない（訳の文のまま）」
+  return t ? { t: typeof t === 'function' ? t(x) : t } : null;
+}
+
 
 // 症状・所見の Grade 表（日本語は本アプリでの訳。null は該当 Grade なし）
 // d：v6.0 の各 Grade の v5.0 からの変化（c 変更・p 小児の記載を追加・n 新設・x 削除）。j6 を省いたものは成人の記載が同じ
@@ -6500,7 +6435,96 @@ const AE_SYM = [
       j5: ['生理機能への影響を伴わない ULN 超', null, '生理機能への影響を伴う ULN 超', '生命を脅かす', '死亡'] },
   ]],
 ];
-const AE_SYM_BY = Object.fromEntries(AE_SYM.flatMap(([, items]) => items.map(o => [o.k, o])));
+// 検査値の Grade 表（日本語は本アプリでの訳。SI 単位など原文の別表記は「原文」で見る）。形は AE_SYM と同じ
+const AE_LABREF = [
+  ['血球', [
+    { k: 'wbc', n: '白血球減少', j5: ['<LLN〜3,000/mm³', '<3,000〜2,000/mm³', '<2,000〜1,000/mm³', '<1,000/mm³', null] },
+    { k: 'neu', n: '好中球数減少',
+      j5: ['<LLN〜1,500/mm³', '<1,500〜1,000/mm³', '<1,000〜500/mm³', '<500/mm³', null],
+      j6: ['<1,500〜1,000/mm³', '<1,000〜500/mm³', '<500〜100/mm³', '<100/mm³', null], d: ['c', 'c', 'c', 'c', ''],
+      note: 'v6.0 は区切りが1段ずれ、同じ値で Grade が1つ低くなる（基準下限は使わない）' },
+    { k: 'lym', n: 'リンパ球数減少', n6: 'リンパ球減少症',
+      j5: ['<LLN〜800/mm³', '<800〜500/mm³', '<500〜200/mm³', '<200/mm³', null],
+      j6: ['あり', null, null, null, null], d: ['c', 'x', 'x', 'x', ''], note: 'v6.0 は Grade 1（あり）のみで、数値の区切りはない' },
+    { k: 'hb', n: '貧血', j5: ['Hb <LLN〜10.0 g/dL', 'Hb <10.0〜8.0 g/dL', 'Hb <8.0 g/dL；輸血の適応', '生命を脅かす；緊急処置を要する', '死亡'],
+      note: '輸血の適応は赤血球輸血の適応' },
+    { k: 'plt', n: '血小板数減少', n6: '血小板減少症',
+      j5: ['<LLN〜75,000/mm³', '<75,000〜50,000/mm³', '<50,000〜25,000/mm³', '<25,000/mm³', null],
+      j6: ['<LLN〜75,000/mm³', '<75,000〜50,000/mm³', '<50,000〜10,000/mm³；輸血の適応', '<10,000/mm³；生命を脅かす；緊急処置を要する', '死亡'],
+      d: ['', '', 'c', 'c', 'n'], note: 'v6.0 の輸血の適応は血小板輸血の適応' },
+  ]],
+  ['肝', [
+    { k: 'ast', n: 'AST 増加',
+      j5: ['治療前が正常：>ULN〜3.0×ULN／治療前が異常：治療前の 1.5〜3.0 倍', '>3.0〜5.0×ULN／治療前の >3.0〜5.0 倍', '>5.0〜20.0×ULN／治療前の >5.0〜20.0 倍', '>20.0×ULN／治療前の >20.0 倍', null],
+      j6: ['治療前が正常か低値：>ULN〜3.0×ULN／治療前が >ULN：治療前の 1.0〜1.5 倍', '>3.0〜5.0×ULN／治療前の >1.5〜2.0 倍', '>5.0〜20.0×ULN／治療前の >2.0〜4.0 倍（原文は「up to 5 x ULN」つき）', '>20.0×ULN／治療前の >4.0 倍', null],
+      d: ['c', 'c', 'c', 'c', ''], note: '基準上限と治療前を入れると、使う系統（基準上限の倍率か治療前の倍率か）を選んで数値で表示する。v6.0 は治療前が基準上限を超えるときの倍率が小さくなった' },
+    { k: 'alt', n: 'ALT 増加', same: 'ast' },
+    { k: 'bil', n: '血中ビリルビン増加',
+      j5: ['治療前が正常：>ULN〜1.5×ULN／治療前が異常：治療前の >1.0〜1.5 倍', '>1.5〜3.0×ULN／治療前の >1.5〜3.0 倍', '>3.0〜10.0×ULN／治療前の >3.0〜10.0 倍', '>10.0×ULN／治療前の >10.0 倍', null],
+      j6: ['治療前が正常か低値：>ULN〜1.5×ULN／治療前が >ULN：治療前の 1.0〜1.5 倍', '>1.5〜3.0×ULN／治療前の >1.5〜2.5 倍', '>3.0〜10.0×ULN／治療前の >2.5〜10.0 倍', '>10.0×ULN／治療前の >10.0 倍', null],
+      d: ['c', 'c', 'c', '', ''], note: '基準上限と治療前を入れると、使う系統を選んで数値で表示する' },
+    { k: 'alp', n: 'ALP 増加',
+      j5: ['治療前が正常：>ULN〜2.5×ULN／治療前が異常：治療前の 2.0〜2.5 倍', '>2.5〜5.0×ULN／治療前の >2.5〜5.0 倍', '>5.0〜20.0×ULN／治療前の >5.0〜20.0 倍', '>20.0×ULN／治療前の >20.0 倍', null],
+      j6: ['治療前の値と ULN の両方を超える', null, null, null, null], d: ['c', 'x', 'x', 'x', ''], note: 'v6.0 は Grade 1 のみ（Grade 2 以上は削除）' },
+    { k: 'ggt', n: 'GGT 増加',
+      j5: ['治療前が正常：>ULN〜2.5×ULN／治療前が異常：治療前の 2.0〜2.5 倍', '>2.5〜5.0×ULN／治療前の >2.5〜5.0 倍', '>5.0〜20.0×ULN／治療前の >5.0〜20.0 倍', '>20.0×ULN／治療前の >20.0 倍', null],
+      j6: ['治療前が正常か低値：>ULN〜2.5×ULN／治療前が >ULN：治療前の 1.0〜1.5 倍', '>2.5〜5.0×ULN／治療前の >1.5〜3.0 倍', '>5.0〜20.0×ULN／治療前の >3.0〜10.0 倍', '>20.0×ULN／治療前の >10.0 倍', null],
+      d: ['c', 'c', 'c', 'c', ''], note: '基準上限と治療前を入れると、使う系統を選んで数値で表示する' },
+    { k: 'albl', n: '低アルブミン血症', j5: ['<LLN〜3 g/dL', '<3〜2 g/dL', '<2 g/dL', '生命を脅かす；緊急処置を要する', '死亡'] },
+  ]],
+  ['腎', [
+    { k: 'cr', n: 'クレアチニン増加',
+      j5: ['>ULN〜1.5×ULN', '治療前の >1.5〜3.0 倍；>1.5〜3.0×ULN', '治療前の >3.0 倍；>3.0〜6.0×ULN', '>6.0×ULN', null],
+      j6: ['>ULN〜1.5×ULN', '治療前が LLN 未満なら治療前の >1.5〜3.0 倍；>1.5〜3.0×ULN', '治療前が LLN 未満なら治療前の >3.0 倍；>3.0〜6.0×ULN', '>6.0×ULN', null],
+      d: ['', 'c', 'c', '', ''], note: 'v5.0 は Cr が ULN 以下でも治療前の 1.5 倍を超えれば Grade 2。v6.0 で治療前の倍率を使うのは治療前が基準下限未満のときだけ' },
+  ]],
+  ['電解質', [
+    { k: 'nah', n: '高ナトリウム血症', j5: ['>ULN〜150 mmol/L', '>150〜155 mmol/L；治療を開始', '>155〜160 mmol/L；入院を要する', '>160 mmol/L；生命を脅かす', '死亡'] },
+    { k: 'nal', n: '低ナトリウム血症',
+      j5: ['<LLN〜130 mmol/L', '125〜129 mmol/L で症状なし', '125〜129 mmol/L で症状あり；120〜124 mmol/L（症状を問わない）', '<120 mmol/L；生命を脅かす', '死亡'],
+      j6: ['<LLN〜130 mmol/L', '125〜<130 mmol/L で症状なし', '125〜<130 mmol/L で症状あり；120〜<125 mmol/L（症状を問わない）', '<120 mmol/L；生命を脅かす', '死亡'],
+      note: 'v6.0 は区切りの書き方を明確にしただけ（基準は同じ）' },
+    { k: 'kh', n: '高カリウム血症', j5: ['>ULN〜5.5 mmol/L', '>5.5〜6.0 mmol/L；治療を開始', '>6.0〜7.0 mmol/L；入院を要する', '>7.0 mmol/L；生命を脅かす', '死亡'] },
+    { k: 'kl', n: '低カリウム血症', j5: ['<LLN〜3.0 mmol/L', '<LLN〜3.0 mmol/L で症状があり；治療を要する', '<3.0〜2.5 mmol/L；入院を要する', '<2.5 mmol/L；生命を脅かす', '死亡'] },
+    { k: 'cah', n: '高カルシウム血症',
+      j5: ['補正 Ca >ULN〜11.5 mg/dL；イオン化 Ca >ULN〜1.5 mmol/L', '補正 Ca >11.5〜12.5 mg/dL；イオン化 Ca >1.5〜1.6 mmol/L；症状あり', '補正 Ca >12.5〜13.5 mg/dL；イオン化 Ca >1.6〜1.8 mmol/L；入院を要する', '補正 Ca >13.5 mg/dL；イオン化 Ca >1.8 mmol/L；生命を脅かす', '死亡'],
+      note: '原文には補正 Ca の mmol/L の値もある' },
+    { k: 'cal', n: '低カルシウム血症',
+      j5: ['補正 Ca <LLN〜8.0 mg/dL；イオン化 Ca <LLN〜1.0 mmol/L', '補正 Ca <8.0〜7.0 mg/dL；イオン化 Ca <1.0〜0.9 mmol/L；症状あり', '補正 Ca <7.0〜6.0 mg/dL；イオン化 Ca <0.9〜0.8 mmol/L；入院を要する', '補正 Ca <6.0 mg/dL；イオン化 Ca <0.8 mmol/L；生命を脅かす', '死亡'],
+      note: '原文には補正 Ca の mmol/L の値もある' },
+    { k: 'mgl', n: '低マグネシウム血症', j5: ['<LLN〜1.2 mg/dL', '<1.2〜0.9 mg/dL', '<0.9〜0.7 mg/dL', '<0.7 mg/dL；生命を脅かす', '死亡'] },
+  ]],
+  ['凝固', [
+    { k: 'inr', n: 'INR 増加', j5: ['>1.2〜1.5；抗凝固療法中なら治療前の >1〜1.5 倍；経過観察のみ', '>1.5〜2.5；抗凝固療法中なら治療前の >1.5〜2.5 倍；用量調整を要する', '>2.5；抗凝固療法中なら治療前の >2.5 倍；出血', null, null],
+      note: '治療前の値は抗凝固療法中のときだけ使う' },
+    { k: 'aptt', n: 'APTT 延長', j5: ['>ULN〜1.5×ULN', '>1.5〜2.5×ULN', '>2.5×ULN；出血', null, null] },
+    { k: 'fib', n: 'フィブリノゲン減少',
+      j5: ['<1.0〜0.75×LLN；治療前が異常なら治療前から <25% の減少', '<0.75〜0.5×LLN；治療前が異常なら 25〜<50% の減少', '<0.5〜0.25×LLN；治療前が異常なら 50〜<75% の減少', '<0.25×LLN；治療前が異常なら 75% の減少；絶対値 <50 mg/dL', null] },
+  ]],
+];
+AE_LABREF.forEach(([, items]) => items.forEach((o, i) => { if (o.same) items[i] = { ...items.find(x => x.k === o.same), k: o.k, n: o.n }; }));
+// 「まとめて」見る組（id は 'g:'＋キー）。症状の項目も入れてよい
+const AE_SETS = [
+  { k: 'cyt', n: '血球減少', items: ['wbc', 'neu', 'lym', 'hb', 'plt', 'fn'], kw: '骨髄抑制 汎血球減少 血液毒性 CBC' },
+  { k: 'liv', n: '肝障害', items: ['ast', 'alt', 'bil', 'alp', 'ggt', 'albl'], kw: '肝機能障害 肝毒性 トランスアミナーゼ LFT' },
+  { k: 'ren', n: '腎障害', items: ['cr', 'ua', 'tls'], kw: '腎機能障害 腎毒性 AKI' },
+  { k: 'ele', n: '電解質異常', items: ['nah', 'nal', 'kh', 'kl', 'cah', 'cal', 'mgl', 'phos'], kw: 'ナトリウム カリウム カルシウム マグネシウム リン' },
+  { k: 'coa', n: '凝固異常', items: ['inr', 'aptt', 'fib', 'plt'], kw: 'DIC 出血 凝固' },
+];
+// 項目を探すときの言い換え・略語（項目名・英語名にない語）
+const AE_ALIAS = { wbc: 'WBC 白血球', neu: 'ANC 好中球減少 neutropenia', lym: 'ALC リンパ球 lymphocyte', hb: 'ヘモグロビン Hgb 赤血球', plt: 'Plt 血小板減少 PLT',
+  ast: 'GOT 肝', alt: 'GPT 肝', bil: 'T-Bil ビリルビン 黄疸 bilirubin', alp: 'アルカリホスファターゼ', ggt: 'γ-GTP ガンマ GTP γGTP', albl: 'Alb アルブミン 低Alb',
+  cr: 'Cre クレアチニン 腎', nah: 'Na ナトリウム 高Na', nal: 'Na ナトリウム 低Na SIADH', kh: 'K カリウム 高K', kl: 'K カリウム 低K', cah: 'Ca カルシウム 高Ca', cal: 'Ca カルシウム 低Ca', mgl: 'Mg マグネシウム 低Mg',
+  inr: 'PT-INR PT プロトロンビン', aptt: 'APTT 部分トロンボプラスチン', fib: 'Fib フィブリノゲン', phos: 'P リン IP 低P 低リン', ua: 'UA 尿酸 高UA',
+  fn: 'FN 発熱 好中球', fever: '熱', fat: 'だるさ 倦怠感', sep: 'セプシス', lung: '肺炎', tls: 'TLS', nau: '吐き気 むかつき', vom: '吐く',
+  dia: '下痢', con: '便秘', muc: '口内炎 粘膜炎', ano: '食欲', psn: 'しびれ 神経障害 CIPN ニューロパチー', pmn: '筋力低下 神経障害 ニューロパチー',
+  rash: '発疹 皮疹 薬疹', irr: 'インフュージョンリアクション IRR 輸注反応', htn: '血圧', vte: 'DVT PE 深部静脈血栓 肺塞栓', pneu: '間質性肺炎 ILD' };
+const AE_SYM_BY = Object.fromEntries([...AE_LABREF, ...AE_SYM].flatMap(([, items]) => items.map(o => [o.k, o])));
+// 項目の選択欄：まとめて → 検査値 → 症状
+$('ae-sym').insertAdjacentHTML('beforeend',
+  `<optgroup label="まとめて見る">${AE_SETS.map(g => `<option value="g:${g.k}">${g.n}（まとめて）</option>`).join('')}</optgroup>`
+  + [...AE_LABREF.map(([g, items]) => [`検査値：${g}`, items]), ...AE_SYM].map(([g, items]) =>
+    `<optgroup label="${g}">${items.map(o => `<option value="${o.k}">${o.n}${o.n6 ? `（v6.0：${o.n6}）` : ''}</option>`).join('')}</optgroup>`).join(''));
 const AE_D = { c: '変更', p: '小児の記載を追加', n: '新設', x: '削除' };
 
 function calcAE() {
@@ -6509,74 +6533,73 @@ function calcAE() {
     const el = $('ae-' + k);
     if (!el.dataset.edited) el.value = sex === 'M' ? m : sex === 'F' ? f : '';
   }
-  const x = {};
-  for (const k of AE_NUM) { const v = num('ae-' + k); x[k] = Number.isFinite(v) && v >= 0 ? v : null; }
-  x.txrbc = chk('ae-txrbc'); x.txplt = chk('ae-txplt'); x.nasym = chk('ae-nasym'); x.ksym = chk('ae-ksym'); x.casym = chk('ae-casym');
-
-  // 電解質は値の向きで高・低のどちらかを出す（両方とも判定できる幅があるときは両方）
-  const rows = [];
-  for (const [k, n5, n6, unit, fn, extra, pair] of AE_LAB) {
-    const v = x[AE_VAL[k]];
-    if (!has(v)) continue;
-    const notes5 = [], notes6 = [];
-    const g5 = fn.v5(x, notes5), g6 = (fn.v6 || fn.v5)(x, fn.v6 ? notes6 : []);
-    rows.push({ k, n5, n6, unit, v, g5, g6, notes: [...new Set([...notes5, ...notes6])], extra, pair });
-  }
-  const AE_PAIR = { na: 'ナトリウム', k: 'カリウム', ca: 'カルシウム' };
-  const shown = rows.filter(r => {
-    if (!r.pair) return true;
-    const mates = rows.filter(o => o.pair === r.pair);
-    const bad = o => (o.g5 && o.g5.hi > 0) || (o.g6 && o.g6.hi > 0);
-    if (mates.some(bad)) return bad(r);
-    if (r !== mates[0]) return false;                               // どちらも異常なしなら1行だけ「0」で出す
-    if (mates.length > 1) Object.assign(r, { n5: `${AE_PAIR[r.pair]}（高・低とも該当なし）`, n6: '', extra: '', notes: [] });
-    return true;
-  });
-
-  const out = $('ae-out'), diff = shown.filter(r => aeTxt(r.g5) !== aeTxt(r.g6));
-  if (!shown.length) {
-    box('r-ae', 'v5.0 と v6.0 の違い', null, '検査値を入れると両版の Grade を並べて表示します');
-    out.innerHTML = '';
-  } else {
-    box('r-ae', 'v5.0 と v6.0 の違い', diff.length ? `${diff.length} 項目で Grade が異なる` : '入力した項目は同じ Grade',
-      diff.map(r => `${r.n6 || r.n5}：v5.0 Grade ${aeTxt(r.g5)} → v6.0 Grade ${aeTxt(r.g6)}`).join('<br>'), diff.length ? 'warn' : '');
-    const name = r => r.n6 ? `${r.n5}<small>v6.0：${r.n6}</small>` : r.n5;
-    const val = r => (r.v >= 1000 ? r.v.toLocaleString() : String(r.v)) + ' ' + r.unit;
-    const sub = r => [...r.notes, r.extra].filter(Boolean).map(t => `<small class="ae-n">${t}</small>`).join('');
-    out.innerHTML = `<table class="tier ae-tbl"><tr><th>項目</th><th>値</th><th>v5.0</th><th>v6.0</th></tr>`
-      + shown.map(r => `<tr class="${aeTxt(r.g5) !== aeTxt(r.g6) ? 'diff' : ''}"><td>${name(r)}${sub(r)}</td><td>${val(r)}</td>`
-        + `<td><span class="ae-g ${aeCls(r.g5)}">${aeTxt(r.g5)}</span></td><td><span class="ae-g ${aeCls(r.g6)}">${aeTxt(r.g6)}</span></td></tr>`).join('')
-      + '</table>'
-      + `<details class="ae-src"><summary>判定に使った基準の原文（v5.0 ／ v6.0）</summary>${shown.map(r => aeSrc(r.k, r.g5, r.g6)).join('')}</details>`;
-  }
   renderAESym();
 }
-
-// 原文の表。判定した Grade の行に印をつける
-function aeSrc(k, g5, g6) {
-  const E = AE_EN[k], li = (arr, g) => arr.map((t, i) => t === null ? '' :
-    `<li class="${g && i + 1 >= g.lo && i + 1 <= g.hi && g.hi > 0 ? 'hit' : ''}"><b>G${i + 1}</b> ${esc(t)}</li>`).join('');
-  const same = E.t5 === E.t6;
-  return `<div class="ae-srcitem"><div class="ae-st">v5.0：${esc(E.t5)}</div><ul>${li(E.v5, g5)}</ul>`
-    + `<div class="ae-st">v6.0：${esc(E.t6)}${same ? '' : '（用語が変わった）'}</div><ul>${li(E.v6, g6)}</ul></div>`;
+function aeRefTable(k, en) {
+  const o = AE_SYM_BY[k], E = AE_EN[k], j6 = o.j6 || o.j5, d = o.d || [], x = aeIn(k);
+  const P = { v5: aeTpl(k, 'v5', x), v6: aeTpl(k, 'v6', x) };
+  const text = (ver, i) => {                                       // [表示する文, 元の式（値を当てはめたときだけ）]
+    const tp = P[ver] && P[ver].t, tr = (ver === 'v5' ? o.j5 : j6)[i];
+    if (!tp || tp[i] === null || tp[i] === undefined) return [tp && tp[i] === null ? null : tr, ''];
+    const filled = aeFill(tp[i], x, false), sym = aeFill(tp[i], x, true);
+    return [filled, filled !== sym ? sym : ''];
+  };
+  const cell = (ver, i, e, badge) => {
+    const [t, f] = text(ver, i);
+    return t === null && e === null ? `<td class="na">${badge ? `<span class="ae-d">${badge}</span>` : ''}–</td>`
+      : `<td>${badge ? `<span class="ae-d">${badge}</span>` : ''}${t === null ? '–' : esc(t)}${f ? `<small class="ae-f">${esc(f)}</small>` : ''}${en && e !== null ? `<small class="ae-en">${esc(e)}</small>` : ''}</td>`;
+  };
+  let h = `<p class="ae-term">${esc(o.n)}${o.n6 ? ` → v6.0 では「${esc(o.n6)}」` : ''}<small>${esc(E.t5)}${E.t5 !== E.t6 ? ` → ${esc(E.t6)}` : ''}</small></p>`;
+  const br = [...new Set([P.v5, P.v6].filter(p => p && p.br).map(p => p.br))];
+  if (br.length) h += `<p class="ae-br">${br.map(esc).join('<br>')}</p>`;
+  h += `<table class="tier ae-ref"><tr><th>Grade</th><th>v5.0</th><th>v6.0</th></tr>`;
+  for (let i = 0; i < 5; i++) {
+    if (o.j5[i] === null && j6[i] === null && E.v5[i] === null && E.v6[i] === null) continue;
+    const di = d[i] === 'c' && (P.v5 || P.v6) && text('v5', i)[0] === text('v6', i)[0] ? '' : d[i];
+    h += `<tr class="${di && di !== 'p' ? 'diff' : ''}"><td>${i + 1}</td>${cell('v5', i, E.v5[i], '')}${cell('v6', i, E.v6[i], AE_D[di] || '')}</tr>`;
+  }
+  h += '</table>';
+  if ((k === 'ast' || k === 'alt') && has(x.U) && has(x.B) && x.B > 5 * x.U)
+    h += '<p class="ae-hint">治療前が基準上限の 5 倍を超える。v6.0 Grade 3 の「up to 5 x ULN」を治療前の上限と読むと、Grade 3 の条件に当てはまらない（要確認）</p>';
+  if (o.note) h += `<p class="ae-hint">${esc(o.note)}</p>`;
+  return h;
 }
 
 function renderAESym() {
   const k = $('ae-sym').value, el = $('ae-ref'), en = chk('ae-en');
+  const g = k.startsWith('g:') && AE_SETS.find(g => 'g:' + g.k === k);
+  const keys = !k ? [] : g ? g.items : AE_SYM_BY[k] ? [k] : [];
+  const rows = new Set(keys.map(k => AE_ROW_OF[k] || k).filter(r => AE_ROWS.some(R => R[0] === r)));
+  $('ae-base').hidden = !rows.size;
+  $('ae-inrows').querySelectorAll('[data-r]').forEach(e => { e.hidden = !rows.has(e.dataset.r); });
+  $('ae-sexrow').hidden = ![...rows].some(r => AE_ROWS.find(R => R[0] === r)[3] && Object.values(AE_ROWS.find(R => R[0] === r)[3]).some(([id]) => id in AE_SEXREF));
+  const hasB = [...rows].some(r => AE_ROWS.find(R => R[0] === r)[3].B);
+  $('ae-basehint').textContent = hasB ? '治療前は治療開始前の直近の値。空欄なら治療前は正常として表示します。PT-INR の治療前は抗凝固療法中のときだけ使います。' : '';
   if (!k) { el.innerHTML = ''; return; }
-  const o = AE_SYM_BY[k], E = AE_EN[k], j6 = o.j6 || o.j5, d = o.d || [];
-  const cell = (t, e, badge) => t === null && e === null ? `<td class="na">${badge ? `<span class="ae-d">${badge}</span>` : ''}–</td>`
-    : `<td>${badge ? `<span class="ae-d">${badge}</span>` : ''}${t === null ? '–' : esc(t)}${en && e !== null ? `<small class="ae-en">${esc(e)}</small>` : ''}</td>`;
-  let h = `<p class="ae-term">${esc(o.n)}${o.n6 ? ` → v6.0 では「${esc(o.n6)}」` : ''}<small>${esc(E.t5)}${E.t5 !== E.t6 ? ` → ${esc(E.t6)}` : ''}</small></p>`;
-  h += `<table class="tier ae-ref"><tr><th>Grade</th><th>v5.0</th><th>v6.0</th></tr>`;
-  for (let i = 0; i < 5; i++) {
-    if (o.j5[i] === null && j6[i] === null && E.v5[i] === null && E.v6[i] === null) continue;
-    h += `<tr class="${d[i] && d[i] !== 'p' ? 'diff' : ''}"><td>${i + 1}</td>${cell(o.j5[i], E.v5[i], '')}${cell(j6[i], E.v6[i], AE_D[d[i]] || '')}</tr>`;
-  }
-  h += '</table>';
-  if (o.note) h += `<p class="ae-hint">${esc(o.note)}</p>`;
-  el.innerHTML = h;
+  el.innerHTML = g ? `<p class="ae-grp">${esc(g.n)}：${g.items.length} 項目（上から ${g.items.map(k => esc(AE_SYM_BY[k].n)).join('・')}）</p>` + g.items.map(k => aeRefTable(k, en)).join('')
+    : AE_SYM_BY[k] ? aeRefTable(k, en) : '';
 }
+
+// ツール内の「項目を探す」：まとめての組と全項目から、日本語・英語・略語で探す（srNorm で表記ゆれを吸収）
+const AE_FIND = [...AE_SETS.map(g => ({ v: 'g:' + g.k, t: g.n + '（まとめて）', k: [g.n, g.kw, ...g.items.map(k => AE_SYM_BY[k].n)].join(' ') })),
+  ...[...AE_LABREF, ...AE_SYM].flatMap(([grp, items]) => items.map(o => ({ v: o.k, t: o.n + (o.n6 ? `（v6.0：${o.n6}）` : ''),
+    k: [o.n, o.n6, AE_EN[o.k].t5, AE_EN[o.k].t6, AE_ALIAS[o.k], grp].filter(Boolean).join(' ') })))];
+function aeFind() {
+  const q = $('ae-q').value, terms = srTerms(q), box = $('ae-qres');
+  if (!terms.length) { box.innerHTML = ''; return; }
+  const score = c => { const t = srNorm(c.t), k = srNorm(c.k); return terms.every(w => k.includes(w) || t.includes(w)) ? terms.reduce((a, w) => a + (t.startsWith(w) ? 3 : t.includes(w) ? 2 : 1), 0) : 0; };
+  const hits = AE_FIND.map(c => [c, score(c)]).filter(([, n]) => n > 0).sort((a, b) => b[1] - a[1]).slice(0, 10);
+  box.innerHTML = hits.length ? hits.map(([c]) => `<button type="button" data-v="${c.v}">${esc(c.t)}</button>`).join('')
+    : `<p>「${esc(q.trim())}」に一致する項目はありません（ここに載せている検査値・症状は ${AE_FIND.length - AE_SETS.length} 項目）</p>`;
+}
+function aePick(v) {
+  const sel = $('ae-sym'); sel.value = v; sel.dispatchEvent(new Event('change', { bubbles: true }));
+  $('ae-q').value = ''; $('ae-qres').innerHTML = ''; $('ae-q').blur();
+  setTimeout(() => $('ae-ref').scrollIntoView({ behavior: 'smooth', block: 'start' }), 60);
+}
+$('ae-q').addEventListener('input', aeFind);
+$('ae-q').addEventListener('keydown', e => { if (e.key === 'Enter') { const b = $('ae-qres').querySelector('button'); if (b) { e.preventDefault(); aePick(b.dataset.v); } } });
+$('ae-qres').addEventListener('click', e => { const b = e.target.closest('button[data-v]'); if (b) aePick(b.dataset.v); });
 
 const calcAll = () => { calcML(); calcFL(); calcCL(); calcHL(); calcAT(); calcCM(); calcCQ(); calcMD(); calcPM(); calcMM(); calcMT(); calcMR(); calcLR(); calcRC(); calcKD(); calcRX(); calcVC(); calcNT(); calcGM(); calcOP(); calcCT(); calcTL(); calcDM(); calcHC(); calcAE(); };
 
@@ -6749,7 +6772,7 @@ $('calc').addEventListener('click', e => { if (e.target.id === 'calc') openCalc(
 /* ---------- 症例の保存・呼び出し（端末内の localStorage） ---------- */
 const CASE_KEY = 'medical-cases', SEQ_KEY = 'medical-case-seq';
 let curCase = null;                                               // 表示中の症例の id
-const fields = () => [...document.querySelectorAll('main input, main select')];
+const fields = () => [...document.querySelectorAll('main input:not([data-nosave]), main select')];   // data-nosave（ツール内の検索欄）は保存しない
 const fkey = el => el.type === 'radio' ? 'r:' + el.name : el.id;
 const loadCases = () => { try { return JSON.parse(localStorage.getItem(CASE_KEY) || '[]'); } catch (e) { return []; } };
 const storeCases = cs => { try { localStorage.setItem(CASE_KEY, JSON.stringify(cs)); return true; } catch (e) { toast('保存できませんでした'); return false; } };
