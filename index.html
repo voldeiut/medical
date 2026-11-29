@@ -3627,7 +3627,7 @@ const OP_DRUGS = {
     solutions: [{ percent: '0.2%', mgPerMl: 2, ampoules: [[2, 1]] }, { percent: '1%', mgPerMl: 10, ampoules: [[20, 2]] }],
     starting: '0.5〜1.0 mg/日（電子添文・厚労省ガイダンス）。' },
   fen_inj: { name: 'フェンタニル/フェンタニル注', factors: [100, 100], step: 0.05,
-    solutions: [{ percent: '0.005%', mgPerMl: 0.05, ampoules: [[0.25, 5], [0.1, 2]] }],
+    solutions: [{ percent: '0.005%', mgPerMl: 0.05, ampoules: [[0.5, 10], [0.25, 5], [0.1, 2]] }],
     starting: '0.1〜0.3 mg/日（電子添文 6・厚労省ガイダンス）。' }
 };
 const OP_INJECTIONS = ['mor_inj', 'oxy_inj', 'hm_inj', 'fen_inj'];
@@ -3724,22 +3724,23 @@ function opPatchRx(drug, dose) {
 
 function opAmpoules(solution, dose, liquid) {
   // 麻薬の残液（廃棄量）が最も少ない組み合わせを選び、同じならアンプル数が少ないほう。
-  const [large, small] = solution.ampoules;
+  const types = solution.ampoules;
   let best = null;
-  const maxLarge = Math.ceil(dose / large[0] - 1e-9);
-  for (let a = 0; a <= maxLarge; a++) {
-    const rest = dose - a * large[0];
-    const b = small ? Math.max(0, Math.ceil(rest / small[0] - 1e-9)) : 0;
-    if (!small && rest > 1e-9) continue;
-    const mg = a * large[0] + b * (small ? small[0] : 0);
-    if (a + b === 0 || mg < dose - 1e-9) continue;
-    const waste = mg - dose, count = a + b;
-    if (!best || waste < best.waste - 1e-9 || (Math.abs(waste - best.waste) < 1e-9 && count < best.count)) best = { a, b, waste, count };
-  }
-  const boxes = [];
-  if (best.a) boxes.push(`${large[0]}mg/${large[1]}mL ${best.a}A`);
-  if (best.b) boxes.push(`${small[0]}mg/${small[1]}mL ${best.b}A`);
-  const capacity = best.a * large[1] + (small ? best.b * small[1] : 0);
+  const search = (i, counts, mg) => {
+    if (i === types.length) {
+      const count = counts.reduce((x, y) => x + y, 0);
+      if (!count || mg < dose - 1e-9) return;
+      const waste = mg - dose;
+      if (!best || waste < best.waste - 1e-9 || (Math.abs(waste - best.waste) < 1e-9 && count < best.count)) best = { counts, waste, count };
+      return;
+    }
+    const size = types[i][0];
+    const max = Math.ceil((dose - mg) / size - 1e-9);
+    for (let n = 0; n <= Math.max(0, max); n++) search(i + 1, [...counts, n], mg + n * size);
+  };
+  search(0, [], 0);
+  const boxes = types.map(([mg, mL], i) => best.counts[i] ? `${mg}mg/${mL}mL ${best.counts[i]}A` : '').filter(Boolean);
+  const capacity = types.reduce((sum, [, mL], i) => sum + best.counts[i] * mL, 0);
   return 'アンプル ' + boxes.join('＋') +
     (opNear(liquid, capacity) ? '' : `（うち ${opTextNumber(liquid, 4)} mL を使用。残液は廃棄）`) + '。';
 }
@@ -3803,13 +3804,13 @@ function opSwitch(from, to) {
   const a = OP_DRUGS[from.id], b = OP_DRUGS[to.id];
   if (a.patches) {
     if (b.patches) return '院内マニュアルに記載なし。';
-    // 院内マニュアル表2：24時間製剤（パシーフ・ピーガード・ナルサス）は剥がすと同時、それ以外（MSコンチン・モルペスを含む）は12時間後。
-    return b.times === 1 ? '先行薬を剥がすと同時に変更薬を開始。' : '先行薬を剥がして12時間後を目安に変更薬を開始。';
+    // 院内マニュアル表2（2026年4月更新）：貼付剤からはすべて剥がして12時間後。
+    return '先行薬を剥がして12時間後を目安に変更薬を開始。';
   }
   if (a.solutions) {
     if (b.solutions) return '先行薬の投与終了と同時に変更薬を開始。';
     if (b.patches) return '貼付6〜12時間後を目安に先行薬を減量もしくは中止。';
-    return '変更薬の開始2時間後を目安に先行薬を減量もしくは中止。';
+    return '変更薬の開始1〜2時間後を目安に先行薬を減量もしくは中止。';
   }
   if (!b.patches) return `先行薬の最終投与${a.times === 2 ? 12 : 24}時間後を目安に変更薬を開始。`;
   return (a.times === 2 ? '先行薬の投与と同時に貼付' : '先行薬の最終投与の12時間後を目安に貼付') + 'し、次回より変更薬のみ。';
