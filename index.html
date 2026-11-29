@@ -36,6 +36,10 @@
     --rc: #F2ECDD;   --rc-d: #9C8146;
     --cm: #E0ECEC;   --cm-d: #4F7F86;
     --cq: #E6E9F3;   --cq-d: #5F6F9A;
+    --hl: #F0E3F5;   --hl-d: #865494;
+    --at: #F8E5E1;   --at-d: #9F5E57;
+    --md: #F5DFE7;   --md-d: #9D536C;
+    --pm: #E1EDE0;   --pm-d: #4D785B;
   }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   body {
@@ -173,6 +177,19 @@
   .rc .ico { background: var(--rc); }  .rc { --acc: var(--rc-d); --tint: var(--rc); }
   .cm .ico { background: var(--cm); }  .cm { --acc: var(--cm-d); --tint: var(--cm); }
   .cq .ico { background: var(--cq); }  .cq { --acc: var(--cq-d); --tint: var(--cq); }
+  .hl .ico { background: var(--hl); }  .hl { --acc: var(--hl-d); --tint: var(--hl); }
+  .at .ico { background: var(--at); }  .at { --acc: var(--at-d); --tint: var(--at); }
+  .md .ico { background: var(--md); }  .md { --acc: var(--md-d); --tint: var(--md); }
+  .pm .ico { background: var(--pm); }  .pm { --acc: var(--pm-d); --tint: var(--pm); }
+  :is(.hl, .at, .md, .pm) .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  :is(.hl, .at, .md, .pm) select { min-width: 0; text-overflow: ellipsis; }
+  :is(.hl, .at, .md, .pm) .res { min-width: 0; overflow-wrap: anywhere; }
+  .grid.heme-genes { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: end; }
+  .heme-genes select { font-size: 16px; padding-inline: 8px; }
+  label.f .heme-test:has(option[value="1"]:checked) {
+    background: #FFE1DE; color: #A83931; border-color: #D9857E; font-weight: 700;
+  }
+  .heme-sex { font-size: 12px; color: var(--sub); }
   /* 治療効果判定の標的病変の表（ML・固形がん）。病変ごとの行のまとまり .lgrp が表示・非表示の単位 */
   .lgrp { display: contents; }
   .lgrp.off { display: none; }
@@ -364,7 +381,7 @@
 <body>
 <header>
   <div class="hrow">
-    <h1>Medi<span>Cal</span><em>for Hematologist</em><small id="build">ver 1.41<br>最終更新 2026-11-29 13:03</small></h1>
+    <h1>Medi<span>Cal</span><em>for Hematologist</em><small id="build">ver 2.00<br>最終更新 2026-11-29 14:40</small></h1>
     <div class="hright">
       <div class="icons">
         <button class="icbtn" id="casebtn" type="button" aria-label="症例リスト">
@@ -1063,6 +1080,160 @@
 </section>
 
 <!-- ================= CML リスク分類（ELTS・Sokal・Hasford・EUTOS）と病期 ================= -->
+<section class="card hl" id="hl">
+  <button class="head" type="button">
+    <div class="ico">
+      <svg viewBox="0 0 64 64" aria-hidden="true">
+        <!-- 2核に大きな核小体をもつ Reed–Sternberg 細胞 -->
+        <path d="M8 32c0-11 7-22 21-23 15-3 27 6 28 20 4 14-6 24-18 25-17 4-32-6-31-22Z" fill="#F8EAFB" stroke="#8D6198" stroke-width="2"/>
+        <path d="M15 30c-1-7 4-12 10-12 6 0 9 6 8 12s-6 10-11 9c-4-1-7-4-7-9Zm20 0c1-7 5-10 11-9 6 0 9 5 8 11s-6 10-11 9c-5-1-9-5-8-11Z" fill="#D4A8E1" stroke="#8D6198" stroke-width="1.8"/>
+        <circle cx="24" cy="28" r="4" fill="#8D6198"/><circle cx="44" cy="31" r="4" fill="#8D6198"/>
+        <path d="M20 46l3 1m22-1 3-1M16 17l2-1" stroke="#B683C0" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div class="ttl"><b>CHL&#8203;リスク分類</b><small>古典的ホジキンリンパ腫 ・ GHSG ・ EORTC ・ NCCN ・ IPS</small></div>
+    <svg class="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+  </button>
+  <div class="body">
+    <div class="resets"><span class="rl">入力値をクリア</span><button class="reset" type="button">このツールだけ</button><button class="reset all" type="button">症例全体</button></div>
+    <h3>病期・症状</h3>
+    <div class="grid">
+      <label class="f">Ann Arbor 病期<select id="hl-stage">
+        <option value="">未選択</option>
+        <option value="1">I</option>
+        <option value="2">II</option>
+        <option value="3">III</option>
+        <option value="4">IV</option>
+      </select></label>
+      <label class="f">年齢 <span class="unit">歳</span><input type="number" inputmode="numeric" id="hl-age" data-sync="age"></label>
+    </div>
+    <div class="checks sub" id="hl-limited-checks">
+      <label class="chk"><input type="checkbox" id="hl-b"><span>B 症状</span></label>
+      <label class="chk"><input type="checkbox" id="hl-infra"><span>横隔膜下だけの病変</span></label>
+    </div>
+    <h3>限局期の予後不良因子</h3>
+    <div class="grid">
+      <label class="f">縦隔腫瘤の最大横径 <span class="unit">cm（なければ 0）</span><input type="number" inputmode="decimal" id="hl-med"></label>
+      <label class="f">胸郭の最大内径（GHSG・NCCN） <span class="unit">cm</span><input type="number" inputmode="decimal" id="hl-tho"></label>
+      <label class="f">第5・6胸椎の高さの胸郭内径（EORTC、任意） <span class="unit">cm</span><input type="number" inputmode="decimal" id="hl-tho56"></label>
+      <label class="f">最大腫瘤径 <span class="unit">cm</span><input type="number" inputmode="decimal" id="hl-bulk" data-sync="lnmax"></label>
+      <label class="f">節外病変（E 病変）<select id="hl-e">
+        <option value="">未入力</option><option value="0">なし</option><option value="1">あり</option>
+      </select></label>
+      <label class="f">GHSG のリンパ節領域数<input type="number" inputmode="numeric" id="hl-ag"></label>
+      <label class="f">EORTC のリンパ節領域数<input type="number" inputmode="numeric" id="hl-ae"></label>
+      <label class="f">NCCN（Ann Arbor）のリンパ節領域数<input type="number" inputmode="numeric" id="hl-an"></label>
+      <label class="f">赤沈 <span class="unit">mm/時</span><input type="number" inputmode="decimal" id="hl-esr"></label>
+    </div>
+    <div class="results">
+      <div class="res full txt" id="r-hl-ratio"></div>
+      <div class="res full txt" id="r-hl-ghsg"></div>
+      <div class="res full txt" id="r-hl-eortc"></div>
+      <div class="res full txt" id="r-hl-nccn"></div>
+    </div>
+    <h3>進行期の IPS</h3>
+    <div class="grid">
+      <div class="f heme-sex">性別
+        <div class="seg" role="group" aria-label="性別">
+          <label><input type="radio" id="hl-sex-m" name="hl-sex" value="M" data-sync="sex"><span>男性</span></label>
+          <label><input type="radio" id="hl-sex-f" name="hl-sex" value="F" data-sync="sex"><span>女性</span></label>
+        </div>
+      </div>
+      <label class="f">Alb <span class="unit">g/dL</span><input type="number" inputmode="decimal" id="hl-alb" data-sync="alb"></label>
+      <label class="f">Hb <span class="unit">g/dL</span><input type="number" inputmode="decimal" id="hl-hb" data-sync="hb"></label>
+      <label class="f">WBC <span class="unit">/μL</span><input type="number" inputmode="numeric" id="hl-wbc" data-sync="wbc"></label>
+      <label class="f">リンパ球数 <span class="unit">/μL</span><input type="number" inputmode="numeric" id="hl-alc" data-sync="alc"></label>
+    </div>
+    <div class="results">
+      <div class="res full txt" id="r-hl-ips"></div>
+    </div>
+    <p class="note">限局期の予後不良因子（造血器腫瘍診療ガイドライン 2024 年版 表1、NCCN は 2023 年版）。GHSG は縦隔比 ≥1/3、E 病変、赤沈 ≥50（B 症状ありは ≥30）、領域 ≥3。IIB 期では縦隔比または E 病変の因子があれば進行期。EORTC は横隔膜上のみが対象で、縦隔比 ≥0.35、年齢 ≥50、同じ赤沈基準、領域 ≥4。NCCN は縦隔比 &gt;0.33、赤沈 ≥50、B 症状、領域 ≥4、最大腫瘤径 &gt;10 cm。<br>リンパ節領域の数え方は GHSG・EORTC で異なり、Ann Arbor の領域とも異なる。縦隔比の分母は GHSG・NCCN が胸郭の最大内径、EORTC は第5・6胸椎の高さの胸郭内径。EORTC 用の内径が未入力の場合、最大内径での比が ≥0.35 なら因子ありと判定する。<br>IPS は Alb &lt;4、Hb &lt;10.5、男性、年齢 ≥45、IV 期、WBC ≥15,000、リンパ球 &lt;600 または &lt;8% を各1点（Hasenclever D, Diehl V. N Engl J Med 1998;339:1506）。5年無増悪率は主に1980年代に ABVD・MOPP 系などで治療された15〜65歳の進行期（IIB を含む）のデータ。現在の治療では成績が良い。計算結果は目安。</p>
+  </div>
+</section>
+
+<section class="card at" id="at">
+  <button class="head" type="button">
+    <div class="ico">
+      <svg viewBox="0 0 64 64" aria-hidden="true">
+        <!-- 多分葉の核をもつ花細胞 -->
+        <path d="M7 32C7 17 18 8 32 8c15 0 24 10 25 23 0 12-8 24-22 25C20 57 7 47 7 32Z" fill="#F9E5E1" stroke="#AF6C64" stroke-width="2"/>
+        <path d="M31 28c-8-11 2-19 7-11 2 4 0 8-2 12 8-7 16-5 15 1-1 5-7 7-14 6 7 5 6 13 0 14-6 1-8-6-7-12-4 7-11 10-14 5-3-6 3-10 10-10-9-2-13-8-8-12 5-4 10 1 13 7Z" fill="#C793B7" stroke="#8D628C" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M13 18l3-3m35 28-2 3M22 51l3 1" stroke="#DC9D98" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div class="ttl"><b>ATL&#8203;病型分類</b><small>成人T細胞白血病・リンパ腫 ・ 下山分類 ・ 予後指標</small></div>
+    <svg class="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+  </button>
+  <div class="body">
+    <div class="resets"><span class="rl">入力値をクリア</span><button class="reset" type="button">このツールだけ</button><button class="reset all" type="button">症例全体</button></div>
+    <h3>病型の判定</h3>
+    <div class="grid">
+      <label class="f full">総リンパ球数（正常＋異常リンパ球の実数） <span class="unit">/μL</span><input type="number" inputmode="numeric" id="at-alc" data-sync="alc"></label>
+      <label class="f full">異常リンパ球（形態学的に明らかな ATL 細胞） <span class="unit">%</span><input type="number" inputmode="decimal" id="at-abn"></label>
+      <label class="f">LDH <span class="unit">U/L</span><input type="number" inputmode="decimal" id="at-ldh" data-sync="ldh"></label>
+      <label class="f">LDH 基準上限 <span class="unit">U/L</span><input type="number" inputmode="decimal" id="at-uln" data-sync="uln" value="222"></label>
+      <label class="f">補正Ca <span class="unit">mg/dL</span><input type="number" inputmode="decimal" id="at-ca" data-sync="ca"></label>
+    </div>
+    <h3>ATL 病変のある部位</h3>
+    <div class="checks">
+      <label class="chk"><input type="checkbox" id="at-ln"><span>リンパ節</span></label>
+      <label class="chk"><input type="checkbox" id="at-liver"><span>肝臓</span></label>
+      <label class="chk"><input type="checkbox" id="at-spl"><span>脾臓</span></label>
+      <label class="chk"><input type="checkbox" id="at-skin"><span>皮膚</span></label>
+      <label class="chk"><input type="checkbox" id="at-lung"><span>肺</span></label>
+      <label class="chk"><input type="checkbox" id="at-cns"><span>中枢神経系</span></label>
+      <label class="chk"><input type="checkbox" id="at-bone"><span>骨</span></label>
+      <label class="chk"><input type="checkbox" id="at-eff"><span>胸水</span></label>
+      <label class="chk"><input type="checkbox" id="at-asc"><span>腹水</span></label>
+      <label class="chk"><input type="checkbox" id="at-gi"><span>消化管</span></label>
+    </div>
+    <h3>組織学的に確認した ATL 病変</h3>
+    <div class="checks">
+      <label class="chk"><input type="checkbox" id="at-hln"><span>リンパ節</span></label>
+      <label class="chk"><input type="checkbox" id="at-hskin"><span>皮膚</span></label>
+      <label class="chk"><input type="checkbox" id="at-hlung"><span>肺</span></label>
+      <label class="chk"><input type="checkbox" id="at-hoth"><span>その他の部位</span></label>
+    </div>
+    <div class="results">
+      <div class="res full txt" id="r-at-type"></div>
+    </div>
+    <h3>慢性型の予後不良因子</h3>
+    <div class="grid">
+      <label class="f">BUN <span class="unit">mg/dL</span><input type="number" inputmode="decimal" id="at-bun"></label>
+      <label class="f">BUN 基準上限 <span class="unit">mg/dL</span><input type="number" inputmode="decimal" id="at-bunu" value="20"></label>
+      <label class="f">Alb <span class="unit">g/dL</span><input type="number" inputmode="decimal" id="at-alb" data-sync="alb"></label>
+      <label class="f">Alb 基準下限 <span class="unit">g/dL</span><input type="number" inputmode="decimal" id="at-albl" value="4.1"></label>
+    </div>
+    <div class="results">
+      <div class="res full txt" id="r-at-chronic" hidden></div>
+    </div>
+    <h3>予後指標</h3>
+    <div class="grid">
+      <label class="f">Ann Arbor 病期<select id="at-stage">
+        <option value="">未選択</option>
+        <option value="12">I〜II</option>
+        <option value="34">III〜IV</option>
+      </select></label>
+      <label class="f">PS<select id="at-ps">
+        <option value="">未選択</option>
+        <option value="0">0</option>
+        <option value="1">1</option>
+        <option value="2">2</option>
+        <option value="3">3</option>
+        <option value="4">4</option>
+      </select></label>
+      <label class="f">年齢 <span class="unit">歳</span><input type="number" inputmode="numeric" id="at-age" data-sync="age"></label>
+      <label class="f">sIL-2R <span class="unit">U/mL</span><input type="number" inputmode="numeric" id="at-sil2r"></label>
+    </div>
+    <div class="results">
+      <div class="res full txt" id="r-at-pi"></div>
+      <div class="res full txt" id="r-at-jcog"></div>
+      <div class="res full txt" id="r-at-iatl"></div>
+    </div>
+    <p class="note">病型は Ishitsuka K, et al. Lancet Oncol 2014;15:e517 のフローチャート（下山分類〔Shimoyama M. Br J Haematol 1991〕にもとづく）で判定する。抗 HTLV-1 抗体陽性（HTLV-1 キャリア）で ATL の発症が疑われるときに使う。チェックのない病変は「なし」として判定する。組織で確認したリンパ節・皮膚・肺は、病変のある部位にも含める。<br>慢性型の予後不良因子は BUN・LDH の上昇または Alb の低下（造血器腫瘍診療ガイドライン 2024 年版 表1 の注、Tsukasaki K, et al. J Clin Oncol 2009）。BUN・Alb の基準値の初期値は JCCLS 共用基準範囲。施設の基準値に置き換える。<br>皮膚に腫瘤を作る原発性皮膚腫瘤型（PCT-ATL）は下山分類でくすぶり型に入りうるが、改訂国際コンセンサス（Cook, J Clin Oncol 2019）は経過観察の対象にせず積極的治療を検討するとしている。<br>簡易 ATL-PI は III〜IV 期を2点、PS 2〜4・年齢 &gt;70・Alb &lt;3.5・sIL-2R &gt;20,000 を各1点（Katsuya H, et al. J Clin Oncol 2012;30:1635）。JCOG-PI は補正Ca ≥11.0 または PS 2〜4 で高リスク（Fukushima T, et al. Br J Haematol 2014;166:739）。iATL-PI は 1.51×log₁₀(sIL-2R)。sIL-2R ≤1,000、&gt;1,000〜6,000、&gt;6,000 で3群（Katsuya H, et al. Blood 2017;130:39）。計算結果は目安。</p>
+  </div>
+</section>
+
 <section class="card cm" id="cm">
   <button class="head" type="button">
     <div class="ico">
@@ -1191,6 +1362,215 @@
 </section>
 
 <!-- ================= ML 治療効果判定（Lugano 2014） ================= -->
+<section class="card md" id="md">
+  <button class="head" type="button">
+    <div class="ico">
+      <svg viewBox="0 0 64 64" aria-hidden="true">
+        <!-- 形や大きさの不ぞろいな血球 -->
+        <path d="M7 24c-1-8 6-14 13-12 6 1 9 6 7 12-1 6-6 10-12 8-5-1-8-4-8-8Z" fill="#EFB6C4" stroke="#AA6579" stroke-width="2"/>
+        <path d="M12 23c2-4 7-4 10-2m-7 5 3 1" fill="none" stroke="#C88295" stroke-width="2" stroke-linecap="round"/>
+        <path d="M30 17c4-6 13-9 19-3 4 3 3 7 7 11 4 6 0 15-8 17-8 2-15-2-17-8-3-6-4-11-1-17Z" fill="#F9E9F1" stroke="#AA6579" stroke-width="2"/>
+        <path d="M35 24c2-6 8-6 10-1 1 2-1 4-2 5-3 4-10 1-8-4Zm10 8c2-4 7-3 7 0 0 4-4 6-6 4-1-1-2-2-1-4Z" fill="#B686B5"/>
+        <path d="M10 46c2-4 6-4 10-5 5-2 10 1 11 6s-4 8-10 9c-7 1-13-4-11-10Z" fill="#F1BDC7" stroke="#AA6579" stroke-width="2"/>
+        <path d="M15 48c3-1 7-1 11-2m13 3 2 2m9-2 2 1" fill="none" stroke="#C88295" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div class="ttl"><b>MDS&#8203;リスク分類</b><small>骨髄異形成腫瘍 ・ IPSS ・ IPSS-R ・ IPSS-RA ・ IPSS-M</small></div>
+    <svg class="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+  </button>
+  <div class="body">
+    <div class="resets"><span class="rl">入力値をクリア</span><button class="reset" type="button">このツールだけ</button><button class="reset all" type="button">症例全体</button></div>
+    <h3>診断時・治療前の値</h3>
+    <div class="grid">
+      <label class="f">Hb <span class="unit">g/dL</span><input type="number" inputmode="decimal" id="md-hb" data-sync="hb"></label>
+      <label class="f">Plt <span class="unit">/μL</span><input type="number" inputmode="numeric" id="md-plt" data-sync="plt"></label>
+      <label class="f">好中球 <span class="unit">/μL</span><input type="number" inputmode="numeric" id="md-neu" data-sync="neu"></label>
+      <label class="f">骨髄芽球 <span class="unit">%</span><input type="number" inputmode="decimal" id="md-blast"></label>
+      <label class="f">年齢（IPSS-RA 用） <span class="unit">歳</span><input type="number" inputmode="decimal" id="md-age" data-sync="age"></label>
+      <label class="f">WBC <span class="unit">/μL（任意）</span><input type="number" inputmode="numeric" id="md-wbc" data-sync="wbc"></label>
+      <label class="f full">核型<select id="md-cyto">
+        <option value="">未検査</option>
+        <option value="y">−Y 単独</option>
+        <option value="d11q">del(11q) 単独</option>
+        <option value="nl">正常核型</option>
+        <option value="d5q">del(5q) 単独</option>
+        <option value="d20q">del(20q) 単独</option>
+        <option value="d12p">del(12p) 単独</option>
+        <option value="dbl5q">del(5q) を含む2異常（もう一方は7番染色体の異常以外）</option>
+        <option value="d7q">del(7q) 単独</option>
+        <option value="p8">+8 単独</option>
+        <option value="p19">+19 単独</option>
+        <option value="i17q">i(17q) 単独</option>
+        <option value="o7">−7・del(7q) 以外の7番染色体異常を含む単独・2異常</option>
+        <option value="m7">−7 単独</option>
+        <option value="inv3">inv(3)/t(3q)/del(3q) 単独</option>
+        <option value="dbl7">−7/del(7q) を含む2異常</option>
+        <option value="cx3">複雑核型：3異常</option>
+        <option value="cx4">複雑核型：4異常以上</option>
+        <option value="oth">その他の単独・2異常（7番染色体の異常・上の選択肢以外）</option>
+      </select></label>
+    </div>
+    <div class="results">
+      <div class="res full txt" id="r-md-ipss"></div>
+      <div class="res full txt" id="r-md-ipssr"></div>
+      <div class="res full txt" id="r-md-ipssra"></div>
+    </div>
+    <h3>IPSS-M（遺伝子パネル）</h3>
+    <div class="grid">
+      <label class="f full">遺伝子パネル<select id="md-ngs">
+        <option value="">未実施</option>
+        <option value="1">実施</option>
+      </select></label>
+    </div>
+    <div id="md-panel" hidden>
+      <div class="grid">
+        <label class="f full">TP53 変異の数<select id="md-tp53">
+          <option value="0">なし</option>
+          <option value="1">1個</option>
+          <option value="2">2個以上</option>
+          <option value="">未検査</option>
+        </select></label>
+      </div>
+      <div class="grid sub" id="md-tp53-detail" hidden>
+        <label class="f">TP53 の VAF <span class="unit">%（任意）</span><input type="number" inputmode="decimal" id="md-tp53vaf"></label>
+        <label class="f full">TP53 の LOH（CN-LOH）または 17p 欠失<select id="md-tp53loh">
+          <option value="">未検査（どちらかが未評価）</option>
+          <option value="0">なし（CN-LOH・17p 欠失とも否定）</option>
+          <option value="1">あり（CN-LOH または 17p 欠失）</option>
+        </select></label>
+      </div>
+      <p class="note">遺伝子ごとに陰性・陽性・未検査を選ぶ。FLT3 は ITD・TKD、KMT2A-PTD は MLL-PTD。</p>
+      <h3>主要遺伝子</h3>
+      <div class="grid heme-genes">
+        <label class="f">FLT3<select class="heme-test" id="md-g-flt3"><option value="0">陰性</option><option value="1">陽性</option><option value="">未検査</option></select></label>
+        <label class="f">KMT2A-PTD<select class="heme-test" id="md-g-mllptd"><option value="0">陰性</option><option value="1">陽性</option><option value="">未検査</option></select></label>
+        <label class="f">SF3B1<select class="heme-test" id="md-g-sf3b1"><option value="0">陰性</option><option value="1">陽性</option><option value="">未検査</option></select></label>
+        <label class="f">NPM1<select class="heme-test" id="md-g-npm1"><option value="0">陰性</option><option value="1">陽性</option><option value="">未検査</option></select></label>
+        <label class="f">RUNX1<select class="heme-test" id="md-g-runx1"><option value="0">陰性</option><option value="1">陽性</option><option value="">未検査</option></select></label>
+        <label class="f">NRAS<select class="heme-test" id="md-g-nras"><option value="0">陰性</option><option value="1">陽性</option><option value="">未検査</option></select></label>
+        <label class="f">ETV6<select class="heme-test" id="md-g-etv6"><option value="0">陰性</option><option value="1">陽性</option><option value="">未検査</option></select></label>
+        <label class="f">IDH2<select class="heme-test" id="md-g-idh2"><option value="0">陰性</option><option value="1">陽性</option><option value="">未検査</option></select></label>
+        <label class="f">CBL<select class="heme-test" id="md-g-cbl"><option value="0">陰性</option><option value="1">陽性</option><option value="">未検査</option></select></label>
+        <label class="f">EZH2<select class="heme-test" id="md-g-ezh2"><option value="0">陰性</option><option value="1">陽性</option><option value="">未検査</option></select></label>
+        <label class="f">U2AF1<select class="heme-test" id="md-g-u2af1"><option value="0">陰性</option><option value="1">陽性</option><option value="">未検査</option></select></label>
+        <label class="f">SRSF2<select class="heme-test" id="md-g-srsf2"><option value="0">陰性</option><option value="1">陽性</option><option value="">未検査</option></select></label>
+        <label class="f">DNMT3A<select class="heme-test" id="md-g-dnmt3a"><option value="0">陰性</option><option value="1">陽性</option><option value="">未検査</option></select></label>
+        <label class="f">ASXL1<select class="heme-test" id="md-g-asxl1"><option value="0">陰性</option><option value="1">陽性</option><option value="">未検査</option></select></label>
+        <label class="f">KRAS<select class="heme-test" id="md-g-kras"><option value="0">陰性</option><option value="1">陽性</option><option value="">未検査</option></select></label>
+      </div>
+      <h3>残りの15遺伝子</h3>
+      <div class="grid heme-genes">
+        <label class="f">BCOR<select class="heme-test" id="md-g-bcor"><option value="0">陰性</option><option value="1">陽性</option><option value="">未検査</option></select></label>
+        <label class="f">BCORL1<select class="heme-test" id="md-g-bcorl1"><option value="0">陰性</option><option value="1">陽性</option><option value="">未検査</option></select></label>
+        <label class="f">CEBPA<select class="heme-test" id="md-g-cebpa"><option value="0">陰性</option><option value="1">陽性</option><option value="">未検査</option></select></label>
+        <label class="f">ETNK1<select class="heme-test" id="md-g-etnk1"><option value="0">陰性</option><option value="1">陽性</option><option value="">未検査</option></select></label>
+        <label class="f">GATA2<select class="heme-test" id="md-g-gata2"><option value="0">陰性</option><option value="1">陽性</option><option value="">未検査</option></select></label>
+        <label class="f">GNB1<select class="heme-test" id="md-g-gnb1"><option value="0">陰性</option><option value="1">陽性</option><option value="">未検査</option></select></label>
+        <label class="f">IDH1<select class="heme-test" id="md-g-idh1"><option value="0">陰性</option><option value="1">陽性</option><option value="">未検査</option></select></label>
+        <label class="f">NF1<select class="heme-test" id="md-g-nf1"><option value="0">陰性</option><option value="1">陽性</option><option value="">未検査</option></select></label>
+        <label class="f">PHF6<select class="heme-test" id="md-g-phf6"><option value="0">陰性</option><option value="1">陽性</option><option value="">未検査</option></select></label>
+        <label class="f">PPM1D<select class="heme-test" id="md-g-ppm1d"><option value="0">陰性</option><option value="1">陽性</option><option value="">未検査</option></select></label>
+        <label class="f">PRPF8<select class="heme-test" id="md-g-prpf8"><option value="0">陰性</option><option value="1">陽性</option><option value="">未検査</option></select></label>
+        <label class="f">PTPN11<select class="heme-test" id="md-g-ptpn11"><option value="0">陰性</option><option value="1">陽性</option><option value="">未検査</option></select></label>
+        <label class="f">SETBP1<select class="heme-test" id="md-g-setbp1"><option value="0">陰性</option><option value="1">陽性</option><option value="">未検査</option></select></label>
+        <label class="f">STAG2<select class="heme-test" id="md-g-stag2"><option value="0">陰性</option><option value="1">陽性</option><option value="">未検査</option></select></label>
+        <label class="f">WT1<select class="heme-test" id="md-g-wt1"><option value="0">陰性</option><option value="1">陽性</option><option value="">未検査</option></select></label>
+      </div>
+    </div>
+    <div class="results">
+      <div class="res full txt" id="r-md-ipssm"></div>
+    </div>
+    <p class="note">IPSS は核型・骨髄芽球・血球減少の系統数（Hb &lt;10、好中球 &lt;1,800、Plt &lt;10万）。Low 0、Int-1 0.5〜1、Int-2 1.5〜2、High ≥2.5 点（Greenberg P, et al. Blood 1997;89:2079、造血器腫瘍診療ガイドライン 2024 年版 表1・2）。<br>IPSS-R は核型・骨髄芽球・Hb・Plt・好中球の合計点。IPSS-RA は (年齢−70)×(0.05−合計点×0.005) を加える。両スコアとも群の上限は Very low 1.5、Low 3、Intermediate 4.5、High 6 点で、6 点超が Very high（Greenberg PL, et al. Blood 2012;120:2454, Tables 2〜4）。IPSS-RA の年齢補正は生存の予測用で、AML 移行の予測には使わない。<br>IPSS の芽球の小数の扱いは原著に明記がないため、&gt;10〜20%、&gt;20〜30% として扱う。2異常・複雑核型の数は同一クローン内で数える。独立したクローンの非複雑な異常は Intermediate。<br>IPSS-M は一次性・治療関連 MDS の診断時・治療前の値を使う。血球数・骨髄芽球・核型・遺伝子変異を使う（Bernard E, et al. NEJM Evidence 2022、著者らの公式 R パッケージ papaemmelab/ipssm）。計算結果は目安。</p>
+  </div>
+</section>
+
+<section class="card pm" id="pm">
+  <button class="head" type="button">
+    <div class="ico">
+      <svg viewBox="0 0 64 64" aria-hidden="true">
+        <!-- 骨髄の線維と涙滴赤血球 -->
+        <path d="M5 19c11-11 16 16 31 8 10-5 12-16 23-14M5 29c13-12 19 12 31 8 8-3 12-13 22-14M5 39c13-11 19 11 32 7 9-3 13-12 23-12M6 49c13-10 17 10 29 6 9-3 16-11 24-10" fill="none" stroke="#7EA88D" stroke-width="2" stroke-linecap="round"/>
+        <path d="M32 6c-6 12-13 14-13 25 0 7 6 12 13 12 8 0 13-5 13-12C45 22 40 18 32 6Z" fill="#E9AFAF" stroke="#A5686F" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M26 32c0-3 2-5 5-6m-3 10c2 1 5 1 7 0" fill="none" stroke="#C5808B" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div class="ttl"><b>PMF&#8203;リスク分類</b><small>骨髄線維症 ・ IPSS／DIPSS ・ 分子スコア ・ MYSEC-PM</small></div>
+    <svg class="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+  </button>
+  <div class="body">
+    <div class="resets"><span class="rl">入力値をクリア</span><button class="reset" type="button">このツールだけ</button><button class="reset all" type="button">症例全体</button></div>
+    <h3>病型・血算</h3>
+    <div class="grid">
+      <label class="f full">病型<select id="pm-type">
+        <option value="pmf">原発性骨髄線維症</option>
+        <option value="sec">PV・ET 後の骨髄線維症</option>
+      </select></label>
+      <label class="f">年齢 <span class="unit">歳</span><input type="number" inputmode="decimal" id="pm-age" data-sync="age"></label>
+      <div class="f heme-sex">性別
+        <div class="seg" role="group" aria-label="性別">
+          <label><input type="radio" id="pm-sex-m" name="pm-sex" value="M" data-sync="sex"><span>男性</span></label>
+          <label><input type="radio" id="pm-sex-f" name="pm-sex" value="F" data-sync="sex"><span>女性</span></label>
+        </div>
+      </div>
+      <label class="f">Hb <span class="unit">g/dL</span><input type="number" inputmode="decimal" id="pm-hb" data-sync="hb"></label>
+      <label class="f">WBC <span class="unit">/μL</span><input type="number" inputmode="numeric" id="pm-wbc" data-sync="wbc"></label>
+      <label class="f">Plt <span class="unit">/μL</span><input type="number" inputmode="numeric" id="pm-plt" data-sync="plt"></label>
+      <label class="f">末梢血芽球 <span class="unit">%</span><input type="number" inputmode="decimal" id="pm-bl"></label>
+    </div>
+    <div class="checks sub">
+      <label class="chk"><input type="checkbox" id="pm-sym"><span>全身症状（発熱・夜間盗汗・体重減少）の持続</span></label>
+      <label class="chk"><input type="checkbox" id="pm-tx"><span>赤血球輸血の必要性（MF による貧血で、現在必要）</span></label>
+    </div>
+    <div class="results">
+      <div class="res full txt" id="r-pm-ipss"></div>
+      <div class="res full txt" id="r-pm-dipss"></div>
+    </div>
+    <h3>骨髄所見・遺伝子</h3>
+    <div class="grid">
+      <label class="f">骨髄の線維化<select id="pm-fib">
+        <option value="">未検査</option>
+        <option value="0">grade 0〜1</option>
+        <option value="1">grade ≥2</option>
+      </select></label>
+      <label class="f full">核型<select id="pm-cyto">
+        <option value="">未検査</option>
+        <option value="fav">正常核型、または単独の 13q−・+9・20q−・1番染色体の転座/重複・性染色体異常（−Y を含む）</option>
+        <option value="vhr">−7・i(17q)・inv(3)・12p−・11q23 再構成のいずれかを含む</option>
+        <option value="vhr2">inv(3) 以外の 3q21 異常・12p− を伴わない 12p11.2 異常・11q23 再構成のない 11q−、または +8・+9 以外の常染色体トリソミー（+21・+19 など）を含み、異常は2個以下（上の異常・+8・−5/5q−・7q− なし）</option>
+        <option value="vhrx">直前の選択肢の異常を含み、異常が3個以上、または +8・−5/5q−・7q− を伴う</option>
+        <option value="unf">+8・−5/5q−・7q− を含む、または複雑核型（3個以上）（VHR の異常なし）</option>
+        <option value="oth">上記以外の異常（異常は2個以下）</option>
+      </select></label>
+      <label class="f full">ドライバー変異<select id="pm-drv">
+        <option value="">未検査</option>
+        <option value="c1">CALR type 1・type 1 様</option>
+        <option value="c2">CALR type 2・type 2 様</option>
+        <option value="cu">CALR（型は不明）</option>
+        <option value="jak2">JAK2 V617F</option>
+        <option value="mpl">MPL</option>
+        <option value="tn">いずれもなし（triple negative）</option>
+      </select></label>
+    </div>
+    <h3>HMR 遺伝子</h3>
+    <div class="grid heme-genes">
+      <label class="f">ASXL1<select class="heme-test" id="pm-g-asxl1"><option value="">未検査</option><option value="0">陰性</option><option value="1">陽性</option></select></label>
+      <label class="f">SRSF2<select class="heme-test" id="pm-g-srsf2"><option value="">未検査</option><option value="0">陰性</option><option value="1">陽性</option></select></label>
+      <label class="f">EZH2<select class="heme-test" id="pm-g-ezh2"><option value="">未検査</option><option value="0">陰性</option><option value="1">陽性</option></select></label>
+      <label class="f">IDH1<select class="heme-test" id="pm-g-idh1"><option value="">未検査</option><option value="0">陰性</option><option value="1">陽性</option></select></label>
+      <label class="f">IDH2<select class="heme-test" id="pm-g-idh2"><option value="">未検査</option><option value="0">陰性</option><option value="1">陽性</option></select></label>
+      <label class="f">U2AF1 Q157<select class="heme-test" id="pm-g-u2af1"><option value="">未検査</option><option value="0">陰性</option><option value="1">陽性</option></select></label>
+    </div>
+    <div class="results">
+      <div class="res full txt" id="r-pm-dipssplus"></div>
+      <div class="res full txt" id="r-pm-mipss70"></div>
+      <div class="res full txt" id="r-pm-mipssv2"></div>
+      <div class="res full txt" id="r-pm-gipss"></div>
+      <div class="res full txt" id="r-pm-mysec" hidden></div>
+    </div>
+    <p class="note">IPSS は診断時の年齢 &gt;65、全身症状、Hb &lt;10、WBC &gt;25,000、芽球 ≥1% を各1点（Cervantes F, et al. Blood 2009;113:2895）。DIPSS は経過中に使い、Hb の配点が2点（Passamonti F, et al. Blood 2010;115:1703）。DIPSS-plus は DIPSS の群を0〜3点とし、予後不良核型・Plt &lt;10万・赤血球輸血の必要性を各1点加える（Gangat N, et al. J Clin Oncol 2011;29:392、造血器腫瘍診療ガイドライン 2024 年版 表8）。予後不良核型は複雑核型（3個以上）または +8・−7/7q−・i(17q)・−5/5q−・12p−・inv(3)・11q23 再構成を含む核型。<br>MIPSS70 は 70 歳以下の移植年齢の PMF で開発され、血算・芽球・線維化・全身症状・CALR・HMR を用いる（Guglielmelli P, et al. J Clin Oncol 2018;36:310）。MIPSS70+ ver2.0 は性別ごとの貧血基準と核型を使い、HMR に U2AF1 Q157 を含める（Tefferi A, et al. J Clin Oncol 2018;36:1769）。GIPSS は核型、CALR、ASXL1、SRSF2、U2AF1 Q157 を使う（Tefferi A, et al. Leukemia 2018;32:1631）。<br>PV・ET 後の MYSEC-PM は二次性骨髄線維症の診断時の年齢×0.15 に、Hb &lt;11・芽球 ≥3%・CALR 変異なしを各2点、Plt &lt;15万・全身症状を各1点加える（Passamonti F, et al. Leukemia 2017;31:2726）。計算結果は目安。</p>
+  </div>
+</section>
+
 <section class="card lr" id="lr">
   <button class="head" type="button">
     <div class="ico">
@@ -1359,7 +1739,7 @@
     <h3>血液検査</h3>
     <div class="grid">
       <label class="f">β2MG <span class="unit">mg/L</span><input type="number" inputmode="decimal" id="mm-b2m"></label>
-      <label class="f">Alb <span class="unit">g/dL</span><input type="number" inputmode="decimal" id="mm-alb"></label>
+      <label class="f">Alb <span class="unit">g/dL</span><input type="number" inputmode="decimal" id="mm-alb" data-sync="alb"></label>
       <label class="f">LDH <span class="unit">U/L</span><input type="number" inputmode="decimal" id="mm-ldh" data-sync="ldh"></label>
       <label class="f">LDH 基準上限 <span class="unit">U/L</span><input type="number" inputmode="decimal" id="mm-uln" data-sync="uln" value="222"></label>
     </div>
@@ -1944,6 +2324,10 @@
 
     <h4>ツールごとのポイント</h4>
     <ul>
+      <li><b>CHLリスク分類</b> I〜II 期は各分類の領域数と、胸郭の最大内径・第5・6胸椎の高さの内径を分けて入力します。III〜IV 期と GHSG で進行期に該当する IIB 期は IPS を表示します。</li>
+      <li><b>ATL病型分類</b> 血算・LDH・補正Ca と、ATL 病変の部位・組織で確認した部位を入力します。フローチャートで病型を判定し、該当する予後指標を表示します。</li>
+      <li><b>MDSリスク分類</b> 診断時・治療前の値を入力します。IPSS-M は遺伝子ごとに陰性・陽性・未検査を選ぶと、欠測を補ったスコアと群の範囲を表示します。</li>
+      <li><b>PMFリスク分類</b> HMR 遺伝子ごとに検査結果を選ぶと、未検査の項目に応じてスコアの範囲を表示します。PV・ET 後の骨髄線維症では MYSEC-PM に二次性骨髄線維症の診断時年齢を使います。</li>
       <li><b>MLリスク分類</b>：IPI 系は上の欄、FLIPI・MIPI は下の欄を追加で入れます（年齢・LDH・病期などは共用）。</li>
       <li><b>ML治療効果判定</b>：Lugano 分類で判定します。上の切り替えで PET-CT と CT を選びます。PET-CT は、治療前に病変があった部位のうち<b>今回の PET で最も集積が高い部位</b>の SUVmax と、今回の肝・縦隔の SUVmax を入れると、Deauville スコアを自動で付けて判定します（肝以下なら CMR の範囲）。視覚評価と違うときはスコアを手で選びます。4・5 のときだけ治療前の PET と比べた集積の変化を選びます。新たな集積・骨髄も選ぶと CMR／PMR／NMR／PMD が確定します（治療終了時の PMR は残存病変として赤）。CT は標的病変（最大6個）の長径・短径を治療前と現在で入れます（cm）。いったん縮小した後の再増大を PD と判定するときは「＋ 最小時を追加」で最小時も入れます。</li>
       <li><b>固形がん治療効果判定</b>：RECIST 1.1 と iRECIST を切り替えます。標的病変（最大5個、腫瘤は長径・リンパ節は短径、mm）の治療前・現在を入れます。縮小した後の再増大を判定するときは「＋ 最小時を追加」で、径和が最小だった時点の各病変の径も入れます（径和はアプリが計算）。iRECIST では前回が iUPD なら、その理由と、前回（iUPD 時）の各病変の径（表の「前回」の列）、非標的・新病変の前回からの変化を入れると、iCPD（確定）・iUPD の継続・リセット（iCR/iPR/iSD）を判定します。</li>
@@ -4750,7 +5134,647 @@ function calcRC() {
       `確認できるさらなる増大はない${still.length ? `（進行のまま：${still.join('・')}）` : ''}。臨床的に安定なら次の評価で再確認` + (extra ? '<br>' + extra : '') + unkTxt(unk), unk.length || extra ? 'warn' : 'alert');
 }
 
-const calcAll = () => { calcML(); calcFL(); calcCL(); calcCM(); calcCQ(); calcMM(); calcMT(); calcMR(); calcLR(); calcRC(); calcKD(); calcRX(); calcVC(); calcNT(); calcGM(); calcOP(); calcCT(); calcTL(); calcDM(); };
+/* ---------- 血液疾患リスク分類の共通表示 ---------- */
+function hemeMissing(values, labels) {
+  return Object.keys(labels).filter(key => !has(values[key])).map(key => labels[key]);
+}
+
+/* ---------- MDS リスク分類 ---------- */
+// Greenberg P, et al. Blood 1997 と造血器腫瘍診療ガイドライン 2024 年版 表1・2。
+// Greenberg PL, et al. Blood 2012 Tables 2〜4。核型は IPSS-R、IPSS の点、IPSS-M のフラグの順。
+const MDS_CYTO = {
+  y: { r: 0, ipss: 0 }, d11q: { r: 0, ipss: 0.5 },
+  nl: { r: 1, ipss: 0 }, d5q: { r: 1, ipss: 0, del5q: true }, d20q: { r: 1, ipss: 0 },
+  d12p: { r: 1, ipss: 0.5 }, dbl5q: { r: 1, ipss: 0.5, del5q: true },
+  d7q: { r: 2, ipss: 1, del7q: true }, p8: { r: 2, ipss: 0.5 }, p19: { r: 2, ipss: 0.5 },
+  i17q: { r: 2, ipss: 0.5 }, o7: { r: 2, ipss: 1 }, oth: { r: 2, ipss: 0.5 }, m7: { r: 3, ipss: 1, del7q: true },
+  inv3: { r: 3, ipss: 0.5 }, dbl7: { r: 3, ipss: 1, del7q: true },
+  cx3: { r: 3, ipss: 1, complex: true }, cx4: { r: 4, ipss: 1, complex: true }
+};
+const MDS_CORE = { cyto: '核型', blast: '骨髄芽球', hb: 'Hb', plt: 'Plt' };
+const MDS_COUNTS = { ...MDS_CORE, neu: '好中球' };
+
+function mdsIpss(x) {
+  if (x.blast > 30) return null;
+  const cyto = MDS_CYTO[x.cyto].ipss;
+  const blast = x.blast < 5 ? 0 : x.blast <= 10 ? 0.5 : x.blast <= 20 ? 1.5 : 2;
+  const reduced = [x.hb < 10, x.neu < 1800, x.plt < 100000].filter(Boolean).length;
+  const counts = reduced >= 2 ? 0.5 : 0;
+  const score = cyto + blast + counts;
+  const group = score === 0 ? 'Low' : score <= 1 ? 'Int-1' : score <= 2 ? 'Int-2' : 'High';
+  return { cyto, blast, reduced, counts, score, group, alert: score >= 1.5 };
+}
+
+function mdsIpssr(x) {
+  if (x.blast > 30) return null;
+  const cyto = MDS_CYTO[x.cyto].r;
+  const blast = x.blast <= 2 ? 0 : x.blast < 5 ? 1 : x.blast <= 10 ? 2 : 3;
+  const hb = x.hb >= 10 ? 0 : x.hb >= 8 ? 1 : 1.5;
+  const plt = x.plt >= 100000 ? 0 : x.plt >= 50000 ? 0.5 : 1;
+  const neu = x.neu < 800 ? 0.5 : 0;
+  return { cyto, blast, hb, plt, neu, score: cyto + blast + hb + plt + neu };
+}
+
+function mdsIpssrCat(score) {
+  return score <= 1.5 ? 'Very low' : score <= 3 ? 'Low' : score <= 4.5 ? 'Intermediate' : score <= 6 ? 'High' : 'Very high';
+}
+
+function mdsIpssra(score, age) {
+  return score + (age - 70) * (0.05 - score * 0.005);
+}
+
+// Bernard E, et al. NEJM Evidence 2022。公式 R パッケージ papaemmelab/ipssm の IPSSMprocess.R・IPSSMmain.R。
+const IPSSM_GENES = {
+  flt3: [0.798, 0.0108], mllptd: [0.798, 0.0247], npm1: [0.43, 0.0112], runx1: [0.423, 0.126],
+  nras: [0.417, 0.0362], etv6: [0.391, 0.0216], idh2: [0.379, 0.0429], cbl: [0.295, 0.0473],
+  ezh2: [0.27, 0.0588], u2af1: [0.247, 0.0866], srsf2: [0.239, 0.158], dnmt3a: [0.221, 0.161],
+  asxl1: [0.213, 0.252], kras: [0.202, 0.0271]
+};
+const IPSSM_RESIDUAL = ['bcor', 'bcorl1', 'cebpa', 'etnk1', 'gata2', 'gnb1', 'idh1', 'nf1', 'phf6',
+                        'ppm1d', 'prpf8', 'ptpn11', 'setbp1', 'stag2', 'wt1'];
+const IPSSM_GENE_KEYS = [...Object.keys(IPSSM_GENES), 'sf3b1', ...IPSSM_RESIDUAL];
+const IPSSM_SF3B1_EXCLUSIONS = ['srsf2', 'stag2', 'bcor', 'bcorl1', 'runx1', 'nras'];
+const IPSSM_RESIDUAL_MEAN = 0.388;
+
+function ipssmTp53(x) {
+  if (x.tp53 === '0') return 0;
+  if (x.tp53 === '2') return 1;
+  if (x.tp53 !== '1') return null;
+  if (x.tp53vaf > 55 || x.tp53loh === '1') return 1;
+  return x.tp53loh === '0' ? 0 : null;
+}
+
+function ipssmSf3b1(cyto, genes) {
+  const sf3b1 = genes.sf3b1;
+  const isolated5q = cyto && cyto.del5q && !cyto.del7q && !cyto.complex;
+  let sf5q = null;
+  if (sf3b1 === 0 || (cyto && !isolated5q)) sf5q = 0;
+  else if (sf3b1 === 1 && isolated5q) sf5q = 1;
+
+  const exclusions = IPSSM_SF3B1_EXCLUSIONS.map(gene => genes[gene]);
+  let sfAlpha = null;
+  if (sf3b1 === 0 || sf5q === 1 || exclusions.includes(1)) sfAlpha = 0;
+  else if (sf3b1 === 1 && sf5q === 0 && exclusions.every(value => value === 0)) sfAlpha = 1;
+  return { sf5q, sfAlpha };
+}
+
+function ipssmResidual(genes) {
+  const values = IPSSM_RESIDUAL.map(gene => genes[gene]);
+  const missing = values.filter(value => !has(value)).length;
+  const positive = values.filter(value => value === 1).length;
+  const best = Math.min(positive, 2), worst = Math.min(positive + missing, 2);
+  const mean = best + Math.max((2 - positive) / 2 * (missing / values.length) * IPSSM_RESIDUAL_MEAN, 0);
+  return { best, mean, worst };
+}
+
+function ipssmScore(x) {
+  const cyto = MDS_CYTO[x.cyto], g = x.genes;
+  const { sf5q, sfAlpha } = ipssmSf3b1(cyto, g), residual = ipssmResidual(g);
+  // 各項目は観測値・係数・平均・best・worst の順。
+  const terms = [
+    [has(x.hb) ? Math.min(Math.max(x.hb, 4), 20) : null, -0.171, 9.87, 20, 4],
+    [has(x.plt) ? Math.min(x.plt / 1000, 250) / 100 : null, -0.222, 1.41, 2.5, 0],
+    [has(x.blast) ? Math.min(x.blast, 20) / 5 : null, 0.352, 0.922, 0, 4],
+    [cyto?.r, 0.287, 1.39, 0, 4],
+    [ipssmTp53(x), 1.18, 0.071, 0, 1],
+    [sf5q, 0.504, 0.0166, 0, 1],
+    [sfAlpha, -0.0794, 0.186, 1, 0],
+    ...Object.entries(IPSSM_GENES).map(([gene, [beta, mean]]) => [g[gene], beta, mean, 0, 1])
+  ];
+  return Object.fromEntries(['best', 'mean', 'worst'].map(scenario => {
+    let sum = 0.231 * (residual[scenario] - IPSSM_RESIDUAL_MEAN);
+    for (const [value, beta, mean, best, worst] of terms) {
+      const fill = scenario === 'best' ? best : scenario === 'worst' ? worst : mean;
+      sum += beta * ((value ?? fill) - mean);
+    }
+    return [scenario, Number(fmt(sum / Math.LN2, 2))];
+  }));
+}
+
+function ipssmCat(score) {
+  return score <= -1.5 ? 'Very Low' : score <= -0.5 ? 'Low' : score <= 0 ? 'Moderate Low'
+    : score <= 0.5 ? 'Moderate High' : score <= 1.5 ? 'High' : 'Very High';
+}
+
+function calcMD() {
+  const x = {
+    hb: num('md-hb'), plt: num('md-plt'), neu: num('md-neu'), blast: num('md-blast'),
+    age: num('md-age'), wbc: num('md-wbc'), cyto: $('md-cyto').value, tp53: $('md-tp53').value,
+    tp53vaf: num('md-tp53vaf'), tp53loh: $('md-tp53loh').value
+  };
+  const panel = $('md-ngs').value === '1';
+  $('md-panel').hidden = !panel;
+  $('md-tp53-detail').hidden = !panel || x.tp53 !== '1';
+
+  // WHO 第5版（Khoury JD, et al. Leukemia 2022）、ICC 2022（Arber DA, et al. Blood 2022）。
+  const aml = x.blast >= 20 ? 'WHO 第5版・ICC 2022 では骨髄または末梢血の芽球 ≥20% は AML（AML を規定する遺伝子異常があれば 20% 未満でも AML）。ICC では 10〜19% は MDS/AML' : '';
+  const missing = hemeMissing(x, MDS_COUNTS);
+  if (x.blast > 30) {
+    box('r-md-ipss', 'IPSS', null, 'IPSS の対象外（骨髄芽球 >30%）');
+  } else if (missing.length) {
+    box('r-md-ipss', 'IPSS', null, '未入力：' + missing.join('・'));
+  } else {
+    const r = mdsIpss(x);
+    box('r-md-ipss', 'IPSS', `${r.group} <small>（${r.score}点）</small>`,
+        `核型 ${r.cyto}・芽球 ${r.blast}・血球減少 ${r.reduced} 系統 ${r.counts}点`, r.alert ? 'alert' : '');
+  }
+  if (x.blast > 30) {
+    const outside = ['対象外（開発集団は芽球 30% まで）', aml].join('<br>');
+    box('r-md-ipssr', 'IPSS-R', null, outside);
+    box('r-md-ipssra', 'IPSS-RA', null, outside);
+  } else if (missing.length) {
+    box('r-md-ipssr', 'IPSS-R', null, ['未入力：' + missing.join('・'), aml].filter(Boolean).join('<br>'));
+    box('r-md-ipssra', 'IPSS-RA', null, '未入力：' + [...missing, ...hemeMissing(x, { age: '年齢' })].join('・'));
+  } else {
+    const r = mdsIpssr(x);
+    box('r-md-ipssr', 'IPSS-R', `${mdsIpssrCat(r.score)} <small>（${r.score}点）</small>`,
+        [`核型 ${r.cyto}・芽球 ${r.blast}・Hb ${r.hb}・Plt ${r.plt}・好中球 ${r.neu} 点`, aml].filter(Boolean).join('<br>'),
+        r.score > 4.5 ? 'alert' : '');
+    if (!has(x.age)) box('r-md-ipssra', 'IPSS-RA', null, '未入力：年齢');
+    else {
+      const score = mdsIpssra(r.score, x.age);
+      box('r-md-ipssra', 'IPSS-RA', `${mdsIpssrCat(score)} <small>（${fmt(score, 2)}点）</small>`,
+          `IPSS-R ${r.score}点を年齢 ${x.age} 歳で補正`, score > 4.5 ? 'alert' : '');
+    }
+  }
+
+  if (!panel) {
+    box('r-md-ipssm', 'IPSS-M', null, ['遺伝子パネル未実施：IPSS-M は算出しない', aml].filter(Boolean).join('<br>'));
+    return;
+  }
+  x.genes = Object.fromEntries(IPSSM_GENE_KEYS.map(g => [g, num('md-g-' + g)]));
+  const scores = ipssmScore(x), group = ipssmCat(scores.mean);
+  const best = ipssmCat(scores.best), worst = ipssmCat(scores.worst);
+  const outside = x.blast >= 20 || x.wbc >= 13000;
+  const missingGenes = IPSSM_GENE_KEYS.filter(g => x.genes[g] === null)
+    .map(g => g === 'mllptd' ? 'KMT2A-PTD（MLL-PTD）' : g.toUpperCase());
+  const tp53Missing = ipssmTp53(x) === null ? [x.tp53 === '1' ? 'TP53 の LOH・17p 欠失' : 'TP53 変異の数'] : [];
+  const mMissing = [...hemeMissing(x, MDS_CORE), ...tp53Missing, ...missingGenes];
+  const notes = [];
+  if (best !== worst) notes.push(`範囲 ${best}〜${worst}（判定保留）`);
+  if (mMissing.length) {
+    notes.push('未入力・未検査：' + mMissing.join('・'), '公式の計算機と同じく best・mean・worst で計算');
+  }
+  if (outside) notes.push('開発集団（芽球 &lt;20%、WBC &lt;13,000/μL）の範囲外。参考値');
+  if (aml) notes.push(aml);
+  box('r-md-ipssm', 'IPSS-M', `${group} <small>（${fmt(scores.mean, 2)}点）</small>`, notes.join('<br>'),
+      outside || best !== worst ? 'warn' : scores.mean > 0 ? 'alert' : '');
+}
+
+/* ---------- 骨髄線維症 リスク分類 ---------- */
+// DIPSS-plus は造血器腫瘍診療ガイドライン 2024 年版 表8、VHR は Tefferi A, et al. J Clin Oncol 2018 と Leukemia 2018。
+const PMF_CYTO = {
+  fav: { dp: 0, v2: 0, gipss: 0 },
+  vhr: { dp: 1, v2: 4, gipss: 2 },
+  vhr2: { dp: 0, v2: 4, gipss: 2 },
+  vhrx: { dp: 1, v2: 4, gipss: 2 },
+  unf: { dp: 1, v2: 3, gipss: 1 },
+  oth: { dp: 0, v2: 3, gipss: 1 }
+};
+const PMF_HMR70 = ['asxl1', 'srsf2', 'ezh2', 'idh1', 'idh2'];
+const PMF_HMRV2 = [...PMF_HMR70, 'u2af1'];
+const PMF_GIPSS_GENES = ['asxl1', 'srsf2', 'u2af1'];
+const PMF_GROUPS = ['低', '中間-1', '中間-2', '高'];
+
+// Cervantes F, et al. Blood 2009;113:2895。Passamonti F, et al. Blood 2010;115:1703。
+function pmfIpss(x, dynamic = false) {
+  return +(x.age > 65) + Number(x.sym) + (x.hb < 10 ? (dynamic ? 2 : 1) : 0)
+    + +(x.wbc > 25000) + +(x.bl >= 1);
+}
+const pmfDipssCat = score => score === 0 ? 0 : score <= 2 ? 1 : score <= 4 ? 2 : 3;
+
+// Gangat N, et al. J Clin Oncol 2011;29:392。造血器腫瘍診療ガイドライン 2024 年版 表8。
+function pmfDipssPlus(x) {
+  const base = pmfDipssCat(pmfIpss(x, true)) + +(x.plt < 100000) + Number(x.tx);
+  const karyotypes = x.cyto ? [PMF_CYTO[x.cyto].dp] : [0, 1];
+  return karyotypes.map(k => base + k);
+}
+
+function pmfCalrPoints(driver, anyCalr = false) {
+  if (!driver || (!anyCalr && driver === 'cu')) return [0, 1];
+  return [driver === 'c1' || (anyCalr && ['c2', 'cu'].includes(driver)) ? 0 : 1];
+}
+
+function pmfHmrCounts(genes, keys, cap) {
+  // 既知の陽性数から未検査がすべて陽性の場合まで列挙し、各スコアの上限で打ち切る。
+  const positive = keys.filter(gene => genes[gene] === 1).length;
+  const missing = keys.filter(gene => genes[gene] === null).length;
+  const min = Math.min(cap, positive), max = Math.min(cap, positive + missing);
+  return Array.from({ length: max - min + 1 }, (_, count) => min + count);
+}
+
+// Guglielmelli P, et al. J Clin Oncol 2018;36:310。
+function pmfMipss70(x) {
+  const base = +(x.hb < 10) + 2 * (x.wbc > 25000) + 2 * (x.plt < 100000) + +(x.bl >= 2) + Number(x.sym);
+  const fibrosis = x.fib === '' ? [0, 1] : [Number(x.fib)];
+  const hmr = pmfHmrCounts(x.genes, PMF_HMR70, 2);
+  return fibrosis.flatMap(f => pmfCalrPoints(x.drv).flatMap(calr => hmr.map(count => base + f + calr + count)));
+}
+
+// Tefferi A, et al. J Clin Oncol 2018;36:1769。
+function pmfAnemia(hb, sex) {
+  return hb < (sex === 'F' ? 8 : 9) ? 2 : hb < (sex === 'F' ? 10 : 11) ? 1 : 0;
+}
+
+function pmfMipssV2(x) {
+  const base = 2 * x.sym + +(x.bl >= 2);
+  const anemia = (x.sex ? [x.sex] : ['F', 'M']).map(sex => pmfAnemia(x.hb, sex));
+  const karyotypes = x.cyto ? [PMF_CYTO[x.cyto].v2] : [0, 3, 4];
+  const hmr = pmfHmrCounts(x.genes, PMF_HMRV2, 2).map(count => [0, 2, 3][count]);
+  return karyotypes.flatMap(k => pmfCalrPoints(x.drv).flatMap(calr =>
+    hmr.flatMap(g => anemia.map(a => base + k + 2 * calr + g + a))));
+}
+
+// Tefferi A, et al. Leukemia 2018;32:1631。
+function pmfGipss(x) {
+  const karyotypes = x.cyto ? [PMF_CYTO[x.cyto].gipss] : [0, 1, 2];
+  const hmr = pmfHmrCounts(x.genes, PMF_GIPSS_GENES, 3);
+  return karyotypes.flatMap(k => pmfCalrPoints(x.drv).flatMap(calr => hmr.map(count => k + calr + count)));
+}
+
+// Passamonti F, et al. Leukemia 2017;31:2726。
+function pmfMysec(x) {
+  const base = 0.15 * x.age + 2 * (x.hb < 11) + 2 * (x.bl >= 3) + +(x.plt < 150000) + Number(x.sym);
+  return pmfCalrPoints(x.drv, true).map(calr => base + 2 * calr);
+}
+
+function calcPM() {
+  const secondary = $('pm-type').value === 'sec';
+  $('r-pm-mysec').hidden = !secondary;
+  const x = {
+    age: num('pm-age'), sex: sexOf('pm-sex'), hb: num('pm-hb'), wbc: num('pm-wbc'), plt: num('pm-plt'),
+    bl: num('pm-bl'), sym: chk('pm-sym'), tx: chk('pm-tx'), fib: $('pm-fib').value,
+    cyto: $('pm-cyto').value, drv: $('pm-drv').value,
+    genes: Object.fromEntries(PMF_HMRV2.map(g => [g, num('pm-g-' + g)]))
+  };
+  const core = { hb: 'Hb', bl: '末梢血芽球' };
+  const clinical = { age: '年齢', ...core, wbc: 'WBC' };
+  const platelets = { plt: 'Plt' };
+  const secondaryNote = secondary ? 'PMF で作られたスコア（PV・ET 後は MYSEC-PM が推奨）' : '';
+  const calrUnknown = !x.drv || x.drv === 'cu';
+  const genomic = [!x.cyto && '核型', calrUnknown && 'CALR type 1/1様'];
+  const unknownGenes = keys => keys.filter(g => x.genes[g] === null)
+    .map(g => g === 'u2af1' ? 'U2AF1 Q157' : g.toUpperCase());
+  function render(key, title, required, scores, cat, survival, {
+    groups = PMF_GROUPS, alertAt = 2, unknown = [], fiveYear = [], note = secondaryNote, digits = 0
+  } = {}) {
+    const id = 'r-pm-' + key, missing = hemeMissing(x, required);
+    if (missing.length) {
+      box(id, title, null, ['未入力：' + missing.join('・'), note].filter(Boolean).join('<br>'));
+      return;
+    }
+    const points = scores();
+    const min = Math.min(...points), max = Math.max(...points);
+    const low = cat(min), high = cat(max);
+    const range = min === max ? fmt(min, digits) : `${fmt(min, digits)}〜${fmt(max, digits)}`;
+    const group = low === high ? groups[low] : `${groups[low]}〜${groups[high]}（判定保留）`;
+    const uncertain = unknown.filter(Boolean);
+    const notes = [
+      low === high ? `生存期間中央値 ${survival[low]}`
+        : `生存期間中央値（範囲の両端） ${survival[low]}／${survival[high]}`,
+      fiveYear.length && `5年生存率 ${fiveYear[low]}%${low !== high ? `〜${fiveYear[high]}%` : ''}`,
+      uncertain.length && `未検査・未選択：${uncertain.join('・')}`,
+      note
+    ].filter(Boolean).join('<br>');
+    box(id, title, `${group} <small>（${range}点）</small>`, notes, low !== high ? 'warn' : low >= alertAt ? 'alert' : '');
+  }
+  render('ipss', 'IPSS', clinical, () => [pmfIpss(x)], s => Math.min(3, s), ['11.3年', '7.9年', '4.0年', '2.3年']);
+  render('dipss', 'DIPSS', clinical, () => [pmfIpss(x, true)], pmfDipssCat, ['未到達', '14.2年', '4.0年', '1.5年']);
+  render('dipssplus', 'DIPSS-plus', { ...clinical, ...platelets }, () => pmfDipssPlus(x),
+      s => s <= 1 ? s : s <= 3 ? 2 : 3, ['15.4年', '6.5年', '2.9年', '1.3年'], { unknown: [!x.cyto && '核型'] });
+  render('mipss70', 'MIPSS70', { ...core, wbc: 'WBC', ...platelets }, () => pmfMipss70(x),
+      s => s <= 1 ? 0 : s <= 4 ? 1 : 2, ['27.7年', '7.1年', '2.3年'], {
+        groups: ['低', '中間', '高'], fiveYear: [95, 70, 29],
+        unknown: [x.fib === '' && '骨髄の線維化', calrUnknown && 'CALR type 1/1様', ...unknownGenes(PMF_HMR70)],
+        note: [x.age > 70 && '70歳以下で作られたスコア', secondaryNote].filter(Boolean).join('<br>')
+      });
+  render('mipssv2', 'MIPSS70+ ver2.0', core, () => pmfMipssV2(x),
+      s => s === 0 ? 0 : s <= 2 ? 1 : s <= 4 ? 2 : s <= 8 ? 3 : 4,
+      ['未到達', '16.4年', '7.7年', '4.1年', '1.8年'], {
+        groups: ['超低', '低', '中間', '高', '超高'], alertAt: 3,
+        unknown: [...genomic, ...unknownGenes(PMF_HMRV2), !x.sex && '性別'],
+        note: ['生存期間は70歳以下の集団の値', secondaryNote].filter(Boolean).join('<br>')
+      });
+  render('gipss', 'GIPSS', {}, () => pmfGipss(x), s => Math.min(3, s),
+      ['26.4年', '8.0年', '4.2年', '2.0年'], { unknown: [...genomic, ...unknownGenes(PMF_GIPSS_GENES)] });
+  if (secondary) {
+    render('mysec', 'MYSEC-PM', { age: '年齢', ...core, ...platelets }, () => pmfMysec(x),
+        s => s < 11 ? 0 : s < 14 ? 1 : s < 16 ? 2 : 3, ['未到達', '9.3年', '4.4年', '2.0年'],
+        { unknown: [!x.drv && 'CALR 変異'], note: '年齢は二次性骨髄線維症の診断時', digits: 2 });
+  }
+}
+
+/* ---------- ATL 病型分類 ---------- */
+// Ishitsuka K, et al. Lancet Oncol 2014;15:e517 のフローチャート。下山分類（Shimoyama M. Br J Haematol 1991）にもとづく。
+const ATL_REQUIRED = { alc: '総リンパ球数', abn: '異常リンパ球' };
+const ATL_SITE = {
+  ln: 'リンパ節', liver: '肝臓', spl: '脾臓', skin: '皮膚', lung: '肺', cns: '中枢神経系',
+  bone: '骨', eff: '胸水', asc: '腹水', gi: '消化管', hln: 'リンパ節', hskin: '皮膚', hlung: '肺', hoth: 'その他の部位'
+};
+const ATL_TYPES = {
+  acute: '急性型', lymphoma: 'リンパ腫型', chronic: '慢性型', smoldering: 'くすぶり型',
+  other: 'ATL 以外の可能性を考慮する', carrier: 'HTLV-1 キャリア'
+};
+const ATL_PCT_NOTE = '皮膚に腫瘤を作る原発性皮膚腫瘤型（PCT-ATL）は下山分類でくすぶり型に入りうるが、改訂国際コンセンサス（Cook, J Clin Oncol 2019）は経過観察の対象にせず積極的治療を検討するとしている。';
+
+function atlType(x) {
+  const required = hemeMissing(x, ATL_REQUIRED);
+  if (required.length) return { type: null, reasons: [], missing: required };
+
+  const left = x.alc >= 4000;
+  const lymphocytes = left ? '総リンパ球 ≥4,000' : '総リンパ球 <4,000';
+  const spread = ['cns', 'bone', 'eff', 'asc', 'gi'].filter(site => x[site]).map(site => ATL_SITE[site]);
+  const otherSites = ['liver', 'spl', 'skin', 'lung', 'ln']
+    .filter(site => x[site] || x['h' + site]).map(site => ATL_SITE[site]);
+  const hist = x.hln || x.hskin || x.hlung || x.hoth;
+  const threshold = left ? 2 : 1.5;
+  const ldhHigh = has(x.ldh) && x.uln > 0 ? x.ldh > threshold * x.uln : null;
+  const caHigh = has(x.ca) ? x.ca > 11 : null;
+  const above = ldhHigh === true || caHigh === true ? true : ldhHigh === false && caHigh === false ? false : null;
+
+  function walk(high) {
+    const reasons = [lymphocytes];
+    const finish = (type, ...path) => ({ type, reasons: [...reasons, ...path], missing: [] });
+    if (!left) {
+      if (x.hln) return x.abn > 1 ? finish('acute', 'リンパ節の組織病変あり', '異常リンパ球 >1%')
+        : finish('lymphoma', 'リンパ節の組織病変あり', '異常リンパ球 ≤1%');
+      reasons.push('リンパ節の組織病変なし');
+      if (spread.length) return finish('acute', spread.join('・') + 'の病変あり');
+      reasons.push('中枢神経などの病変なし');
+    }
+    if (high) {
+      const lab = [ldhHigh === true && `LDH >${threshold}N`, caHigh === true && '補正Ca >11.0'].filter(Boolean);
+      reasons.push(lab.join('・') || `LDH >${threshold}N または補正Ca >11.0`);
+      if (x.abn >= 5) return finish('acute', '異常リンパ球 ≥5%');
+      return finish(hist ? 'acute' : 'other', '異常リンパ球 <5%', hist ? '組織病変あり' : '組織病変なし');
+    }
+    reasons.push(`LDH ≤${threshold}N・補正Ca ≤11.0`);
+    if (left) {
+      if (spread.length) return finish('acute', spread.join('・') + 'の病変あり');
+      reasons.push('中枢神経などの病変なし');
+      if (x.abn >= 5) return finish('chronic', '異常リンパ球 ≥5%');
+      return finish(otherSites.length ? 'chronic' : 'other', '異常リンパ球 <5%',
+        otherSites.length ? otherSites.join('・') + 'の病変あり' : '肝・脾・皮膚・肺・リンパ節の病変なし');
+    }
+    if (x.abn >= 5) return finish('smoldering', '異常リンパ球 ≥5%');
+    const skinLungHist = x.hskin || x.hlung;
+    return finish(skinLungHist ? 'smoldering' : 'carrier', '異常リンパ球 <5%',
+      skinLungHist ? '皮膚または肺の組織病変あり' : '皮膚・肺の組織病変なし');
+  }
+
+  if (above !== null) return walk(above);
+  const high = walk(true), low = walk(false);
+  const missing = hemeMissing(x, { ldh: 'LDH', uln: 'LDH 基準上限', ca: '補正Ca' });
+  if (has(x.uln) && x.uln <= 0) missing.push('LDH 基準上限（正の値）');
+  if (high.type === low.type) {
+    if (high.reasons.join() === low.reasons.join()) return high;
+    return { ...high, reasons: [lymphocytes, `${missing.join('・')}が未入力でも、LDH・補正Caのどちらの分岐も同じ結果`] };
+  }
+  return { type: null, reasons: [], missing };
+}
+
+// 造血器腫瘍診療ガイドライン 2024 年版 表1 の注。Tsukasaki K, et al. J Clin Oncol 2009。
+function atlChronic(x) {
+  const missing = hemeMissing(x, { bun: 'BUN', bunu: 'BUN 基準上限', alb: 'Alb', albl: 'Alb 基準下限' });
+  const factors = [
+    has(x.bun, x.bunu) && x.bun > x.bunu && 'BUN > 基準上限',
+    x.ldh > x.uln && 'LDH > 基準上限',
+    has(x.alb, x.albl) && x.alb < x.albl && 'Alb < 基準下限'
+  ].filter(Boolean);
+  return { state: factors.length ? 'poor' : missing.length ? 'pending' : 'favorable', factors, missing };
+}
+
+// Katsuya H, et al. J Clin Oncol 2012;30:1635。
+function atlPi(x) {
+  const score = 2 * (x.stage === '34') + +(x.ps >= 2) + +(x.age > 70) + +(x.alb < 3.5) + +(x.sil2r > 20000);
+  return { score, group: score <= 2 ? '低' : score <= 4 ? '中間' : '高' };
+}
+
+// Fukushima T, et al. Br J Haematol 2014;166:739。
+function atlJcog(x) {
+  if (x.ca >= 11 || (has(x.ps) && x.ps >= 2)) return '高リスク';
+  return has(x.ca, x.ps) ? '中リスク' : null;
+}
+
+// Katsuya H, et al. Blood 2017;130:39。
+function atlIndolentPi(sil2r) {
+  return { score: 1.51 * Math.log10(sil2r), group: sil2r <= 1000 ? '低' : sil2r <= 6000 ? '中間' : '高' };
+}
+
+function calcAT() {
+  const x = {
+    alc: num('at-alc'), abn: num('at-abn'), ldh: num('at-ldh'), uln: num('at-uln'), ca: num('at-ca'),
+    bun: num('at-bun'), bunu: num('at-bunu'), alb: num('at-alb'), albl: num('at-albl'),
+    stage: $('at-stage').value, ps: num('at-ps'), age: num('at-age'), sil2r: num('at-sil2r'),
+    ...Object.fromEntries(Object.keys(ATL_SITE).map(site => [site, chk('at-' + site)]))
+  };
+  const { type, reasons, missing } = atlType(x);
+  const chronic = type === 'chronic' ? atlChronic(x) : null;
+  const acuteOrLymphoma = type === 'acute' || type === 'lymphoma';
+  const aggressive = acuteOrLymphoma || chronic?.state === 'poor';
+  const showPi = acuteOrLymphoma || !type, showJcog = aggressive || !type;
+  const showIatl = type === 'chronic' || type === 'smoldering' || !type;
+  $('r-at-chronic').hidden = !chronic;
+  $('r-at-pi').hidden = !showPi; $('r-at-jcog').hidden = !showJcog; $('r-at-iatl').hidden = !showIatl;
+
+  if (!type) box('r-at-type', '病型の判定', null, '未入力：' + missing.join('・'));
+  else {
+    const notes = [[...reasons, ATL_TYPES[type]].join(' → '), aggressive && 'aggressive ATL'];
+    if (type === 'smoldering') {
+      if (x.liver || x.spl || x.ln) notes.push('下山分類の表ではくすぶり型に肝・脾・リンパ節の病変はない。所見を確認');
+      if (x.skin || x.hskin) notes.push(ATL_PCT_NOTE);
+    }
+    box('r-at-type', '病型の判定', ATL_TYPES[type], notes.filter(Boolean).map(esc).join('<br>'),
+        aggressive ? 'alert' : type === 'other' ? 'warn' : '');
+  }
+
+  if (chronic) {
+    const title = '慢性型の予後不良因子';
+    if (chronic.state === 'poor') {
+      box('r-at-chronic', title, '予後不良因子を有する慢性型',
+          esc(chronic.factors.join('・')) + '<br>aggressive ATL として扱う', 'alert');
+    } else if (chronic.state === 'pending') {
+      box('r-at-chronic', title, '判定保留', '未入力：' + chronic.missing.join('・'), 'warn');
+    } else {
+      box('r-at-chronic', title, '予後不良因子を有しない慢性型', 'indolent ATL');
+    }
+  }
+
+  if (!type) {
+    box('r-at-pi', '簡易 ATL-PI', null, '病型が決まると表示');
+    box('r-at-jcog', 'JCOG-PI', null, '病型が決まると表示');
+    box('r-at-iatl', 'iATL-PI', null, '病型が決まると表示');
+    return;
+  }
+  if (showPi) {
+    const need = hemeMissing(x, { stage: 'Ann Arbor 病期', ps: 'PS', age: '年齢', alb: 'Alb', sil2r: 'sIL-2R' });
+    if (need.length) box('r-at-pi', '簡易 ATL-PI', null, '未入力：' + need.join('・'));
+    else {
+      const { score, group } = atlPi(x);
+      box('r-at-pi', '簡易 ATL-PI', `${group} <small>（${score}点）</small>`, '', group === '高' ? 'alert' : '');
+    }
+  }
+  if (showJcog) {
+    const group = atlJcog(x);
+    if (!group) {
+      const missing = hemeMissing(x, { ca: '補正Ca', ps: 'PS' });
+      box('r-at-jcog', 'JCOG-PI', '判定保留', '未入力：' + missing.join('・'), 'warn');
+    } else {
+      const high = group === '高リスク';
+      box('r-at-jcog', 'JCOG-PI', group,
+          `開発集団の中央値 ${high ? 8 : 14}か月（外部検証では ${high ? 6 : 18}か月）`, high ? 'alert' : '');
+    }
+  }
+  if (showIatl) {
+    if (!has(x.sil2r) || x.sil2r <= 0) box('r-at-iatl', 'iATL-PI', null, '未入力：sIL-2R（正の値）');
+    else {
+      const { score, group } = atlIndolentPi(x.sil2r);
+      const median = { 低: '未到達', 中間: '5.5年', 高: '1.6年' };
+      box('r-at-iatl', 'iATL-PI', `${group} <small>（${fmt(score, 2)}点）</small>`,
+          `生存期間中央値 ${median[group]}`, group === '高' ? 'alert' : '');
+    }
+  }
+}
+
+/* ---------- 古典的ホジキンリンパ腫 リスク分類 ---------- */
+function chlMediastinalRatio(med, thorax) {
+  if (med === 0) return 0;
+  return has(med, thorax) && thorax > 0 ? med / thorax : null;
+}
+
+// 造血器腫瘍診療ガイドライン 2024 年版 表1（NCCN は 2023 年版）。
+function chlEarly(x) {
+  const r = chlMediastinalRatio(x.med, x.tho);
+  const r56 = x.tho56 > 0 ? chlMediastinalRatio(x.med, x.tho56) : null;
+  const ghsgBulk = r === null ? null : r * 3 >= 1 - EPS;
+  // 最大内径を分母にした縦隔比は EORTC 用の比の下限。
+  const eortcFromMax = r56 === null && r !== null && r >= 0.35;
+  // 縦隔腫瘤 0 cm なら分母に関係なく因子なし。
+  const eortcBulk = x.med === 0 ? false : r56 !== null ? r56 >= 0.35 : eortcFromMax ? true : null;
+  const iib = x.stage === '2' && x.b;
+  const advanced = iib && (ghsgBulk === true || x.e === true);
+  const advancedPending = iib && !advanced && (ghsgBulk === null || x.e === null);
+  const esr = x.b ? 30 : 50;
+  return {
+    r, r56, eortcFromMax, advanced, advancedPending,
+    ghsg: [
+      ['縦隔比 ≥1/3', ghsgBulk, '縦隔比'], ['節外病変（E 病変）', x.e, '節外病変（E 病変）'],
+      [`赤沈 ≥${esr}`, x.esr === null ? null : x.esr >= esr, '赤沈'],
+      ['リンパ節領域 ≥3', x.ag === null ? null : x.ag >= 3, 'GHSG のリンパ節領域数']
+    ],
+    eortc: [
+      ['縦隔比 ≥0.35', eortcBulk, 'EORTC の縦隔比'],
+      ['年齢 ≥50', x.age === null ? null : x.age >= 50, '年齢'],
+      [`赤沈 ≥${esr}`, x.esr === null ? null : x.esr >= esr, '赤沈'],
+      ['リンパ節領域 ≥4', x.ae === null ? null : x.ae >= 4, 'EORTC のリンパ節領域数']
+    ],
+    nccn: [
+      ['縦隔比 >0.33', r === null ? null : r > 0.33, '縦隔比'],
+      ['赤沈 ≥50', x.esr === null ? null : x.esr >= 50, '赤沈'], ['B 症状', x.b],
+      ['リンパ節領域 ≥4', x.an === null ? null : x.an >= 4, 'NCCN のリンパ節領域数'],
+      ['最大腫瘤径 >10 cm', x.bulk === null ? null : x.bulk > 10, '最大腫瘤径']
+    ]
+  };
+}
+
+// Hasenclever D, Diehl V. N Engl J Med 1998;339:1506。
+function chlIps(x) {
+  let lymph = null;
+  if (has(x.alc)) {
+    if (x.alc < 600) lymph = true;
+    else if (x.wbc > 0) lymph = x.alc / x.wbc < 0.08;
+  }
+  const factors = [
+    ['Alb <4', x.alb === null ? null : x.alb < 4, 'Alb'],
+    ['Hb <10.5', x.hb === null ? null : x.hb < 10.5, 'Hb'],
+    ['男性', x.sex ? x.sex === 'M' : null, '性別'],
+    ['年齢 ≥45', x.age === null ? null : x.age >= 45, '年齢'],
+    ['IV 期', x.stage === '4'],
+    ['WBC ≥15,000', x.wbc === null ? null : x.wbc >= 15000, 'WBC'],
+    ['リンパ球 <600/μL または <8%', lymph, has(x.alc) ? 'リンパ球割合（WBC）' : 'リンパ球数']
+  ];
+  const matched = factors.filter(([, present]) => present).map(([label]) => label);
+  const missing = factors.filter(([, present]) => present === null).map(([, , label]) => label);
+  return { min: matched.length, max: matched.length + missing.length, matched, missing };
+}
+
+function calcHL() {
+  const e = num('hl-e');
+  const x = {
+    stage: $('hl-stage').value, b: chk('hl-b'), e: e === null ? null : e === 1, infra: chk('hl-infra'),
+    med: num('hl-med'), tho: num('hl-tho'), tho56: num('hl-tho56'), esr: num('hl-esr'), bulk: num('hl-bulk'),
+    ag: num('hl-ag'), ae: num('hl-ae'), an: num('hl-an'),
+    age: num('hl-age'), sex: sexOf('hl-sex'), alb: num('hl-alb'), hb: num('hl-hb'), wbc: num('hl-wbc'), alc: num('hl-alc')
+  };
+  const lateStage = ['3', '4'].includes(x.stage);
+  $('hl-limited-checks').hidden = lateStage;
+  const early = chlEarly(x);
+  const ratioMissing = [
+    x.med === null && '縦隔腫瘤の最大横径',
+    !(x.tho > 0) && '胸郭の最大内径（正の値）'
+  ].filter(Boolean).join('・');
+  const eortcMissing = [
+    x.med === null && '縦隔腫瘤の最大横径',
+    !(x.tho56 > 0) && '第5・6胸椎の高さの胸郭内径（正の値）'
+  ].filter(Boolean).join('・');
+  box('r-hl-ratio', '縦隔比（GHSG・NCCN）', early.r === null ? null : fmt(early.r, 2), [
+    early.r === null && '未入力：' + ratioMissing,
+    x.med === 0 && '縦隔腫瘤なし',
+    early.r56 !== null && 'EORTC の縦隔比 ' + fmt(early.r56, 2)
+  ].filter(Boolean).join('<br>'));
+
+  for (const title of ['GHSG', 'EORTC', 'NCCN']) {
+    const key = title.toLowerCase(), id = 'r-hl-' + key;
+    if (!x.stage || lateStage) {
+      box(id, title, null, lateStage ? '進行期（III〜IV 期）' : '未入力：Ann Arbor 病期');
+      continue;
+    }
+    if (key === 'eortc' && x.infra) {
+      box(id, title, '対象外', '横隔膜上の病変が対象');
+      continue;
+    }
+    const factors = early[key].filter(([, present]) => present).map(([label]) => label);
+    const missing = early[key].filter(([, present]) => present === null)
+      .map(([, , label]) => label === '縦隔比' ? ratioMissing : label === 'EORTC の縦隔比' ? eortcMissing : label);
+    const details = [
+      factors.length && '該当因子：' + factors.join('・'),
+      key === 'eortc' && early.eortcFromMax && '胸郭の最大内径での縦隔比が ≥0.35 のため因子あり',
+      missing.length && '未入力：' + missing.join('・')
+    ].filter(Boolean).join('<br>');
+    if (key === 'ghsg' && early.advanced) {
+      box(id, title, '進行期', 'IIB 期で縦隔比 ≥1/3 または E 病変<br>' + details, 'alert');
+    } else if (key === 'ghsg' && early.advancedPending) {
+      box(id, title, '限局期予後不良〜進行期（判定保留）', details, 'warn');
+    } else if (factors.length) {
+      box(id, title, key === 'ghsg' ? '限局期予後不良' : '予後不良', details);
+    } else if (missing.length) {
+      box(id, title, '判定保留', details, 'warn');
+    } else {
+      box(id, title, key === 'ghsg' ? '限局期予後良好' : '予後良好', '予後不良因子なし');
+    }
+  }
+
+  const id = 'r-hl-ips', title = 'IPS';
+  if (!x.stage) box(id, title, null, '未入力：Ann Arbor 病期');
+  else if (!lateStage && !early.advanced) {
+    const pending = early.advancedPending;
+    box(id, title, null, pending ? '進行期で使う（GHSG の進行期判定保留）' : '進行期で使う', pending ? 'warn' : '');
+  } else {
+    const { min, max, matched, missing } = chlIps(x);
+    const ffp = [84, 77, 67, 60, 51, 42];
+    const lo = ffp[Math.min(min, 5)], hi = ffp[Math.min(max, 5)];
+    const pending = lo !== hi;
+    const score = (min === max ? `${min}点` : `${min}〜${max}点`) + (pending ? ' <small>（判定保留）</small>' : '');
+    const notes = [
+      `5年無増悪率 ${lo}${lo === hi ? '%' : `〜${hi}%`}`,
+      matched.length && '該当因子：' + esc(matched.join('・')),
+      missing.length && '未入力：' + missing.join('・')
+    ].filter(Boolean);
+    box(id, title, score, notes.join('<br>'), pending ? 'warn' : min >= 4 ? 'alert' : '');
+  }
+}
+
+const calcAll = () => { calcML(); calcFL(); calcCL(); calcHL(); calcAT(); calcCM(); calcCQ(); calcMD(); calcPM(); calcMM(); calcMT(); calcMR(); calcLR(); calcRC(); calcKD(); calcRX(); calcVC(); calcNT(); calcGM(); calcOP(); calcCT(); calcTL(); calcDM(); };
 
 /* ---------- 共通項目の同期（年齢・身長・体重・Cr・性別など） ---------- */
 const syncFrom = src => {
@@ -4943,6 +5967,18 @@ const MIGRATE = { 'mm-17p': 'mm-f17p', 'mm-414': 'mm-f414', 'mm-1416': 'mm-f1416
 const restore = ({ data, edited }) => {                          // 保存にない項目（後から増えた欄など）は初期値に戻す
   data = { ...data };
   for (const [o, n] of Object.entries(MIGRATE)) if (o in data && !(n in data)) data[n] = data[o] === true ? '1' : '';
+  // 旧版の症例では、新しい4ツールの共通欄を既存ツールに保存された値から補う。
+  const hemeFields = '#hl, #at, #md, #pm';
+  const shared = [...document.querySelectorAll('main [data-sync]')];
+  const legacyShared = shared.filter(el => !el.closest(hemeFields) && fkey(el) in data);
+  for (const el of shared.filter(el => el.closest(hemeFields))) {
+    const key = fkey(el);
+    if (key in data) continue;
+    const sources = legacyShared.filter(src => src.dataset.sync === el.dataset.sync).map(src => data[fkey(src)]);
+    const known = [...new Set(sources.filter(v => has(v)))];
+    if (known.length === 1) data[key] = known[0];
+    else if (sources.length) data[key] = '';
+  }
   const put = el => {
     const k = fkey(el), has_ = k in data;
     if (el.type === 'radio') el.checked = has_ ? data[k] === el.value : el.defaultChecked;
