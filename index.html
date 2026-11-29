@@ -1895,7 +1895,7 @@
       <li><b>腎機能</b>：eCCr（Cr+0.2）は、日本の酵素法 Cr を CG 式の作成時の測定法（Jaffe 法）に近づけた値です。Cr が低い高齢者ほど差が大きくなります。</li>
       <li><b>薬剤投与量</b>：院内推奨（作成者の所属施設の院内推奨）がある薬剤はそれを先頭に表示し、<b>左右にスライド（またはタブ）で一般的な推奨</b>に切り替えます。判定に使う腎機能の値も選べます。</li>
       <li><b>バンコマイシンTDM</b>：母集団モデルによる初期設計の目安です。希釈量（生食 100／250／500 mL）・点滴時間と、初回の採血日時（通常は3日目）も表示します。必ず実測濃度で再設計してください。透析・CRRT 中は対象外です。</li>
-      <li><b>オピオイド換算</b> 現在の定時薬は経路、薬の順に選び、1日量を入力します。貼付剤は貼っている全ての枚数分の合計mgを選びます。処方とレスキューの目安が表示され、持続注では調製量と流量も確認できます。変更するときは変更先の経路と薬を選び、提案量と切り替えの時刻を確認します。変更後の量を指定すると、その量で処方とレスキューを表示します。</li>
+      <li><b>オピオイド換算</b> 現在の定時薬は経路、薬の順に選び、1日量を入力します。貼付剤は貼っている全ての枚数分の合計mgを選びます。処方とレスキューの目安が表示され、持続注では調製量と流量も確認できます（皮下注は院内の全量10 mL の希釈セットと 0.05 mL/h 刻みの流量）。変更するときは変更先の経路と薬を選び、提案量と切り替えの時刻を確認します。変更後の量を指定すると、その量で処方とレスキューを表示します。</li>
       <li><b>減量・休薬基準</b>：疾患ごとに並んだレジメン（D-VRd、KRd、Pola-BR など）を選び、好中球・血小板などを入れると、そのレジメンの構成薬それぞれについて、電子添文の血液毒性の基準に沿った「継続可／休薬／延期／減量／中止」と再開の目安・再開時の用量をまとめて表示します。一番上の判定はレジメン全体で最も重い対応です。薬剤ごとの「現在の用量」と、電子添文と【ガイド】（適正使用ガイドの試験規定）の切り替えは「薬剤ごとの基準・現在の用量」で選びます。電子添文にもガイドにも数値の基準がない薬剤（R-CHOP のシクロホスファミド・ドキソルビシン、オビヌツズマブなど）は、主要な臨床試験のプロトコルの規定を【試験】として初期値にしています（施設のレジメン規定がある場合はそちらを優先）。検索欄に薬剤名を入れると、その薬剤を含むレジメンが出ます。休薬回数で用量が変わる薬剤は「今回の発現」を選んでください。</li>
       <li><b>CRS / ICANS</b>：原因薬剤を選ぶと、二重特異性抗体（テクベイリ・タービー・エルレフィオ・エプキンリ・ルンスミオ）は各薬剤の適正使用ガイドの管理ガイダンスと、電子添文の本剤の休薬・中止基準を表示します。CAR-T（キムリア・イエスカルタ・ブレヤンジ・アベクマ・カービクティ）は各製品の適正使用ガイドの管理アルゴリズムを表示します（グレードの判定基準は製品ごとに異なります。ブレヤンジ・アベクマは「本品投与後72時間未満」で対応が変わります）。「覚醒せず ICE 評価不能」は ICANS Grade 4 になります（誤タップに注意）。CRS と診断後に解熱薬・トシリズマブ・ステロイドを投与した場合は、発熱欄でそれを選ぶと、発熱がなくても血圧低下・低酸素でグレードを判定します。</li>
       <li><b>TLS</b>：予防法を確認するためのカードで、TLS の診断はしません。疾患を選ぶと、その疾患で使う項目だけが表示されます。腎機能障害は Cr と基準上限（性別で自動）から自動判定します。既に TLS を発症しているときは先頭の「既にTLS発症」を押すと、発症時の対応（輸液・ラスブリカーゼ・高K/高P/低Ca の対処・血液浄化療法の適応・モニタリング）を表示します。体重を入れると薬の量を計算し、K・P を入れると重症度に応じた対処を強調します。</li>
@@ -3744,7 +3744,61 @@ function opAmpoules(solution, dose, liquid) {
   return 'アンプル ' + boxes.join('＋') +
     (opNear(liquid, capacity) ? '' : `（うち ${opTextNumber(liquid, 4)} mL を使用。残液は廃棄）`) + '。';
 }
+// 開発者の所属施設のマニュアル「オピオイド皮下注使用時の目安」（2023年2月更新）。全量 10 mL の希釈セット。
+// [セット名, 内容, mg/mL]。小型シリンジポンプは 0.05〜1.0 mL/h、0.05 mL/h 刻み。
+const OP_SC_SETS = {
+  oxy_inj: [
+    ['オキファスト皮下注10倍希釈', 'オキファスト注（10mg）1A＋生理食塩液 9mL', 1],
+    ['オキファスト皮下注5倍希釈', 'オキファスト注（10mg）2A＋生理食塩液 8mL', 2],
+    ['オキファスト皮下注2倍希釈', 'オキファスト注（50mg）1A＋生理食塩液 5mL', 5],
+    ['オキファスト皮下注原液', 'オキファスト注（50mg）2A（希釈なし）', 10]],
+  mor_inj: [
+    ['モルヒネ皮下注10倍希釈', 'モルヒネ塩酸塩注（10mg）1A＋生理食塩液 9mL', 1],
+    ['モルヒネ皮下注5倍希釈', 'モルヒネ塩酸塩注（10mg）2A＋生理食塩液 8mL', 2],
+    ['モルヒネ皮下注2倍希釈', 'モルヒネ塩酸塩注（50mg）1A＋生理食塩液 5mL', 5],
+    ['モルヒネ皮下注原液', 'モルヒネ塩酸塩注（50mg）2A（希釈なし）', 10],
+    ['200mgモルヒネ皮下注2倍希釈', 'モルヒネ塩酸塩注（200mg）1A＋生理食塩液 5mL', 20],
+    ['200mgモルヒネ皮下注原液', 'モルヒネ塩酸塩注（200mg）2A（希釈なし）', 40]],
+  hm_inj: [
+    ['ナルベイン皮下注10倍希釈', 'ナルベイン注（2mg）1A＋生理食塩液 9mL', 0.2],
+    ['ナルベイン皮下注5倍希釈', 'ナルベイン注（2mg）2A＋生理食塩液 8mL', 0.4],
+    ['ナルベイン皮下注2倍希釈', 'ナルベイン注（2mg）5A＋生理食塩液 5mL', 1],
+    ['20mgナルベイン皮下注5倍希釈', 'ナルベイン注（20mg）1A＋生理食塩液 8mL', 2],
+    ['20mgナルベイン皮下注原液', 'ナルベイン注（20mg）5A（希釈なし）', 10]],
+  fen_inj: [
+    ['フェンタニル皮下注射原液', 'フェンタニル注（0.5mg）1A（10mL・希釈なし）', 0.05]]
+};
+const OP_SC_MIN = 0.05, OP_SC_MAX = 1, OP_SC_STEP = 0.05, OP_SC_PREFER = 0.4;
+// 目標の1日量に最も近い量を入れられるセットと流量を選ぶ。流量は 0.4 mL/h 以下（早見表の範囲）を優先し、
+// 誤差が同じなら薄いセット（0.05 mL/h あたりの増減が細かい）。
+function opScPlan(id, dose) {
+  const plans = OP_SC_SETS[id].map(([name, content, conc]) => {
+    const exact = dose / (conc * 24);
+    let rate = Math.round(exact / OP_SC_STEP - 1e-9) * OP_SC_STEP;
+    rate = +Math.min(OP_SC_MAX, Math.max(OP_SC_MIN, rate)).toFixed(2);
+    const actual = +(rate * 24 * conc).toPrecision(12);
+    return { name, content, conc, rate, actual, error: Math.abs(actual - dose) / dose, step: +(OP_SC_STEP * 24 * conc).toPrecision(12) };
+  });
+  const within = plans.filter(p => p.rate <= OP_SC_PREFER + 1e-9);
+  const pool = within.length ? within : plans;
+  return pool.reduce((best, p) => p.error < best.error - 1e-9 ? p : best);
+}
+function opScInfusion(drug, id, dose) {
+  const plan = opScPlan(id, dose);
+  const rateText = opTextNumber(plan.rate);
+  const prescription = `${plan.name}：${plan.content}（全量10mL・${opTextNumber(plan.conc, 3)} mg/mL）、${rateText} mL/h で持続皮下注`;
+  const details = [`この流量で ${opTextNumber(plan.actual, 3)} mg/日` + (Math.abs(plan.actual - dose) > 1e-9 ? `（目標 ${opTextNumber(dose, 3)} mg/日）` : '') + `。0.05 mL/h ごとに ${opTextNumber(plan.step, 3)} mg/日 増減。`,
+    `10 mL で約 ${Math.floor(10 / plan.rate)} 時間。小型シリンジポンプは 0.05〜1.0 mL/h（0.05 mL/h 刻み）。`,
+    '開発者の所属施設のマニュアル（オピオイド皮下注使用時の目安）。'];
+  const alerts = [];
+  if (plan.error > 0.1) alerts.push(`目標の1日量と 10% 以上ずれる（${opTextNumber(plan.actual, 3)} mg/日）。セット・流量を確認。`);
+  if (dose > OP_SC_SETS[id].at(-1)[2] * 24 * OP_SC_MAX * (1 + 1e-9)) alerts.push('院内のセットでは流量の上限 1.0 mL/h を超える量。静注または他剤を検討。');
+  // 皮下注のフェンタニル上限は厚労省ガイダンス（令和6年）。
+  if (id === 'fen_inj' && dose > 1.2) alerts.push('フェンタニルの持続皮下注は 1 mL/時・1.2 mg/日 以下（厚労省ガイダンス）。');
+  return { rx: [prescription, details.join('<br>'), 'op-rx'], alerts, rateText };
+}
 function opInfusion(drug, id, route, dose) {
+  if (route === 'sc') return opScInfusion(drug, id, dose);
   const { name, volume } = OP_ROUTES[route];
   // 標準組成は依頼仕様。電子添文の規格から薬液量を求め、標準容量を超えたら高濃度製剤を使う。
   const solution = drug.solutions.find(s => dose / s.mgPerMl <= volume || opNear(dose / s.mgPerMl, volume))
