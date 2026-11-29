@@ -62,7 +62,7 @@
   body.sorting #sortbtn { width: auto; padding: 0 16px; border-radius: 999px; background: var(--ink); color: #fff; font-size: 13px; }
   body.sorting #sortbtn svg { display: none; }
   body.sorting #sortbtn .s-done { display: inline; }
-  body.sorting #fbbtn { display: none; }
+  body.sorting #fbbtn, body.sorting #helpbtn { display: none; }
   /* 要望・報告 */
   .fb-lead { font-size: 12px; color: var(--sub); margin: 6px 0 10px; line-height: 1.6; }
   .fb-kinds { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin: 4px 0 12px; }
@@ -81,6 +81,35 @@
   .fb-msg:empty { display: none; }
   .fb-msg.ok { color: #3F8A6A; }
   .fb-msg.ng { color: #C0473B; }
+  /* 検索（上から出るシート） */
+  .calc.srch { align-items: flex-start; }
+  .srch .calc-panel { border-radius: 0 0 26px 26px; padding: calc(env(safe-area-inset-top) + 12px) 16px 14px; max-height: 88vh; overflow-y: auto;
+                      -webkit-overflow-scrolling: touch; box-shadow: 0 4px 20px rgba(74, 68, 88, .15); }
+  .sr-box { position: relative; margin: 8px 0 4px; }
+  .sr-box svg { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); width: 20px; height: 20px; pointer-events: none; }
+  .sr-box input { width: 100%; font: inherit; font-size: 17px; padding: 11px 12px 11px 40px; border-radius: 14px; border: 1.5px solid var(--line);
+                  background: #FCFBFD; color: var(--ink); -webkit-appearance: none; appearance: none; }
+  .sr-box input:focus { outline: none; border-color: #5A8CC8; background: #fff; }
+  .sr-g { font-size: 12px; color: var(--sub); margin: 14px 2px 4px; display: flex; justify-content: space-between; gap: 8px; }
+  .sr-g small { font-size: 11px; }
+  .sr-hit { all: unset; box-sizing: border-box; display: flex; align-items: center; gap: 10px; width: 100%; padding: 7px 8px; border-radius: 14px; cursor: pointer; }
+  .sr-hit:active, .sr-hit.act { background: #EEF4FC; }
+  .sr-ico .ico { width: 36px; height: 36px; border-radius: 11px; display: grid; place-items: center; flex: none; background: #F4F0F6; }
+  .sr-ico .ico svg { width: 28px; height: 28px; }
+  .sr-ico .ico.sm svg { width: 20px; height: 20px; }
+  .sr-ico { flex: none; }
+  .sr-t { min-width: 0; flex: 1; }
+  .sr-t b { display: block; font-size: 15px; font-weight: 600; line-height: 1.35; }
+  .sr-t small { display: block; font-size: 12px; color: var(--sub); line-height: 1.45; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+  .sr-t mark { background: #FFE9A8; color: inherit; border-radius: 3px; padding: 0 1px; }
+  .sr-more { font-size: 12px; color: var(--sub); margin: 2px 8px 0; }
+  .sr-empty { font-size: 13px; color: var(--sub); line-height: 1.6; margin: 14px 4px 4px; }
+  .sr-empty button { all: unset; color: #3F6FA8; text-decoration: underline; cursor: pointer; }
+  .sr-ex { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+  .sr-ex button { all: unset; padding: 6px 12px; border-radius: 999px; background: #EEF4FC; font-size: 13px; cursor: pointer; }
+  .sr-note { font-size: 11px; color: var(--sub); margin: 12px 4px 0; line-height: 1.5; }
+  .sr-flash { animation: srflash 2s ease-out; border-radius: 10px; }
+  @keyframes srflash { 0%, 45% { box-shadow: 0 0 0 3px #9CC2EE; background-color: #EAF2FC; } 100% { box-shadow: 0 0 0 3px rgba(156, 194, 238, 0); } }
   #sortreset { display: none; margin: 4px 20px 0; }
   body.sorting #sortreset { display: inline-block; }
   .card { position: relative; }
@@ -305,7 +334,8 @@
 
   .hrow { align-items: flex-start; }
   .hright { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; min-width: 0; }   /* 幅が足りないときは縮んで、下の行（.hrow2）を折り返す */
-  .icons { display: flex; gap: 8px; }
+  .icons { display: flex; gap: 6px; }
+  .hright .icbtn { width: 36px; height: 36px; }                 /* 1段に4つ並べても 375px 幅で2段に収まる大きさ */
 
   /* 日数確認 */
   .dt-row { margin-top: 12px; }
@@ -352,7 +382,7 @@
   .help .warn { background: #FFF1EE; }
 
   /* アイコン表示（タイル） */
-  .hrow2 { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; justify-content: flex-end; }   /* 丸アイコン3つ（表示切替・並べ替え・要望）。ヘッダー右側を2行に収める */
+  .hrow2 { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; justify-content: flex-end; }   /* 丸アイコン4つ（表示切替・並べ替え・使い方・要望）。1行目の右端は検索。ヘッダー右側を2行に収める */
   #viewbtn .v-list { display: none; }
   body.tiles #viewbtn .v-grid { display: none; }
   body.tiles #viewbtn .v-list { display: block; }
@@ -388,7 +418,7 @@
 <body>
 <header>
   <div class="hrow">
-    <h1>Medi<span>Cal</span><em>for Hematologist</em><small id="build">ver 2.03<br>最終更新 2026-11-29 15:55</small></h1>
+    <h1>Medi<span>Cal</span><em>for Hematologist</em><small id="build">ver 2.04<br>最終更新 2026-11-29 16:45</small></h1>
     <div class="hright">
       <div class="icons">
         <button class="icbtn" id="casebtn" type="button" aria-label="症例リスト">
@@ -409,10 +439,10 @@
             <circle cx="8.5" cy="16" r="1.1"/><circle cx="12" cy="16" r="1.1"/><circle cx="15.5" cy="16" r="1.1"/>
             <circle cx="8.5" cy="19" r="1.1"/><circle cx="12" cy="19" r="1.1"/><circle cx="15.5" cy="19" r="1.1"/></g></svg>
         </button>
-        <button class="icbtn" id="helpbtn" type="button" aria-label="使い方">
-          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="#FFF3C7" stroke="#BF9520" stroke-width="1.6"/>
-            <path d="M9.6 9.4a2.5 2.5 0 1 1 3.6 2.3c-.8.4-1.2.9-1.2 1.8v.4" fill="none" stroke="#BF9520" stroke-width="1.8" stroke-linecap="round"/>
-            <circle cx="12" cy="17" r="1.1" fill="#BF9520"/></svg>
+        <button class="icbtn" id="srchbtn" type="button" aria-label="検索">
+          <svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5" fill="#DCEAFB" stroke="#5A8CC8" stroke-width="1.7"/>
+            <path d="M15.4 15.4l4.6 4.6" stroke="#5A8CC8" stroke-width="2.4" stroke-linecap="round"/>
+            <path d="M7.6 8.6a3.4 3.4 0 0 1 2.6-1.8" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/></svg>
         </button>
       </div>
       <div class="hrow2">
@@ -429,6 +459,11 @@
           <svg viewBox="0 0 24 24"><path d="M8 19V5m0 0L4.6 8.4M8 5l3.4 3.4" fill="none" stroke="#8E7CC3" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
             <path d="M16 5v14m0 0-3.4-3.4M16 19l3.4-3.4" fill="none" stroke="#D17A96" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
           <span class="s-done">完了</span>
+        </button>
+        <button class="icbtn" id="helpbtn" type="button" aria-label="使い方">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="#FFF3C7" stroke="#BF9520" stroke-width="1.6"/>
+            <path d="M9.6 9.4a2.5 2.5 0 1 1 3.6 2.3c-.8.4-1.2.9-1.2 1.8v.4" fill="none" stroke="#BF9520" stroke-width="1.8" stroke-linecap="round"/>
+            <circle cx="12" cy="17" r="1.1" fill="#BF9520"/></svg>
         </button>
         <button class="icbtn" id="fbbtn" type="button" aria-label="要望">
           <svg viewBox="0 0 24 24"><path d="M6.5 4h11A3.5 3.5 0 0 1 21 7.5v6.5a3.5 3.5 0 0 1-3.5 3.5H11l-4.2 3.3c-.4.3-.8 0-.8-.4v-2.9h.5A3.5 3.5 0 0 1 3 14V7.5A3.5 3.5 0 0 1 6.5 4z" fill="#FFEBD6" stroke="#E09A57" stroke-width="1.6" stroke-linejoin="round"/>
@@ -2375,6 +2410,17 @@
   </div>
 </div>
 
+<div class="calc srch" id="srch" hidden>
+  <div class="calc-panel">
+    <div class="calc-top"><span>検索</span><button type="button" id="srch-close">閉じる</button></div>
+    <div class="sr-box">
+      <svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="#5A8CC8" stroke-width="1.8"/><path d="M15.4 15.4l4.6 4.6" stroke="#5A8CC8" stroke-width="2.2" stroke-linecap="round"/></svg>
+      <input type="search" id="srch-q" placeholder="ツール・略語・薬剤・レジメン" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="search" aria-label="検索語">
+    </div>
+    <div id="srch-res"></div>
+  </div>
+</div>
+
 <div class="calc" id="help" hidden>
   <div class="calc-panel tall help">
     <div class="calc-top"><span>使い方</span><button type="button" id="help-close">閉じる</button></div>
@@ -2387,6 +2433,15 @@
       <li>検査項目は「未検査」と「陰性・なし」を区別します。未検査のままで結果が変わりうるときは、範囲（例：II〜III）や「判定保留」を<b>黄色</b>で表示します。</li>
       <li>赤い背景・赤字の結果は、注意が必要な判定（高リスク・治療適応・目標範囲外など）です。</li>
       <li>ツールの下の小さな文字に、判定基準と出典を書いています。</li>
+    </ul>
+
+    <h4><span class="mk"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5" fill="#DCEAFB" stroke="#5A8CC8" stroke-width="1.7"/>
+            <path d="M15.4 15.4l4.6 4.6" stroke="#5A8CC8" stroke-width="2.4" stroke-linecap="round"/></svg></span>検索</h4>
+    <ul>
+      <li>右上の虫眼鏡のアイコンで開きます。ツール名、略語（IPI・ELTS・Deauville・ICE など）、薬剤名（商品名・一般名）、レジメン名、疾患名で探せます。ひらがな・全角/半角・大文字/小文字の違いは気にせず入力できます。</li>
+      <li>結果は「ツール」「機能」「薬剤・レジメン・疾患」「ツール内の記載」「使い方」に分かれて出ます。<b>薬剤・レジメン・疾患を選ぶと、そのツールを開いて選択欄に入れます</b>（オピオイドは、現在の定時薬が空ならそこへ、入っていれば変更先へ入れます）。「ツール内の記載」を選ぶと、その項目まで移動して青く光らせます。</li>
+      <li>スペースで区切ると、すべての語を含むものに絞り込みます（例：「骨髄腫 効果」）。検索語を空にすると、最近開いたツールが並びます。</li>
+      <li>入力した検索語は保存も送信もしません。パソコンでは「/」キーか Ctrl（⌘）+K でも開けます。</li>
     </ul>
 
     <h4><span class="mk"><svg viewBox="0 0 24 24"><rect x="3.5" y="3" width="17" height="18" rx="3.5" fill="#E9E1FA" stroke="#8E7CC3" stroke-width="1.6"/>
@@ -6058,7 +6113,7 @@ const syncFrom = src => {
   });
 };
 document.addEventListener('input', e => {
-  if (e.target.closest('#calc, #cases, #dates')) return;
+  if (e.target.closest('#calc, #cases, #dates, #srch')) return;
   if (e.target.id === 'tl-cruln') e.target.dataset.edited = '1';
   syncFrom(e.target);
   // 肥満のチェックは年齢区分が変わったときに確認し直す。
@@ -6072,10 +6127,11 @@ document.querySelectorAll('.card > .head').forEach(h => h.addEventListener('clic
   if (document.body.classList.contains('sorting') || dragJustEnded) return;
   const card = h.parentElement;
   if (document.body.classList.contains('tiles')) {                 // アイコン表示：タップしたツールだけを開く／見出しで一覧に戻る
-    if (document.body.classList.contains('focus')) leaveFocus(); else enterFocus(card);
+    if (document.body.classList.contains('focus')) leaveFocus(); else { enterFocus(card); srRecent(card.id); }
     return;
   }
   card.classList.toggle('open');
+  if (card.classList.contains('open')) srRecent(card.id);
   if (card.classList.contains('open')) setTimeout(() => card.scrollIntoView({ behavior: 'smooth', block: 'start' }), 50);
 }));
 document.querySelectorAll('.card .reset').forEach(b => b.addEventListener('click', () => {
@@ -6503,6 +6559,244 @@ function setView(grid) {
 $('viewbtn').addEventListener('click', () => setView(!document.body.classList.contains('tiles')));
 $('backbtn').addEventListener('click', leaveFocus);
 setView(true);                                                   // アプリを開いたときは常にアイコン（タイル）表示
+
+/* ---------- 検索（ツール・機能・薬剤／レジメン・ツール内の記載・使い方を横断して探す） ---------- */
+// 入力した語は保存も送信もしない。端末に残すのは「最近開いたツール」の id だけ
+// 照合：全角→半角（NFKC）・大文字→小文字・ひらがな→カタカナにそろえ、空白・中黒・括弧・ハイフンなどの記号は無視する
+const SR_KW = {                                                   // ツール名・サブタイトルにない言い換え・略語・英語名
+  kd: 'じんきのう 腎臓 クレアチニン Cr CCr クレアチニンクリアランス Cockcroft-Gault CG式 eGFRcys シスタチンC 体表面積 BSA DuBois renal',
+  rx: '腎機能別 腎機能低下 用量調整 透析 抗菌薬 抗ウイルス薬 抗生剤 抗生物質 鎮痛補助薬 CMV サイトメガロウイルス 神経障害性疼痛 FN 発熱性好中球減少症',
+  vc: 'VCM バンコ vancomycin TDM トラフ AUC 初期投与設計 MRSA 採血 濃度',
+  nt: 'カロリー エネルギー 必要量 kcal BMI 標準体重 IBW 理想体重 Harris-Benedict 基礎代謝 BEE TEE タンパク 蛋白 脂質 NPC/N 輸液 TPN 栄養療法',
+  gm: 'γ ガンマ ガンマー μg/kg/min mL/h 流量 持続静注 シリンジ 昇圧薬 カテコラミン 強心薬 鎮静薬 降圧薬',
+  op: '麻薬 医療用麻薬 オピオイドスイッチング OME モルヒネ換算 経口モルヒネ換算量 がん疼痛 疼痛 レスキュー 持続皮下注 PCA 貼付剤 タイトレーション',
+  tl: 'tumor lysis syndrome 腫瘍崩壊症候群 Cairo-Bishop ラスブリカーゼ ラスリテック フェブキソスタット フェブリク アロプリノール 尿酸 高尿酸血症 高カリウム 高リン 補液',
+  ml: 'malignant lymphoma 悪性リンパ腫 リンパ腫 DLBCL びまん性大細胞型B細胞リンパ腫 FL 濾胞性リンパ腫 MCL マントル細胞リンパ腫 予後 予後指標 international prognostic index',
+  fl: 'follicular lymphoma 濾胞性リンパ腫 GELF BNLI 治療適応 low tumor burden 高腫瘍量 watch and wait 経過観察',
+  cl: 'chronic lymphocytic leukemia 慢性リンパ性白血病 Rai Binet iwCLL 治療適応 病期',
+  hl: 'Hodgkin ホジキンリンパ腫 classical Hodgkin lymphoma GHSG EORTC NCCN IPS Hasenclever 限局期 進行期 bulky',
+  at: 'adult T-cell leukemia-lymphoma 成人T細胞白血病リンパ腫 HTLV-1 Shimoyama 下山分類 急性型 リンパ腫型 慢性型 くすぶり型 ATL-PI JCOG-PI 予後指標 sIL-2R',
+  cm: 'chronic myeloid leukemia 慢性骨髄性白血病 ELTS Sokal Hasford EUTOS 病期 慢性期 移行期 急性転化 ELN ICC 付加的染色体異常 ACA',
+  cq: 'chronic myeloid leukemia 慢性骨髄性白血病 BCR-ABL BCR::ABL1 IS 国際標準値 分子遺伝学的効果 MMR MR4 MR4.5 DMR TKI 中止 TFR 無治療寛解 ELN Optimal Warning Failure',
+  md: 'myelodysplastic 骨髄異形成症候群 骨髄異形成腫瘍 IPSS IPSS-R IPSS-M 核型 染色体 遺伝子変異 TP53 SF3B1 予後',
+  pm: 'primary myelofibrosis 原発性骨髄線維症 骨髄線維症 MF DIPSS DIPSS-plus MIPSS70 MIPSS70+ GIPSS MYSEC-PM JAK2 CALR MPL 二次性骨髄線維症 PV ET',
+  lr: 'malignant lymphoma Lugano PET PET-CT Deauville 5-point scale SUVmax SPD CMR PMR 効果判定 治療効果 リンパ腫',
+  mm: 'multiple myeloma 多発性骨髄腫 骨髄腫 ISS R-ISS R2-ISS Durie-Salmon 病期 FISH 染色体 高リスク 予後',
+  mt: 'multiple myeloma 多発性骨髄腫 骨髄腫 SLiM-CRAB CRAB くすぶり型骨髄腫 SMM Mayo 2/20/20 AQUILA ダラツムマブ 治療適応 MGUS',
+  mr: 'multiple myeloma 多発性骨髄腫 骨髄腫 IMWG 効果判定 sCR CR VGPR PR MR SD PD M蛋白 M蛋白 FLC 遊離軽鎖 MRD 再発',
+  rc: 'RECIST iRECIST solid tumor 固形腫瘍 腫瘍縮小 標的病変 非標的病変 新病変 効果判定 免疫チェックポイント阻害薬',
+  dm: '減量 休薬 再開 延期 用量調整 血球減少 骨髄抑制 好中球減少 血小板減少 Grade 電子添文 適正使用ガイド レジメン 化学療法 抗がん剤 リンパ腫 骨髄腫',
+  ct: 'cytokine release syndrome サイトカイン放出症候群 immune effector cell-associated neurotoxicity syndrome 神経毒性 ICE スコア ASTCT CAR-T 二重特異性抗体 BiTE トシリズマブ アクテムラ ステロイド グレーディング',
+  hc: 'Sorror 造血幹細胞移植 移植 同種移植 併存症 comorbidity HCT-CI/age augmented 移植前評価 NRM',
+};
+const SR_FEAT = [                                                  // ヘッダーの機能 [ボタン, 名前, 言い換え]
+  ['casebtn', '症例リスト', 'しょうれい 症例 保存 呼び出し 上書き 全クリア 新しい症例 ケース'],
+  ['datebtn', '日数確認', 'にっすう ひづけ 日付 日数 何日後 何日目 何週後 day カレンダー 曜日 期間'],
+  ['calcbtn', '電卓', 'でんたく 計算機 四則演算 パーセント %'],
+  ['helpbtn', '使い方', 'つかいかた ヘルプ 説明 マニュアル 操作方法'],
+  ['fbbtn', '要望・報告', 'ようぼう ほうこく 要望 不具合 バグ 報告 間違い 誤り 指摘 問い合わせ フィードバック 意見 追加してほしい'],
+  ['viewbtn', '表示の切り替え', 'アイコン表示 リスト表示 タイル 一覧'],
+  ['sortbtn', '並べ替え', 'ならべかえ 並び順 順番 移動 ドラッグ'],
+];
+const SR_PICK = ['rx-drug', 'gm-drug', 'dm-reg', 'ct-drug', 'tl-dz'];   // 選ぶとツールの選択欄に入れる項目
+const SR_RECENT_KEY = 'medical-search-recent';
+const SR_LIMIT = { tool: 30, feat: 7, item: 15, text: 12, help: 6 };
+const SR_GROUP = { tool: 'ツール', feat: '機能', item: '薬剤・レジメン・疾患（選ぶとツールに入ります）', text: 'ツール内の記載', help: '使い方' };
+const SR_W = { tool: [100, 60], feat: [95, 55], item: [90, 40], text: [20, 20], help: [15, 10] };   // [名前, それ以外] の重み
+const SR_SKIP = /[\s・･（）()［］\[\]｛｝{}「」『』【】〈〉《》、。,.:：;；\/／\\\-‐‑–—―−_~〜～＋+'’"“”|｜​!！?？]/;
+const srChar = ch => {
+  const t = ch.normalize('NFKC').toLowerCase().replace(/[ぁ-ゖ]/g, c => String.fromCharCode(c.charCodeAt(0) + 0x60));
+  return [...t].filter(c => !SR_SKIP.test(c)).join('');
+};
+const srNorm = t => [...String(t)].map(srChar).join('');
+const srMap = t => {                                              // 正規化した文字列と、各文字の元の位置
+  let n = '', ix = [], at = 0;
+  for (const ch of String(t)) { const m = srChar(ch); for (let k = 0; k < m.length; k++) ix.push([at, at + ch.length]); n += m; at += ch.length; }
+  return { n, ix };
+};
+const srTerms = q => q.split(/[\s　]+/).map(srNorm).filter(Boolean);
+const srClean = t => String(t || '').replace(/​/g, '').replace(/\s+/g, ' ').trim();
+function srMark(text, terms) {                                    // 一致した部分を <mark> で囲む
+  const { n, ix } = srMap(text), on = new Array(text.length).fill(false);
+  for (const t of terms) {
+    let i = n.indexOf(t);
+    while (i >= 0) { for (let k = ix[i][0]; k < ix[i + t.length - 1][1]; k++) on[k] = true; i = n.indexOf(t, i + t.length); }
+  }
+  let out = '', open = false, pos = 0;
+  for (const ch of text) {
+    if (on[pos] && !open) { out += '<mark>'; open = true; } else if (!on[pos] && open) { out += '</mark>'; open = false; }
+    out += esc(ch); pos += ch.length;
+  }
+  return out + (open ? '</mark>' : '');
+}
+function srSnippet(text, terms) {                                 // 長い記載は最初に一致した前後だけを見せる
+  if (text.length <= 70) return srMark(text, terms);
+  const { n, ix } = srMap(text);
+  let i = -1; for (const t of terms) { const j = n.indexOf(t); if (j >= 0 && (i < 0 || j < i)) i = j; }
+  const at = i < 0 ? 0 : ix[i][0], from = Math.max(0, at - 20), to = Math.min(text.length, from + 70);
+  return (from > 0 ? '…' : '') + srMark(text.slice(from, to), terms) + (to < text.length ? '…' : '');
+}
+
+let SR = null;                                                    // 検索の対象（初めて開いたときに作る）
+const srTitle = c => srClean((c.querySelector('.ttl b') || {}).textContent || c.id);
+const srIco = c => `<span class="sr-ico ${c.id}"><span class="ico">${(c.querySelector('.head .ico svg') || {}).outerHTML || ''}</span></span>`;
+const srBtnIco = id => `<span class="sr-ico"><span class="ico sm">${($(id).querySelector('svg') || {}).outerHTML || ''}</span></span>`;
+function srBuild() {
+  const L = [], cs = [...document.querySelectorAll('main > .card')];
+  const add = (type, o) => { o.type = type; o.nt = srNorm(o.t); o.nk = srNorm(o.k || ''); o.kw = String(o.k || '').split(/\s+/).map(srNorm); o.rt = o.t.normalize('NFKC').toLowerCase(); o.rk = String(o.k || '').normalize('NFKC').toLowerCase(); o.ord = L.length; L.push(o); };
+  cs.forEach(c => add('tool', { t: srTitle(c), s: srClean((c.querySelector('.ttl small') || {}).textContent), k: srClean((c.querySelector('.ttl small') || {}).textContent) + ' ' + (SR_KW[c.id] || ''), card: c.id }));
+  SR_FEAT.forEach(([btn, t, k]) => add('feat', { t, s: '', k, btn }));
+  // 選択欄の項目（薬剤・レジメン・疾患）
+  for (const id of SR_PICK) {
+    const sel = $(id), c = sel.closest('.card');
+    [...sel.options].forEach(o => {
+      if (!o.value || (id === 'gm-drug' && o.value === '0')) return;
+      const grp = o.parentElement.tagName === 'OPTGROUP' ? o.parentElement.label : '';
+      let k = grp;
+      if (id === 'dm-reg') { const R = DMR.find(R => R.k === o.value); if (R) k += ' ' + (R.oth || '') + ' ' + R.parts.map(P => DMN[P.d]).join(' '); }
+      if (id === 'rx-drug') k += ' ' + RX[+o.value].g;
+      add('item', { t: srClean(o.textContent), s: srTitle(c) + (grp ? '｜' + grp : ''), k, card: c.id, pick: [id, o.value], el: sel.closest('label') });
+    });
+  }
+  Object.entries(OP_ROUTES).forEach(([r, R]) => R.drugs.forEach(d =>
+    add('item', { t: OP_DRUGS[d].name, s: `オピオイド換算｜${R.name}`, k: R.name, card: 'op', op: [r, d] })));
+  // ツール内の記載（見出し・入力欄の名前・チェック項目・判定基準と出典の注記・表の見出し）
+  cs.forEach(c => {
+    const seen = new Set();
+    c.querySelectorAll('.body h3, .body label.f, .body label.chk, .body .note:not([id]), .body th').forEach(el => {
+      if (el.closest('.results, .res, [id^="r-"]')) return;
+      const cl = el.cloneNode(true); cl.querySelectorAll('select, option, input, textarea').forEach(x => x.remove());
+      const t = srClean(cl.textContent);
+      if (t.length < 2 || seen.has(t)) return;
+      seen.add(t);
+      add('text', { t, s: srTitle(c), card: c.id, el });
+    });
+  });
+  // 使い方（項目ごと）
+  document.querySelectorAll('#help h4').forEach(h => {
+    let ul = h.nextElementSibling;
+    if (!ul || ul.tagName !== 'UL') return;
+    const ht = srClean(h.textContent);
+    if (ht === '検索') return;                                     // 検索自身の説明は例の語が多く、毎回出てしまうので除く
+    [...ul.children].forEach(li => { const bt = srClean((li.querySelector('b') || {}).textContent); add('help', { t: ht, s: srClean(li.textContent), k: srClean(li.textContent), el: li, sub: bt }); });
+  });
+  return L;
+}
+// 短い英字の語（ICE・CR など）は、記載・使い方では英単語の途中（Brice の ice など）に一致させない
+const srHas = (n, raw, t, strict) => n.includes(t) && (!strict || !/^[a-z0-9]{1,3}$/.test(t) || new RegExp(`(^|[^a-z])${t}([^a-z]|$)`).test(raw));
+function srScore(c, terms) {
+  const [w1, w2] = SR_W[c.type], strict = c.type === 'text' || c.type === 'help';
+  let sc = 0;
+  for (const t of terms) {
+    if (srHas(c.nt, c.rt, t, strict)) sc += w1 + (c.nt.startsWith(t) ? 10 : 0) + (c.nt === t ? 20 : 0);
+    else if (srHas(c.nk, c.rk, t, strict)) sc += w2 + (c.kw.includes(t) ? 15 : 0);   // 言い換えの1語と完全に一致したら上に
+    else return 0;
+  }
+  return sc;
+}
+const srRecentIds = () => { try { const a = JSON.parse(localStorage.getItem(SR_RECENT_KEY) || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; } };
+function srRecent(id) {
+  try { localStorage.setItem(SR_RECENT_KEY, JSON.stringify([id, ...srRecentIds().filter(x => x !== id)].slice(0, 6))); } catch (e) {}
+}
+let srShown = [];
+function srHitHtml(c, terms, k) {
+  const ico = c.type === 'feat' ? srBtnIco(c.btn) : c.type === 'help' ? srBtnIco('helpbtn') : srIco($(c.card));
+  const title = c.type === 'help' && c.sub ? `${c.t}｜${c.sub}` : c.t;
+  let sub = c.type === 'text' ? srSnippet(c.t, terms) : c.type === 'help' ? srSnippet(c.s, terms) : c.s ? srMark(c.s, terms) : '';
+  if (c.type === 'tool' || c.type === 'item' || c.type === 'feat') {   // 言い換え・構成薬で一致したときは、その語を添える
+    const shown = srNorm(title + c.s), why = String(c.k || '').split(/\s+/).filter(w => terms.some(t => !shown.includes(t) && srNorm(w).includes(t)));
+    if (why.length) sub += (sub ? '<br>' : '') + '一致：' + [...new Set(why)].slice(0, 3).map(w => srMark(w, terms)).join('・');
+  }
+  const head = c.type === 'text' ? esc(c.s) : srMark(title, terms);
+  return `<button type="button" class="sr-hit" data-i="${k}">${ico}<span class="sr-t"><b>${head}</b>${sub ? `<small>${sub}</small>` : ''}</span></button>`;
+}
+function srRender() {
+  if (!SR) SR = srBuild();
+  const q = $('srch-q').value, terms = srTerms(q), res = $('srch-res');
+  srShown = [];
+  if (!terms.length) {
+    const rec = srRecentIds().map(id => SR.find(c => c.type === 'tool' && c.card === id)).filter(Boolean);
+    let h = '';
+    if (rec.length) { h += '<div class="sr-g"><span>最近開いたツール</span></div>'; rec.forEach(c => { h += srHitHtml(c, [], srShown.length); srShown.push(c); }); }
+    h += '<div class="sr-g"><span>例</span></div><div class="sr-ex">' + ['IPI', 'Deauville', 'ベルケイド', 'フェンタニル', 'γ', 'HTLV-1', 'ICE', 'メロペネム']
+      .map(x => `<button type="button" data-ex="${esc(x)}">${esc(x)}</button>`).join('') + '</div>';
+    h += '<p class="sr-note">ツール名・略語（IPI・ELTS など）・薬剤名（商品名・一般名、ひらがなでも可）・レジメン名で探せます。スペースで区切ると、すべての語を含むものに絞り込みます。入力した語は保存・送信しません。</p>';
+    res.innerHTML = h; return;
+  }
+  const hits = SR.map(c => [c, srScore(c, terms)]).filter(([, s]) => s > 0);
+  let h = '';
+  for (const type of Object.keys(SR_GROUP)) {
+    const g = hits.filter(([c]) => c.type === type).sort((a, b) => b[1] - a[1] || a[0].ord - b[0].ord);
+    if (!g.length) continue;
+    h += `<div class="sr-g"><span>${SR_GROUP[type]}</span><small>${g.length}件</small></div>`;
+    g.slice(0, SR_LIMIT[type]).forEach(([c]) => { h += srHitHtml(c, terms, srShown.length); srShown.push(c); });
+    if (g.length > SR_LIMIT[type]) h += `<p class="sr-more">ほか ${g.length - SR_LIMIT[type]}件（語を足すと絞り込めます）</p>`;
+  }
+  res.innerHTML = h || `<p class="sr-empty">「${esc(q.trim())}」に一致するものはありません。語を短くするか、別の言い方（略語・商品名・一般名）で試してください。<br>欲しいツールや項目があれば <button type="button" id="srch-fb">要望を送る</button></p>`;
+  const a = res.querySelector('.sr-hit'); if (a) a.classList.add('act');
+}
+function srFlash(el) { el.classList.remove('sr-flash'); void el.offsetWidth; el.classList.add('sr-flash'); setTimeout(() => el.classList.remove('sr-flash'), 2100); }
+function srOpenCard(card, scroll) {
+  if (document.body.classList.contains('sorting')) $('sortbtn').click();
+  if (document.body.classList.contains('tiles')) enterFocus(card);
+  else { card.classList.add('open'); if (scroll) setTimeout(() => card.scrollIntoView({ behavior: 'smooth', block: 'start' }), 50); }
+  srRecent(card.id);
+}
+const srFire = (el, ev = 'change') => el.dispatchEvent(new Event(ev, { bubbles: true }));
+function srGo(c) {
+  openSrch(false);
+  if (c.type === 'feat') { $(c.btn).click(); return; }
+  if (c.type === 'help') { openHelp(true); setTimeout(() => { c.el.scrollIntoView({ block: 'center' }); srFlash(c.el); }, 60); return; }
+  const card = $(c.card);
+  srOpenCard(card, c.type === 'tool');
+  let target = c.el, msg = '';
+  if (c.pick) { const sel = $(c.pick[0]); sel.value = c.pick[1]; srFire(sel); }
+  if (c.op) {                                                     // 現在の定時薬が空ならそこへ、入っていれば変更先へ入れる
+    const side = $('op-current-drug').value ? 'next' : 'current', route = $(`op-${side}-route`), drug = $(`op-${side}-drug`);
+    route.value = c.op[0]; srFire(route, 'input');
+    drug.value = c.op[1]; srFire(drug, 'input');
+    target = drug.closest('label');
+    msg = side === 'next' ? '変更先に入れました（現在の定時薬はそのまま）' : '';
+  }
+  if (msg) toast(msg);
+  if (c.type !== 'tool' && target) setTimeout(() => {
+    const t = target.offsetParent ? target : card;
+    t.scrollIntoView({ behavior: 'smooth', block: 'center' }); if (t !== card) srFlash(t);
+  }, 90);
+}
+function openSrch(on) {
+  $('srch').hidden = !on;
+  if (!on) { $('srch-q').blur(); return; }
+  $('srch-q').value = ''; srRender();
+  $('srch-q').focus();
+}
+$('srchbtn').addEventListener('click', () => openSrch(true));
+$('srch-close').addEventListener('click', () => openSrch(false));
+$('srch').addEventListener('click', e => { if (e.target.id === 'srch') openSrch(false); });
+$('srch-q').addEventListener('input', srRender);
+$('srch-res').addEventListener('click', e => {
+  const ex = e.target.closest('[data-ex]');
+  if (ex) { $('srch-q').value = ex.dataset.ex; srRender(); $('srch-q').focus(); return; }
+  if (e.target.id === 'srch-fb') {
+    const q = $('srch-q').value.trim(); openSrch(false); openFb(true);
+    fbSetKind('request'); if (!$('fb-text').value) $('fb-text').value = `「${q}」で検索しても見つかりませんでした。`; fbSave(); return;
+  }
+  const b = e.target.closest('.sr-hit'); if (b) srGo(srShown[+b.dataset.i]);
+});
+$('srch-q').addEventListener('keydown', e => {
+  const bs = [...$('srch-res').querySelectorAll('.sr-hit')], i = bs.findIndex(b => b.classList.contains('act'));
+  if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+    e.preventDefault(); if (!bs.length) return;
+    const j = e.key === 'ArrowDown' ? Math.min(bs.length - 1, i + 1) : Math.max(0, i - 1);
+    bs.forEach((b, k) => b.classList.toggle('act', k === j)); bs[j].scrollIntoView({ block: 'nearest' });
+  } else if (e.key === 'Enter') {
+    e.preventDefault(); const b = bs[i < 0 ? 0 : i]; if (b) srGo(srShown[+b.dataset.i]);
+  } else if (e.key === 'Escape') openSrch(false);
+});
+document.addEventListener('keydown', e => {                       // パソコンでは「/」か Ctrl（⌘）+K でも開く
+  const typing = e.target.closest && e.target.closest('input, textarea, select, [contenteditable]');
+  if (((e.key === '/' && !typing) || ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k')) && $('srch').hidden) { e.preventDefault(); openSrch(true); }
+});
 
 /* ---------- 新しい版への切り替え ---------- */
 // アプリに戻ったときに更新を確認し、新しい版が届いたら入力中の値を保ったまま読み込み直す
