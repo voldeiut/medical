@@ -134,6 +134,7 @@
   .op .results .op-note { grid-column: 1 / -1; }
   .op .op-same { margin: 2px 0 10px; padding: 9px 14px; border: 1px solid #D9C3AE; border-radius: 12px; background: #F6EDE3; color: #6E4F35; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
   .op .op-same:active { background: #EADBCB; }
+  .op #op-next-daily::placeholder { font-size: 13px; }
   .op .op-range-tag { font-size: 13px; font-weight: 600; color: var(--sub); }
   .op .op-range-sub { font-size: 12px; font-weight: 400; color: var(--sub); }
   .mr .ico { background: var(--mr); }  .mr { --acc: var(--mr-d); --tint: var(--mr); }
@@ -715,7 +716,6 @@
       <div class="res full" id="r-op-conv-alert" hidden></div>
     </div>
     <div class="grid">
-      <label class="f" id="op-next-count-field" hidden>前日のレスキュー回数（任意） <span class="unit">回</span><input type="number" inputmode="numeric" min="0" step="1" id="op-next-count"></label>
       <label class="f" id="op-next-daily-field" hidden>変更後の1日量（任意） <span class="unit">mg/日</span><input type="number" inputmode="decimal" min="0" step="any" id="op-next-daily" placeholder="空欄なら提案量"></label>
       <label class="f" id="op-next-patch-field" hidden>変更後の合計の貼付量（任意） <span class="unit">mg</span><select id="op-next-patch"></select></label>
     </div>
@@ -1899,7 +1899,7 @@
       <li><b>腎機能</b>：eCCr（Cr+0.2）は、日本の酵素法 Cr を CG 式の作成時の測定法（Jaffe 法）に近づけた値です。Cr が低い高齢者ほど差が大きくなります。</li>
       <li><b>薬剤投与量</b>：院内推奨（作成者の所属施設の院内推奨）がある薬剤はそれを先頭に表示し、<b>左右にスライド（またはタブ）で一般的な推奨</b>に切り替えます。判定に使う腎機能の値も選べます。</li>
       <li><b>バンコマイシンTDM</b>：母集団モデルによる初期設計の目安です。希釈量（生食 100／250／500 mL）・点滴時間と、初回の採血日時（通常は3日目）も表示します。必ず実測濃度で再設計してください。透析・CRRT 中は対象外です。</li>
-      <li><b>オピオイド換算</b> 現在の定時薬は経路、薬の順に選び、1日量を入力します。貼付剤は貼っている全ての枚数分の合計mgを選びます。処方とレスキューの目安が表示され、持続注では調製量と流量も確認できます（皮下注は院内の全量10 mL の希釈セットと 0.05 mL/h 刻みの流量）。変更するときは変更先の経路と薬を選び、提案量と切り替えの時刻を確認します。変更後の量を指定すると、その量で処方とレスキューを表示します。薬・経路を変えずに増減するときは「同じ薬・経路で増減する」を押すと、30〜50% 増の目安（前日のレスキュー回数を入れると、1日量の 50% 未満ならその合計の上乗せ）を表示します。</li>
+      <li><b>オピオイド換算</b> 現在の定時薬は経路、薬の順に選び、1日量を入力します。貼付剤は貼っている全ての枚数分の合計mgを選びます。処方とレスキューの目安が表示され、持続注では調製量と流量も確認できます（皮下注は院内の全量10 mL の希釈セットと 0.05 mL/h 刻みの流量）。変更するときは変更先の経路と薬を選び、提案量と切り替えの時刻を確認します。変更後の量を指定すると、その量で処方とレスキューを表示します。薬・経路を変えずに増減するときは「同じ薬・経路で増減する」を押すと、30〜50% 増の目安を表示します（変更後の1日量の欄の薄字にも提案量が出ます）。</li>
       <li><b>減量・休薬基準</b>：疾患ごとに並んだレジメン（D-VRd、KRd、Pola-BR など）を選び、好中球・血小板などを入れると、そのレジメンの構成薬それぞれについて、電子添文の血液毒性の基準に沿った「継続可／休薬／延期／減量／中止」と再開の目安・再開時の用量をまとめて表示します。一番上の判定はレジメン全体で最も重い対応です。薬剤ごとの「現在の用量」と、電子添文と【ガイド】（適正使用ガイドの試験規定）の切り替えは「薬剤ごとの基準・現在の用量」で選びます。電子添文にもガイドにも数値の基準がない薬剤（R-CHOP のシクロホスファミド・ドキソルビシン、オビヌツズマブなど）は、主要な臨床試験のプロトコルの規定を【試験】として初期値にしています（施設のレジメン規定がある場合はそちらを優先）。検索欄に薬剤名を入れると、その薬剤を含むレジメンが出ます。休薬回数で用量が変わる薬剤は「今回の発現」を選んでください。</li>
       <li><b>CRS / ICANS</b>：原因薬剤を選ぶと、二重特異性抗体（テクベイリ・タービー・エルレフィオ・エプキンリ・ルンスミオ）は各薬剤の適正使用ガイドの管理ガイダンスと、電子添文の本剤の休薬・中止基準を表示します。CAR-T（キムリア・イエスカルタ・ブレヤンジ・アベクマ・カービクティ）は各製品の適正使用ガイドの管理アルゴリズムを表示します（グレードの判定基準は製品ごとに異なります。ブレヤンジ・アベクマは「本品投与後72時間未満」で対応が変わります）。「覚醒せず ICE 評価不能」は ICANS Grade 4 になります（誤タップに注意）。CRS と診断後に解熱薬・トシリズマブ・ステロイドを投与した場合は、発熱欄でそれを選ぶと、発熱がなくても血圧低下・低酸素でグレードを判定します。</li>
       <li><b>TLS</b>：予防法を確認するためのツールで、TLS の診断はしません。疾患を選ぶと、その疾患で使う項目だけが表示されます。腎機能障害は Cr と基準上限（性別で自動）から自動判定します。既に TLS を発症しているときは先頭の「既にTLS発症」を押すと、発症時の対応（輸液・ラスブリカーゼ・高K/高P/低Ca の対処・血液浄化療法の適応・モニタリング）を表示します。体重を入れると薬の量を計算し、K・P を入れると重症度に応じた対処を強調します。</li>
@@ -3935,8 +3935,7 @@ for (const side of OP_SIDES) {
   opPut(route, opOption('', side === 'current' ? '選択してください' : '変更先なし') +
     Object.entries(OP_ROUTES).map(([id, r]) => opOption(id, r.name)).join(''));
   // ユーザー操作で経路・薬を替えたときは前の量を持ち越さない。症例復元はイベントを発火せずに値を戻す。
-  // 前日のレスキュー回数は「今の薬で増減するとき」の値なので、どちらの薬を替えても消す。
-  const clearDose = () => { daily.value = ''; patch.value = ''; $('op-next-count').value = ''; };
+  const clearDose = () => { daily.value = ''; patch.value = ''; };
   for (const event of ['input', 'change']) {
     route.addEventListener(event, () => {
       if (drug.dataset.route !== route.value) { drug.value = ''; clearDose(); }
@@ -4001,16 +4000,16 @@ function opTreatment(side, order, dose, ome, high) {
       infusion = infusion && { ...infusion, alerts: [...new Set(alerts)] };
     }
   }
-  const label = side === 'current' ? '現在' : '変更後';
-  opBox(`r-op-${side}`, `${label}の${infusion ? '組成・流量' : '処方'}（目安）`, rx);
+  const label = side === 'current' ? '' : '変更後の';
+  opBox(`r-op-${side}`, `${label}${infusion ? '組成・流量' : side === 'current' ? '定時処方' : '処方'}（目安）`, rx);
   opBox(`r-op-${side}-alert`, '投与時の注意', infusion?.alerts.length ? [infusion.alerts.join('<br>'), '', 'alert txt'] : null);
-  opBox(side === 'current' ? 'r-op-rescue' : 'r-op-next-rescue', `${label}のレスキュー（目安）`, rescue);
+  opBox(side === 'current' ? 'r-op-rescue' : 'r-op-next-rescue', `${label}レスキュー（目安）`, rescue);
   return rx?.[2] === 'op-rx';
 }
 // 同じ薬・経路での増量（がん治療のための緩和ケアハンドブック）：30〜50% 増。前日のレスキュー合計が
 // 1日量の 50% 未満ならその合計の上乗せを目安にする。範囲の端は処方できる量に丸める（下限は切り上げ・上限は切り捨て）。
-function opTitration(from, ome, count) {
-  const { drug, id, dose } = from;
+function opTitration(from) {
+  const { drug, dose } = from;
   const step = drug.step;
   const show = d => drug.patches ? `${opPatchAmount(drug, d).total} mg` : `${opTextNumber(d, 3)} mg/日`;
   const low = Math.ceil(dose * 1.3 / step - 1e-9) * step, high = Math.floor(dose * 1.5 / step + 1e-9) * step;
@@ -4018,31 +4017,14 @@ function opTitration(from, ome, count) {
     ? `30〜50% 増量：推定吸収量 ${opTextNumber(dose * 0.39, 3)}〜${opTextNumber(dose * 0.45, 3)} mg/日（計算値。ハンドブック）`
     : `30〜50% 増量：${opTextNumber(dose * 1.3, 3)}〜${opTextNumber(dose * 1.5, 3)} mg/日（計算値。ハンドブック）`];
   let result;
-  if (Number.isFinite(count) && count > 0 && !drug.solutions) {
-    const r = opRescueDose(id, drug, dose, ome);
-    const add = count * r.amount * r.perUnit, ratio = add / dose;
-    parts.push(`前日のレスキュー ${r.name.replace(/（.*$/, '')} ${r.amount}mg × ${count}回 ＝ ${opTextNumber(count * r.amount, 3)} mg（1日量の ${Math.round(ratio * 100)}%）`);
-    if (ratio < 0.5) {
-      const d = Math.max(step, opRound(dose + add, step));
-      parts.push(`→ 50% 未満なのでレスキュー合計を上乗せ：提案 ${show(d)}`);
-      result = { dose: d };
-    } else {
-      parts.push(`→ 50% 以上なので 50% 増を目安：提案 ${show(high)}`);
-      result = { dose: high };
-    }
-  } else if (Number.isFinite(count) && count > 0) {
-    const hourly = dose / 24, add = count * hourly, ratio = add / dose;
-    parts.push(`前日のレスキュー 1時間量 ${opTextNumber(hourly, 3)} mg × ${count}回 ＝ ${opTextNumber(add, 3)} mg（1日量の ${Math.round(ratio * 100)}%）`);
-    const d = ratio < 0.5 ? Math.max(step, opRound(dose + add, step)) : high;
-    parts.push(ratio < 0.5 ? `→ 50% 未満なのでレスキュー合計を上乗せ：提案 ${show(d)}` : `→ 50% 以上なので 50% 増を目安：提案 ${show(d)}`);
-    result = { dose: d };
-  } else if (low <= high) {
-    parts.push(`提案 ${low === high ? show(low) : show(low).replace(/ mg.*$/, '') + '〜' + show(high)}（処方できる量）。前日のレスキュー回数を入れると上乗せの目安も出す`);
+  if (low <= high) {
+    parts.push(`提案 ${low === high ? show(low) : show(low).replace(/ mg.*$/, '') + '〜' + show(high)}（処方できる量）`);
     result = { dose: low, high: high !== low ? high : undefined };
   } else {
     parts.push(`30〜50% の範囲に処方できる量がない。次に処方できる量は ${show(low)}（${Math.round((low / dose - 1) * 100)}% 増）`);
     result = { dose: low, warn: true };
   }
+  parts.push('前日のレスキュー合計量が1日量の 50% 未満なら、その合計の上乗せも目安（ハンドブック）');
   return { range: [dose, dose], ...result, text: parts.join('<br>') + '。' };
 }
 function opTitrationTiming(from, to, dose, highDose) {
@@ -4071,11 +4053,18 @@ function calcOP() {
     (from.drug.patches ? `<br>フェンタニル推定平均吸収量 ${opTextNumber(from.dose * 0.3)} mg/日` : '') : '');
 
   const titrate = !!(to.drug && from.drug && to.id === from.id && to.route === from.route);
-  opShow($('op-next-count-field'), titrate);
-  const proposal = ome && to.drug ? (titrate ? opTitration(from, ome, num('op-next-count')) : opProposal(from.id, to.id, ome, from.dose)) : null;
+  const proposal = ome && to.drug ? (titrate ? opTitration(from) : opProposal(from.id, to.id, ome, from.dose)) : null;
   if (titrate && from.drug.solutions && from.route === 'sc') to.preferSet = opScPlan(from.id, from.dose).name;
   opNote('r-op-conv', titrate ? proposal?.text || '' : opProposalText(to.drug, proposal));
   opBox('r-op-conv-alert', '変更先の用量', proposal?.alert ? [proposal.alert, '', 'alert txt'] : null);
+  // 入力欄の薄字に提案量を具体的に出す（増減のときは増量の提案であることを明記）。
+  const proposed = proposal?.dose === undefined ? '' : to.drug.patches
+    ? `${opPatchAmount(to.drug, proposal.dose).total}${proposal.high !== undefined ? '〜' + opPatchAmount(to.drug, proposal.high).total : ''} mg`
+    : `${opTextNumber(proposal.dose, 3)}${proposal.high !== undefined ? '〜' + opTextNumber(proposal.high, 3) : ''} mg/日`;
+  const hint = proposed ? `空欄なら提案量：${proposed}${titrate ? '（増量する場合）' : ''}` : '空欄なら提案量';
+  if ($('op-next-daily').placeholder !== hint) $('op-next-daily').placeholder = hint;
+  const firstPatch = $('op-next-patch').options[0];
+  if (firstPatch && firstPatch.value === '' && firstPatch.textContent !== hint) firstPatch.textContent = hint;
   const dose = to.entered ? to.dose : proposal?.dose;
   const nextOme = proposal && usable(to.drug, dose) ? opOme(to.drug, dose) : null;
   const highDose = !to.entered ? proposal?.high : undefined;
