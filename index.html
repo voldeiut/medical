@@ -129,6 +129,11 @@
   .op .ico { background: var(--op); }  .op { --acc: var(--op-d); --tint: var(--op); }
   .op .grid { grid-template-columns: minmax(0, 1fr); }
   .op .d { line-height: 1.6; }
+  .op .op-rx .v { font-size: 19px; line-height: 1.4; overflow-wrap: anywhere; }
+  .op .op-note { margin: 4px 0; font-size: 12px; }
+  .op .results .op-note { grid-column: 1 / -1; }
+  .op .op-range-tag { font-size: 13px; font-weight: 600; color: var(--sub); }
+  .op .op-range-sub { font-size: 12px; font-weight: 400; color: var(--sub); }
   .mr .ico { background: var(--mr); }  .mr { --acc: var(--mr-d); --tint: var(--mr); }
   .ct .ico { background: var(--ct); }  .ct { --acc: var(--ct-d); --tint: var(--ct); }
   .tl .ico { background: var(--tl); }  .tl { --acc: var(--tl-d); --tint: var(--tl); }
@@ -681,14 +686,44 @@
   </button>
   <div class="body">
     <div class="resets"><span class="rl">入力値をクリア</span><button class="reset" type="button">このカードだけ</button><button class="reset all" type="button">症例全体</button></div>
-    <h3>定時投与の製剤・用量</h3>
+    <h3>現在の定時薬</h3>
     <div class="grid">
-      <label class="f">現在の製剤<select id="op-from"></select></label>
-      <label class="f" id="op-dose-field" hidden>1日量 <span class="unit" id="op-dose-unit">mg/日</span><input type="number" inputmode="decimal" min="0" step="any" id="op-dose"></label>
-      <label class="f" id="op-strength-field" hidden>現在の貼付規格 <span class="unit">mg/枚</span><select id="op-strength"><option value="">選択してください</option></select></label>
-      <label class="f">変更先の製剤（任意）<select id="op-to"></select></label>
+      <label class="f">経路<select id="op-current-route"></select></label>
+      <label class="f" id="op-current-drug-field" hidden>薬<select id="op-current-drug"></select></label>
     </div>
-    <div class="results" id="op-results" aria-live="polite">
+    <p class="note op-note" id="op-current-start" hidden></p>
+    <div class="grid">
+      <label class="f" id="op-current-daily-field" hidden>1日量 <span class="unit">mg/日</span><input type="number" inputmode="decimal" min="0" step="any" id="op-current-daily"></label>
+      <label class="f" id="op-current-patch-field" hidden>合計の貼付量 <span class="unit">mg</span><select id="op-current-patch"></select></label>
+    </div>
+    <div class="results" id="op-current-results" aria-live="polite">
+      <div class="res full" id="r-op-current" hidden></div>
+      <div class="res full" id="r-op-current-alert" hidden></div>
+      <div class="res full" id="r-op-rescue" hidden></div>
+      <p class="note op-note full" id="r-op-ome" hidden></p>
+    </div>
+    <h3>変更する場合（任意）</h3>
+    <div class="grid">
+      <label class="f">変更先の経路<select id="op-next-route"></select></label>
+      <label class="f" id="op-next-drug-field" hidden>変更先の薬<select id="op-next-drug"></select></label>
+    </div>
+    <div class="results" aria-live="polite">
+      <p class="note op-note full" id="r-op-conv" hidden></p>
+      <div class="res full" id="r-op-conv-alert" hidden></div>
+    </div>
+    <div class="grid">
+      <label class="f" id="op-next-daily-field" hidden>変更後の1日量（任意） <span class="unit">mg/日</span><input type="number" inputmode="decimal" min="0" step="any" id="op-next-daily" placeholder="空欄なら提案量"></label>
+      <label class="f" id="op-next-patch-field" hidden>変更後の合計の貼付量（任意） <span class="unit">mg</span><select id="op-next-patch"></select></label>
+    </div>
+    <div class="results" id="op-next-results" aria-live="polite">
+      <div class="res full" id="r-op-next" hidden></div>
+      <div class="res full" id="r-op-next-alert" hidden></div>
+      <div class="res full" id="r-op-next-rescue" hidden></div>
+      <div class="res full" id="r-op-switch" hidden></div>
+      <div class="res full" id="r-op-stepwise" hidden></div>
+      <p class="note op-note full" id="r-op-caution" hidden></p>
+    </div>
+    <div class="results">
       <div class="res full warn">
         <div class="k"><b>安全上の注意</b></div>
         <ul class="d">
@@ -698,25 +733,20 @@
           <li>腎機能障害ではモルヒネの活性代謝物が蓄積しやすい（厚労省ガイダンス）。</li>
         </ul>
       </div>
-      <div class="res full" id="r-op-ome"></div>
-      <div class="res full" id="r-op-rescue" hidden></div>
-      <div class="res full" id="r-op-conv" hidden></div>
-      <div class="res full" id="r-op-adjust" hidden></div>
-      <div class="res full" id="r-op-next" hidden></div>
-      <div class="res full" id="r-op-switch" hidden></div>
-      <div class="res full" id="r-op-use" hidden></div>
-      <div class="res full" id="r-op-caution" hidden></div>
     </div>
-    <p class="note"><b>対象外</b>　メサペイン（メサドン）は換算比が一定でないため対象外。タペンタ・トラマドール・ブプレノルフィン・坐剤・硬膜外／くも膜下投与は未収載。<br>
-      計算結果は目安。最終判断は電子添文・施設の手順・患者の状態で。</p>
+    <p class="note">対象外はメサドン、坐剤、経粘膜フェンタニル、硬膜外／くも膜下投与。<br>
+      計算結果は目安。最終判断は施設の手順・患者の状態に応じて行う。</p>
     <details class="note">
-      <summary>出典（ガイドライン・電子添文）</summary>
-      日本緩和医療学会『がん疼痛の薬物療法に関するガイドライン』2020年版（表2 換算表・オピオイドスイッチング）<br>
-      厚生労働省『がんの痛みの治療における医療用麻薬の使用と管理のガイダンス』令和6年（図4・各薬剤の使用例）<br>
-      MSコンチン錠・モルヒネ塩酸塩錠「DSP」・アンペック注（各2024年11月改訂 第3版）<br>
+      <summary>出典</summary>
+      開発者の所属施設のマニュアル（表1・表2）<br>
+      がん治療のための緩和ケアハンドブック（羊土社、付録A・B）<br>
+      厚生労働省『がんの痛みの治療における医療用麻薬の使用と管理のガイダンス』令和6年<br>
+      日本緩和医療学会『がん疼痛の薬物療法に関するガイドライン』2020年版<br>
+      MSコンチン錠・アンペック注（各2024年11月改訂 第3版）<br>
       オプソ内服液（2026年3月改訂 第4版）<br>
       オキシコンチンTR錠・オキノーム散・オキファスト注（各2026年3月改訂 第4版）<br>
       ナルサス錠・ナルラピド錠（各2026年7月改訂 第7版）、ナルベイン注（2026年7月改訂 第6版）<br>
+      ワントラム錠（2024年6月改訂 第4版）、トラマールOD錠（2024年6月改訂 第3版）<br>
       フェンタニル注射液「第一三共」（2025年4月改訂 第4版）<br>
       デュロテップMTパッチ・ワンデュロパッチ（各2024年12月改訂 第3版）、フェントステープ（2025年1月改訂 第4版）
     </details>
@@ -1865,7 +1895,7 @@
       <li><b>腎機能</b>：eCCr（Cr+0.2）は、日本の酵素法 Cr を CG 式の作成時の測定法（Jaffe 法）に近づけた値です。Cr が低い高齢者ほど差が大きくなります。</li>
       <li><b>薬剤投与量</b>：院内推奨（作成者の所属施設の院内推奨）がある薬剤はそれを先頭に表示し、<b>左右にスライド（またはタブ）で一般的な推奨</b>に切り替えます。判定に使う腎機能の値も選べます。</li>
       <li><b>バンコマイシンTDM</b>：母集団モデルによる初期設計の目安です。希釈量（生食 100／250／500 mL）・点滴時間と、初回の採血日時（通常は3日目）も表示します。必ず実測濃度で再設計してください。透析・CRRT 中は対象外です。</li>
-      <li><b>オピオイド換算</b>：がん疼痛の定時投与量（貼付剤は規格）から経口モルヒネ換算量とレスキューの目安を表示します。変更先を選ぶと、等鎮痛量と切り替え手順を確認できます。貼付剤の換算表に該当する行がないときは参考値、区分の間では両隣の規格を表示します。</li>
+      <li><b>オピオイド換算</b> 現在の定時薬は経路、薬の順に選び、1日量を入力します。貼付剤は貼っている全ての枚数分の合計mgを選びます。処方とレスキューの目安が表示され、持続注では調製量と流量も確認できます。変更するときは変更先の経路と薬を選び、提案量と切り替えの時刻を確認します。変更後の量を指定すると、その量で処方とレスキューを表示します。</li>
       <li><b>減量・休薬基準</b>：疾患ごとに並んだレジメン（D-VRd、KRd、Pola-BR など）を選び、好中球・血小板などを入れると、そのレジメンの構成薬それぞれについて、電子添文の血液毒性の基準に沿った「継続可／休薬／延期／減量／中止」と再開の目安・再開時の用量をまとめて表示します。一番上の判定はレジメン全体で最も重い対応です。薬剤ごとの「現在の用量」と、電子添文と【ガイド】（適正使用ガイドの試験規定）の切り替えは「薬剤ごとの基準・現在の用量」で選びます。電子添文にもガイドにも数値の基準がない薬剤（R-CHOP のシクロホスファミド・ドキソルビシン、オビヌツズマブなど）は、主要な臨床試験のプロトコルの規定を【試験】として初期値にしています（施設のレジメン規定がある場合はそちらを優先）。検索欄に薬剤名を入れると、その薬剤を含むレジメンが出ます。休薬回数で用量が変わる薬剤は「今回の発現」を選んでください。</li>
       <li><b>CRS / ICANS</b>：原因薬剤を選ぶと、二重特異性抗体（テクベイリ・タービー・エルレフィオ・エプキンリ・ルンスミオ）は各薬剤の適正使用ガイドの管理ガイダンスと、電子添文の本剤の休薬・中止基準を表示します。CAR-T（キムリア・イエスカルタ・ブレヤンジ・アベクマ・カービクティ）は各製品の適正使用ガイドの管理アルゴリズムを表示します（グレードの判定基準は製品ごとに異なります。ブレヤンジ・アベクマは「本品投与後72時間未満」で対応が変わります）。「覚醒せず ICE 評価不能」は ICANS Grade 4 になります（誤タップに注意）。CRS と診断後に解熱薬・トシリズマブ・ステロイドを投与した場合は、発熱欄でそれを選ぶと、発熱がなくても血圧低下・低酸素でグレードを判定します。</li>
       <li><b>TLS</b>：予防法を確認するためのカードで、TLS の診断はしません。疾患を選ぶと、その疾患で使う項目だけが表示されます。腎機能障害は Cr と基準上限（性別で自動）から自動判定します。既に TLS を発症しているときは先頭の「既にTLS発症」を押すと、発症時の対応（輸液・ラスブリカーゼ・高K/高P/低Ca の対処・血液浄化療法の適応・モニタリング）を表示します。体重を入れると薬の量を計算し、K・P を入れると重症度に応じた対処を強調します。</li>
@@ -3565,372 +3595,382 @@ function calcGM() {
 }
 
 /* ---------- オピオイド換算（がん疼痛の定時投与） ---------- */
-// 投与経路と定時投与回数は各製剤の電子添文 6・7。増量幅の出典は各項目に併記。
+const OP_MANUAL = '開発者の所属施設のマニュアル';
+const OP_TRAMADOL_WARN = 'ワントラムは通常 1日 300 mg まで（レスキューを含めて 400 mg を超えない）。強オピオイドへの変更を検討。';
+const OP_PATCH_SWITCH_ONLY = '他のオピオイドからの切り替えで使う（オピオイド未使用からは開始しない）。';
+
+// 製剤・規格・用法は各電子添文 3・6・7。未使用時の開始用量は電子添文・厚労省ガイダンス（令和6年）。
+// 換算係数は開発者の所属施設のマニュアル 表1。処方の刻み・点滴の標準組成は依頼仕様。
 const OP_DRUGS = {
-  mor_sr:  { name: 'MSコンチン（モルヒネ硫酸塩）徐放錠',         route: '経口・1日2回',               group: 'mor_po', timing: 'twice' },
-  mor_ir:  { name: 'オプソ内服液・モルヒネ塩酸塩錠（モルヒネ塩酸塩）即放', route: '経口・定時なら1日4〜6回', group: 'mor_po', timing: 'frequent' },
-  mor_inj: { name: 'モルヒネ塩酸塩注射液・アンペック注（モルヒネ塩酸塩）', route: '持続静注・持続皮下注',     group: 'mor_inj', timing: 'infusion' },
-  oxy_sr:  { name: 'オキシコンチンTR（オキシコドン塩酸塩）徐放錠', route: '経口・1日2回',               group: 'oxy_po', timing: 'twice', increase: '25〜50%（オキシコンチンTR 電子添文 7.3.1）' },
-  oxy_ir:  { name: 'オキノーム散（オキシコドン塩酸塩）即放',     route: '経口・定時なら1日4回',        group: 'oxy_po', timing: 'frequent', increase: '25〜50%（オキノーム散 電子添文 7.2.2）' },
-  oxy_inj: { name: 'オキファスト注（オキシコドン塩酸塩）',       route: '持続静注・持続皮下注',       group: 'oxy_inj', timing: 'infusion', increase: '25〜50%（オキファスト注 電子添文 7.2）' },
-  hm_sr:   { name: 'ナルサス（ヒドロモルフォン塩酸塩）徐放錠',   route: '経口・1日1回',               group: 'hm_po', timing: 'once', increase: '30〜50%（ナルサス 電子添文 7.3）' },
-  hm_ir:   { name: 'ナルラピド（ヒドロモルフォン塩酸塩）即放錠', route: '経口・定時なら1日4〜6回',      group: 'hm_po', timing: 'frequent', increase: '30〜50%（ナルラピド 電子添文 7.2.2）' },
-  hm_inj:  { name: 'ナルベイン注（ヒドロモルフォン塩酸塩）',     route: '持続静注・持続皮下注',       group: 'hm_inj', timing: 'infusion', increase: '25〜50%（ナルベイン注 電子添文 7.2.2）' },
-  fen_inj: { name: 'フェンタニル注射液（フェンタニルクエン酸塩）', route: '持続静注',                 group: 'fen_inj', timing: 'infusion' },
-  fen_3d:  { name: 'デュロテップMTパッチ（フェンタニル）3日用',  route: '貼付', source: 'デュロテップMTパッチ', increase: '貼り替え時に貼付用量の25〜50%' },
-  fen_1d:  { name: 'ワンデュロパッチ（フェンタニル）1日用',      route: '貼付', source: 'ワンデュロパッチ', increase: '貼り替え時に貼付用量の25〜50%。初回貼付・増量後2日間は増量しない' },
-  fen_ft:  { name: 'フェントステープ（フェンタニルクエン酸塩）1日用', route: '貼付', source: 'フェントステープ', increase: '0.5〜2 mg刻み。初回貼付・増量後2日間は増量しない' }
+  mor_po: { name: 'モルヒネ/MSコンチン', factors: [1, 1], step: 20, times: 2, tablets: [60, 30, 10],
+    starting: '20〜30 mg/日（厚労省ガイダンス）。電子添文では初回は1回10 mg（1日20 mg）が望ましい。' },
+  oxy_po: { name: 'オキシコドン/オキシコンチン', factors: [1.5, 1.5], step: 10, times: 2, tablets: [40, 20, 10, 5],
+    starting: '10〜20 mg/日（電子添文 7.1.1・厚労省ガイダンス）。' },
+  hm_po: { name: 'ヒドロモルフォン/ナルサス', factors: [5, 5], step: 2, times: 1, tablets: [24, 12, 6, 2],
+    starting: '4 mg/日（電子添文）。厚労省ガイダンスでは 2〜4 mg/日。' },
+  tr_po: { name: 'トラマドール/ワントラム', factors: [0.2, 0.2], step: 100, times: 1, tablets: [100],
+    starting: '100 mg/日（電子添文 7.1）。通常 100〜300 mg/日。75歳以上は 1日 300 mg を超えない。' },
+  fen_3d: { name: 'フェンタニル/デュロテップMTパッチ', days: 3, step: 1,
+    patches: [[8, 16.8], [6, 12.6], [4, 8.4], [2, 4.2], [1, 2.1]], starting: OP_PATCH_SWITCH_ONLY },
+  fen_1d: { name: 'フェンタニル/ワンデュロパッチ', days: 1, step: 1,
+    patches: [[8, 6.7], [6, 5], [4, 3.4], [2, 1.7], [1, 0.84]], starting: OP_PATCH_SWITCH_ONLY },
+  fen_ft: { name: 'フェンタニル/フェントステープ', days: 1, step: 0.5,
+    patches: [[8, 8], [6, 6], [4, 4], [2, 2], [1, 1], [0.5, 0.5]],
+    starting: '合計 0.5 mg から（電子添文・厚労省ガイダンス）。' },
+  mor_inj: { name: 'モルヒネ/モルヒネ塩酸塩注', factors: [2, 3], step: 0.5,
+    solutions: [{ percent: '1%', mgPerMl: 10, ampoules: [[50, 5], [10, 1]] }, { percent: '4%', mgPerMl: 40, ampoules: [[200, 5]] }],
+    starting: '5〜10 mg/日（厚労省ガイダンス）。' },
+  oxy_inj: { name: 'オキシコドン/オキファスト注', factors: [2, 2], step: 0.5,
+    solutions: [{ percent: '1%', mgPerMl: 10, ampoules: [[50, 5], [10, 1]] }],
+    starting: '7.5〜12.5 mg/日（電子添文 7.1.1）。厚労省ガイダンスでは 10 mg/日。' },
+  hm_inj: { name: 'ヒドロモルフォン/ナルベイン注', factors: [25, 25], step: 0.1,
+    solutions: [{ percent: '0.2%', mgPerMl: 2, ampoules: [[2, 1]] }, { percent: '1%', mgPerMl: 10, ampoules: [[20, 2]] }],
+    starting: '0.5〜1.0 mg/日（電子添文・厚労省ガイダンス）。' },
+  fen_inj: { name: 'フェンタニル/フェンタニル注', factors: [100, 100], step: 0.05,
+    solutions: [{ percent: '0.005%', mgPerMl: 0.05, ampoules: [[0.25, 5], [0.1, 2]] }],
+    starting: '0.1〜0.3 mg/日（電子添文 6・厚労省ガイダンス）。' }
 };
-// 日本緩和医療学会 2020 表2（経口モルヒネ30 mg基準）。
-const OP_JSPM = '日本緩和医療学会 2020';
-const OP_TABLE2 = OP_JSPM + ' 表2';
-const OP_MHLW = '厚生労働省 医療用麻薬適正使用ガイダンス（令和6年）';
-const OP_OME = {
-  mor_po: [1, 1], mor_inj: [2, 3], oxy_po: [1.5, 1.5], oxy_inj: [2, 2],
-  hm_po: [5, 5], hm_inj: [15, 30], fen_inj: [100, 150], patch: [100, 150]
+const OP_INJECTIONS = ['mor_inj', 'oxy_inj', 'hm_inj', 'fen_inj'];
+const OP_ROUTES = {
+  po: { name: '経口', drugs: ['mor_po', 'oxy_po', 'hm_po', 'tr_po'] },
+  patch: { name: '貼付', drugs: ['fen_3d', 'fen_1d', 'fen_ft'] },
+  iv: { name: '持続静注', drugs: OP_INJECTIONS, volume: 48 },
+  sc: { name: '持続皮下注', drugs: OP_INJECTIONS, volume: 6 }
 };
-const OP_UNITS = {
-  oxy: 'オキシコドン塩酸塩（無水物）として',
-  hm: 'ヒドロモルフォンとして',
-  fen: 'フェンタニルとして'
-};
-// 直接換算は [分子, 分母, 電子添文の項番]。オキファストへの変更ではモルヒネ注の持続静注が前提。
-const OP_DIRECT = {
-  'mor_po:oxy_po':  [2, 3, 'オキシコンチンTR 電子添文 7.1.2・オキノーム散 電子添文 7.2.1(2)'],
-  'mor_inj:oxy_inj': [1.25, 1, 'オキファスト注 電子添文 7.1.2'],
-  'oxy_po:oxy_inj': [0.75, 1, 'オキファスト注 電子添文 7.1.3'],
-  'mor_po:hm_po':   [1, 5, 'ナルサス 電子添文 7.1.2・ナルラピド 電子添文 7.2.1(2)'],
-  'mor_inj:hm_inj': [1, 8, 'ナルベイン注 電子添文 7.2.1。本剤への変更の目安'],
-  'hm_po:hm_inj':   [1, 5, 'ナルベイン注 電子添文 7.2.1。本剤への変更の目安']
-};
-// 各貼付剤の電子添文 7.1（フェントス 7.1.1）。がん疼痛の初回換算表の各区分を [下限, 上限] で記載。
-const OP_PATCH = {
-  fen_3d: {
-    absorption: { 2.1: 0.3, 4.2: 0.6, 8.4: 1.2, 12.6: 1.8, 16.8: 2.4 },
-    initial: [2.1, 4.2, 8.4, 12.6], section: '7.1', limit: 16.8,
-    rows: {
-      mor_po: [[0, 45], [45, 134], [135, 224], [225, 314]],
-      mor_inj: [[0, 15], [15, 44], [45, 74], [75, 104]],
-      oxy_po: [[0, 30], [30, 89], [90, 149], [150, 209]],
-      fen_inj: [[0, 0.3], [0.3, 0.8], [0.9, 1.4], [1.5, 2]]
-    }
-  },
-  fen_1d: {
-    absorption: { 0.84: 0.3, 1.7: 0.6, 3.4: 1.2, 5: 1.8, 6.7: 2.4 },
-    initial: [0.84, 1.7, 3.4, 5], section: '7.1', limit: 6.7,
-    rows: {
-      mor_po: [[0, 45], [45, 134], [135, 224], [225, 314]],
-      oxy_po: [[0, 30], [30, 89], [90, 149], [150, 209]]
-    }
-  },
-  fen_ft: {
-    absorption: { 0.5: 0.15, 1: 0.3, 2: 0.6, 4: 1.2, 6: 1.8, 8: 2.4 },
-    initial: [0.5, 1, 2, 4, 6], section: '7.1.1', limit: 8,
-    rows: {
-      mor_po: [[0, 15], [16, 29], [30, 89], [90, 149], [150, 209]],
-      mor_inj: [[0, 5], [6, 9], [10, 29], [30, 49], [50, 69]],
-      oxy_po: [[0, 10], [11, 19], [20, 59], [60, 99], [100, 139]]
-    }
-  }
-};
-const OP_ROW_NAME = { mor_po: 'モルヒネ経口', mor_inj: 'モルヒネ注', oxy_po: 'オキシコドン経口', fen_inj: 'フェンタニル注' };
-const opIngredient = id => id.split('_')[0];
-const opSource = (id, section) => `${OP_DRUGS[id].source} 電子添文 ${section}`;
-const opPatchSource = id => opSource(id, OP_PATCH[id].section);
-const opNumber = n => {
-  const rounded = +fmt(n, 2);
-  return n > 0 && rounded === 0 ? '&lt;0.01' : String(rounded);
-};
-const opAmount = ([lo, hi], unit = '') => `${opNumber(lo)}${lo === hi ? '' : '〜' + opNumber(hi)}${unit ? ' ' + unit : ''}`;
-const opScale = ([lo, hi], lowFactor, highFactor = lowFactor) => [lo * lowFactor, hi * highFactor];
-const opFactors = id => OP_OME[OP_DRUGS[id].group || 'patch'];
-const opOme = (id, dose) => {
-  const amount = OP_PATCH[id] ? dose.map(strength => OP_PATCH[id].absorption[strength]) : dose;
-  return opScale(amount, ...opFactors(id));
-};
-const opFromOme = (id, [lo, hi]) => {
-  const [lowFactor, highFactor] = opFactors(id);
-  return [lo / highFactor, hi / lowFactor];
-};
-const opStrengths = (id, strengths) => strengths.map(s => `${s} mg/枚（推定平均吸収量 ${OP_PATCH[id].absorption[s]} mg/日）`).join('・');
 
-// 添文に書かれた上下限を使う。先頭の「未満」は次区分と上限が同じなので、その境界は次区分に入る。
-function opPatchBand(row, amount) {
-  const index = row.findIndex(([lo, hi], i) => amount >= lo && amount <= hi && amount < (row[i + 1]?.[0] ?? Infinity));
-  if (index >= 0) return { first: index, last: index };
-  const next = row.findIndex(([lo]) => amount < lo);
-  const lower = row[next - 1][1], upper = row[next][0];
-  return { first: next - 1, last: next, gap: `添文の区分の間（${lower} mg/日 と ${upper} mg/日 の間）` };
+// 各貼付剤の電子添文 7.1（フェントス 7.1.1）。初回量の比較に使う経口モルヒネ行。
+const OP_LABEL_PATCH = {
+  fen_3d: [[0, 45, 2.1], [45, 134, 4.2], [135, 224, 8.4], [225, 314, 12.6]],
+  fen_1d: [[0, 45, 0.84], [45, 134, 1.7], [135, 224, 3.4], [225, 314, 5]],
+  fen_ft: [[0, 15, 0.5], [16, 29, 1], [30, 89, 2], [90, 149, 4], [150, 209, 6]]
+};
+const opTextNumber = (n, digits = 2) => {
+  const rounded = +fmt(n, digits);
+  return n > 0 && rounded === 0 ? `&lt;${10 ** -digits}` : String(rounded);
+};
+const opRange = ([low, high], digits) =>
+  low === high ? opTextNumber(low, digits) : `${opTextNumber(low, digits)}〜${opTextNumber(high, digits)}`;
+const opNear = (a, b) => Math.abs(a - b) <= Number.EPSILON * 8 * Math.max(Math.abs(a), Math.abs(b));
+function opRound(dose, step) {
+  const ratio = dose / step;
+  const low = Math.floor(ratio), middle = low + 0.5;
+  const count = Math.max(1, ratio > middle && !opNear(ratio, middle) ? low + 1 : low);
+  return +(count * step).toPrecision(15);
 }
-
-function opPatchConversion(from, to, dose, ome) {
-  const patch = OP_PATCH[to], origin = OP_DRUGS[from];
-  const source = opPatchSource(to);
-  const limit = `初回 ${patch.limit} mg/枚 は推奨されない。`;
-  const outside = details => ({
-    value: '初回の換算表の範囲外',
-    details: `${details}<br>初回貼付用量として推奨されない用量。他の方法を考慮。`,
-    style: 'alert txt'
+function opParts(amount, sizes) {
+  // 採用した錠剤・包・貼付剤の規格では大きいものから使うと最少個数になる。
+  return sizes.flatMap(size => {
+    const count = Math.floor(amount / size);
+    amount -= count * size;
+    return count ? [[size, count]] : [];
   });
-  // デュロテップMTの1日用の行はフェンタニルクエン酸塩製剤を除く。ワンデュロ・フェントスの貼付剤の行は3日用のみ。
-  if (from === 'fen_3d' || (from === 'fen_1d' && to === 'fen_3d')) {
-    const absorption = OP_PATCH[from].absorption[dose[0]];
-    const strength = patch.initial.find(s => patch.absorption[s] === absorption);
-    const details = `${source}（${origin.source}の行）。<br>${limit}`;
-    if (!strength) return outside(details);
-    return { dose: [strength, strength], details };
+}
+const opPackText = (amount, sizes, unit) =>
+  opParts(amount, sizes).map(([size, count]) => `${size}mg${unit} ${count}${unit}`).join('＋');
+
+function opPatchAmount(drug, units) {
+  const labels = new Map(drug.patches);
+  const pieces = opParts(units, drug.patches.map(([size]) => size));
+  // 規格の含量を足す。ワンデュロは合計含量と吸収量の単位が比例しない。
+  const total = pieces.reduce((sum, [size, count]) => sum + Math.round(labels.get(size) * 100) * count, 0) / 100;
+  return { total, text: pieces.map(([size, count]) => `${labels.get(size)}mg ${count}枚`).join('＋') };
+}
+function opOme(drug, dose) {
+  // 開発者の所属施設のマニュアル 表1・各電子添文。貼付の1単位は吸収量 0.3 mg/日（OME 30 mg/日）。
+  return (drug.factors || [30, 30]).map(factor => +(dose * factor).toPrecision(15));
+}
+function opProposal(fromId, toId, ome, currentDose) {
+  const drug = OP_DRUGS[toId];
+  const [lowFactor, highFactor] = drug.factors || [30, 30];
+  // 同一製剤の換算では両側に同じ係数を使うため、係数の幅は用量に持ち込まない。
+  const range = fromId === toId ? [currentDose, currentDose] : [ome[0] / highFactor, ome[1] / lowFactor];
+  const dose = opRound(range[0], drug.step);
+  const doseHigh = opRound(range[1], drug.step);
+  if (toId === 'tr_po' && range[0] > 300) return { range, alert: OP_TRAMADOL_WARN };
+  if (drug.patches && dose > 16) return { range, alert: '提案量が貼付量の選択範囲を超えています。' };
+  const high = doseHigh !== dose && !(toId === 'tr_po' && doseHigh > 300) && !(drug.patches && doseHigh > 16) ? doseHigh : undefined;
+  return { range, dose, high };
+}
+function opProposalText(drug, proposal) {
+  if (!proposal) return '';
+  const { range, dose } = proposal;
+  let text;
+  if (drug.patches) {
+    text = `計算値 推定吸収量 ${opRange(range.map(u => u * 0.3), 2)} mg/日`;
+    if (dose !== undefined) text += ` → 提案 ${opPatchAmount(drug, dose).total}${proposal.high !== undefined ? '〜' + opPatchAmount(drug, proposal.high).total : ''} mg（合計の貼付量）`;
+  } else {
+    text = `計算値 ${opRange(range, drug.times ? 1 : 2)} mg/日`;
+    if (dose !== undefined) text += ` → 提案 ${proposal.high !== undefined ? `${dose}〜${proposal.high}` : dose} mg/日`;
   }
-  const direct = patch.rows[origin.group];
-  const row = direct || patch.rows.mor_po;
-  const amount = direct ? dose : ome;
-  const condition = to === 'fen_ft' && from === 'mor_inj' ? '（モルヒネ注が静脈内投与の場合）' : '';
-  const basis = direct ? `${source}（${OP_ROW_NAME[origin.group]}の行）${condition}。`
-    : `${source}の換算表にこの製剤からの行がない。`;
-  const reference = `【参考】経口モルヒネ換算 ${opAmount(ome, 'mg/日')}`;
-  if (amount[1] > row.at(-1)[1]) {
-    return outside(direct ? basis : `${basis}<br>${reference} → モルヒネ経口の行の上限を超える（${OP_TABLE2}）。`);
+  if (range[0] !== range[1]) text += '。院内マニュアルの換算に幅がある';
+  return text + '。';
+}
+function opOral(drug, id, dose) {
+  if (id === 'tr_po' && dose > 300) return [OP_TRAMADOL_WARN, '', 'txt alert'];
+  const perDose = dose / drug.times, count = dose / drug.step;
+  if (count < 1 || !opNear(count, Math.round(count))) {
+    const low = Math.max(1, Math.floor(count));
+    const candidates = [low, low + 1].map(n => n * drug.step);
+    return [`1回 ${perDose} mg は錠剤で作れない`, `1日量の候補 ${candidates.join('・')} mg/日。`, 'txt warn'];
   }
-  const low = opPatchBand(row, amount[0]), high = opPatchBand(row, amount[1]);
-  const strengths = patch.initial.slice(low.first, high.last + 1);
-  const gaps = [...new Set([low.gap, high.gap].filter(Boolean))].join('。');
-  const candidates = opStrengths(to, strengths);
-  if (!direct) {
-    return {
-      value: '換算表にこの製剤からの行がない',
-      details: `${basis}<br>${reference} → モルヒネ経口の行では ${candidates}（${OP_TABLE2}）。${gaps ? '<br>' + gaps + '。' : ''}<br>${limit}`,
-      style: 'warn txt'
-    };
-  }
-  if (gaps) return { value: gaps, details: `候補 ${candidates}。<br>${basis}<br>${limit}`, style: 'warn txt', condition };
-  return { dose: [strengths[0], strengths[0]], details: `${basis}<br>${limit}`, style: condition ? 'warn' : '', condition };
+  const schedule = drug.times === 2 ? `1回${perDose}mg 12時間毎` : `1日1回${perDose}mg`;
+  return [`${drug.name} ${schedule}`, `（${opPackText(perDose, drug.tablets, '錠')}）`, 'op-rx'];
+}
+function opPatchRx(drug, dose) {
+  const { total, text } = opPatchAmount(drug, dose);
+  const pieces = text.includes('＋') || !text.endsWith(' 1枚') ? `${text}（計${total}mg）` : text;
+  return [`${drug.name} ${pieces} ${drug.days}日毎に貼り替え`, '', 'op-rx'];
 }
 
-function opConversion(from, to, dose, ome) {
-  const origin = OP_DRUGS[from].group, target = OP_DRUGS[to].group;
-  if (from === to) return { dose, value: '換算不要', details: '同じ製剤', style: 'txt' };
-  if (OP_PATCH[to]) return opPatchConversion(from, to, dose, ome);
-  if (to === 'fen_inj') {
-    // 等鎮痛量は学会表2。個別の開始量はフェンタニル注射液「第一三共」6・7と厚労省ガイダンス。
-    const start = origin === 'mor_po' ? `開始量の目安 ${opAmount(opScale(dose, 1 / 300), 'mg/日')}（1/300）。<br>` : '';
-    const initiation = `${start}経口モルヒネからの変更は1日量の1/300から開始（フェンタニル注射液「第一三共」電子添文 7 が引用する日本麻酔科学会ガイドライン）。オピオイド未使用なら0.1〜0.3 mg/日から開始（電子添文 6・${OP_MHLW}）。維持量には大きな個人差がある（電子添文 7 の記載例 0.1〜3.9 mg/日）。`;
-    if (OP_PATCH[from]) {
-      const absorption = OP_PATCH[from].absorption[dose[0]];
-      return { dose: [absorption, absorption], details: `推定平均吸収量と同じ等鎮痛量（${OP_TABLE2}で経皮と静脈内が同量）。<br>${initiation}` };
-    }
-    return { dose: opFromOme(to, ome), details: `等鎮痛量はOME ÷150〜100（${OP_TABLE2}）。<br>${initiation}` };
+function opAmpoules(solution, dose, liquid) {
+  // 麻薬の残液（廃棄量）が最も少ない組み合わせを選び、同じならアンプル数が少ないほう。
+  const [large, small] = solution.ampoules;
+  let best = null;
+  const maxLarge = Math.ceil(dose / large[0] - 1e-9);
+  for (let a = 0; a <= maxLarge; a++) {
+    const rest = dose - a * large[0];
+    const b = small ? Math.max(0, Math.ceil(rest / small[0] - 1e-9)) : 0;
+    if (!small && rest > 1e-9) continue;
+    const mg = a * large[0] + b * (small ? small[0] : 0);
+    if (a + b === 0 || mg < dose - 1e-9) continue;
+    const waste = mg - dose, count = a + b;
+    if (!best || waste < best.waste - 1e-9 || (Math.abs(waste - best.waste) < 1e-9 && count < best.count)) best = { a, b, waste, count };
   }
-  if (origin === target) return { dose, details: '×1。同じ成分の経口剤どうしは同じ1日量。' };
-  if ((origin === 'mor_po' && target === 'mor_inj') || (origin === 'mor_inj' && target === 'mor_po')) {
-    // 経口30 mg ≒ 静脈内・皮下10〜15 mg（学会 表2、厚労省ガイダンスのモルヒネ使用例）。
-    const ratio = target === 'mor_inj' ? '×1/3〜1/2' : '×2〜3';
-    return { dose: opFromOme(to, ome), details: `${ratio}（持続静注・持続皮下注。${OP_TABLE2}・${OP_MHLW}のモルヒネ使用例）。` };
-  }
-  const direct = OP_DIRECT[`${origin}:${target}`];
-  const reverse = OP_DIRECT[`${target}:${origin}`];
-  if (direct || reverse) {
-    const [a, b, source] = direct || reverse;
-    const [multiply, divide] = direct ? [a, b] : [b, a];
-    const ratio = divide === 1 ? multiply : `${multiply}/${divide}`;
-    const condition = (origin === 'mor_inj' || target === 'mor_inj') && (origin === 'oxy_inj' || target === 'oxy_inj')
-      ? '（モルヒネ注が持続静注の場合）' : '';
-    const details = `×${ratio}（${source}）${condition}` + (direct ? '。' : '<br>逆方向は添文の比の逆数（参考）。');
-    return { dose: dose.map(n => n * multiply / divide), details, style: condition ? 'warn' : '', condition };
-  }
-  const [lo, hi] = opFactors(to);
-  return { dose: opFromOme(to, ome), details: `経口モルヒネ換算量（OME）÷${opAmount([lo, hi])}。${OP_TABLE2}による目安。` };
+  const boxes = [];
+  if (best.a) boxes.push(`${large[0]}mg/${large[1]}mL ${best.a}A`);
+  if (best.b) boxes.push(`${small[0]}mg/${small[1]}mL ${best.b}A`);
+  const capacity = best.a * large[1] + (small ? best.b * small[1] : 0);
+  return 'アンプル ' + boxes.join('＋') +
+    (opNear(liquid, capacity) ? '' : `（うち ${opTextNumber(liquid, 4)} mL を使用。残液は廃棄）`) + '。';
+}
+function opInfusion(drug, id, route, dose) {
+  const { name, volume } = OP_ROUTES[route];
+  // 標準組成は依頼仕様。電子添文の規格から薬液量を求め、標準容量を超えたら高濃度製剤を使う。
+  const solution = drug.solutions.find(s => dose / s.mgPerMl <= volume || opNear(dose / s.mgPerMl, volume))
+    || drug.solutions.at(-1);
+  const liquid = dose / solution.mgPerMl;
+  const total = Math.max(volume, liquid);
+  const rate = total / 24;
+  const saline = Math.max(0, volume - liquid);
+  const rateText = opTextNumber(rate);
+  const liquidText = opTextNumber(liquid, 4);
+  const dilution = saline > 0 && !opNear(liquid, volume) ? `＋生理食塩液 ${opTextNumber(saline)} mL` : '（原液）';
+  const product = id === 'mor_inj' && solution.percent === '4%' ? 'アンペック注' : drug.name.split('/')[1];
+  const prescription = `${product} ${dose}mg（${solution.percent}・${liquidText} mL）${dilution} ＝ total ${opTextNumber(total, 4)} mL、${rateText} mL/h で${name}`;
+  const details = [opAmpoules(solution, dose, liquid)];
+  if (route === 'iv' && total > volume) details.push('50 mL シリンジに入らないときは分けて調製。');
+  if (!opNear(+rateText, rate)) details.push('流量は小数第2位までの目安。ポンプの設定を確認。');
+  const alerts = [];
+  // 皮下注のフェンタニル上限は厚労省ガイダンス（令和6年）。
+  if (route === 'sc' && rate > 1 && !opNear(rate, 1)) alerts.push('皮下注の流量が 1 mL/h を超える。静注または濃い製剤・他剤を検討。');
+  if (route === 'sc' && id === 'fen_inj' && dose > 1.2) alerts.push('フェンタニルの持続皮下注は 1 mL/時・1.2 mg/日 以下（厚労省ガイダンス）。');
+  return { rx: [prescription, details.join('<br>'), 'op-rx'], alerts, rateText };
 }
 
-// 経口レスキューは各製剤の電子添文。持続注の1/24〜1/12は厚労省ガイダンスの各薬剤の使用例。
-const OP_RESCUE = {
-  mor_po: { drug: 'オプソ内服液（モルヒネ塩酸塩）', divisors: [6, 6],
-    description: '定時投与中のモルヒネ経口製剤の1日量の1/6（オプソ内服液 電子添文 7.1、2026年3月改訂 第4版）。規格 5／10 mg。' },
-  oxy_po: { drug: 'オキノーム散（オキシコドン塩酸塩）', divisors: [8, 4],
-    description: '経口1日量の1/8〜1/4（オキノーム散 電子添文 7.1）。規格 2.5／5／10／20 mg。' },
-  hm_po: { drug: 'ナルラピド（ヒドロモルフォン塩酸塩）', divisors: [6, 4],
-    description: '経口1日量の1/6〜1/4（ナルラピド 電子添文 7.1）。規格 1／2／4 mg。' }
-};
-const OP_INJ_RESCUE = { oxy_inj: 'オキファスト注 電子添文 7.5', hm_inj: 'ナルベイン注 電子添文 7.3' };
-const OP_PATCH_RESCUE = '添文の1回量の目安は、切り替え前の経口剤・坐剤の1日量の1/6、注射剤の1日量の1/12。速効性のオピオイドを用いる。';
-
-function opIncrease(id) {
-  const increase = OP_DRUGS[id].increase || '添文に増量幅の記載なし';
-  if (OP_PATCH[id]) return `増量の目安　${increase}（電子添文 7.3.2。適用除外は原文を確認）。`;
-  const exception = ['oxy_sr', 'oxy_ir', 'hm_ir'].includes(id) ? ' 適用除外は電子添文を確認。' : '';
-  return `増量の目安　${increase}。${exception}`;
-}
-
-function opPatchRescue(id, ome, from, dose) {
-  const fentost = id === 'fen_ft' ? '<br>貼付前にオピオイド未使用の場合の添文の基準値は、フェントステープ0.5 mg/枚 ≒ 経口モルヒネ15 mg/日・注射5 mg/日・経口オキシコドン10 mg/日（電子添文 7.3.1(2)）。' : '';
-  const basis = `${OP_PATCH_RESCUE}（${opSource(id, '7.3.1')}）。${fentost}<br>${opIncrease(id)}`;
-  if (from) {
-    if (OP_PATCH[from]) return ['貼付剤どうしの変更時のレスキュー量は添文に規定なし', basis, 'txt warn'];
-    const prior = OP_DRUGS[from], oral = OP_RESCUE[prior.group];
-    const divisor = oral ? 6 : 12;
-    return [`${oral?.drug || prior.name} 1回 ${opAmount(dose.map(n => n / divisor), 'mg')}`, basis, 'txt'];
+// 開発者の所属施設のマニュアル 表1。オキノームは一致する列を優先する。
+const OP_OXY_RESCUE = new Map([[30, 2.5], [60, 7.5], [90, 10], [120, 15], [180, 20], [240, 30]]);
+function opRescue(id, drug, dose, ome, infusion) {
+  // がん治療のための緩和ケアハンドブック（羊土社）付録A。トラマドールの上限はワントラム電子添文 7.4。
+  const interval = infusion ? '15分あけて繰り返し可。' : '経口は1時間あけて繰り返し可。';
+  const repeat = '嘔気や強い眠気がなく呼吸数 ≥10回/分であれば回数制限なし（ハンドブック）。';
+  const review = '使用回数を見て定時量の増量を検討。';
+  if (infusion) return [`1時間量（${infusion.rateText} mL）を早送り`, interval + repeat + review, 'op-rx'];
+  let name, amount, sizes, unit, note;
+  if (id === 'oxy_po') {
+    name = 'オキノーム散';
+    const base = dose / 6;
+    amount = OP_OXY_RESCUE.get(ome[0]) ?? opRound(base, base < 10 ? 2.5 : 5);
+    sizes = [20, 10, 5, 2.5]; unit = '包';
+  } else if (id === 'hm_po') {
+    name = 'ナルラピド';
+    amount = opRound(dose / 6, 1);
+    sizes = [4, 2, 1]; unit = '錠';
+  } else if (id === 'tr_po') {
+    name = 'トラマールOD';
+    amount = opRound(dose / 4, 25);
+    sizes = [50, 25]; unit = '錠';
+    note = '定時と合わせて 1日 400 mg 以内（ハンドブック・電子添文）。';
+  } else if (id === 'mor_po' || drug.patches) {
+    name = 'オプソ内服液（モルヒネ）';
+    amount = opRound(ome[0] / 6, 5);
+    sizes = [10, 5]; unit = '包';
   }
-  // 学会 2020 概要の10〜20%を、前の定時薬が分からない場合の経口レスキュー例に適用。
-  const morphine = opScale(ome, 0.1, 0.2), oxycodone = opFromOme('oxy_ir', morphine);
-  return [
-    `【参考】経口モルヒネ ${opAmount(morphine, 'mg')} ／ 経口オキシコドン ${opAmount(oxycodone, 'mg')}`,
-    `経口モルヒネ換算 ${opAmount(ome, 'mg/日')} の10〜20%（${OP_JSPM}）。添文のレスキュー量は切り替え前の薬が基準。前の薬が分からないときの参考値。<br>${basis}`,
-    'txt warn'
-  ];
+  return [`${name} 1回${amount}mg`, `（${opPackText(amount, sizes, unit)}）<br>${interval}${note || repeat}${review}`, 'op-rx'];
 }
 
-function opRescue(id, dose) {
-  const drug = OP_DRUGS[id], rule = OP_RESCUE[drug.group];
-  if (rule) {
-    const [lo, hi] = rule.divisors;
-    return [`${rule.drug} 1回 ${opAmount([dose[0] / lo, dose[1] / hi], 'mg')}`, `${rule.description}<br>${opIncrease(id)}`, 'txt'];
-  }
-  const oneHour = opAmount(dose.map(n => n / 24), 'mg');
-  const range = opAmount([dose[0] / 24, dose[1] / 12], 'mg');
-  const label = OP_INJ_RESCUE[id] ? `<br>${OP_INJ_RESCUE[id]} では1/24（1時間量、早送りで1回 ${oneHour}）。` : '';
-  const subcutaneous = id === 'fen_inj' ? '<br>持続皮下注は吸収可能な薬液量に注意（≦1 mL/時、フェンタニルとして≦1.2 mg/日。同ガイダンスのフェンタニル注の項）。' : '';
-  const details = `1日量の1/24〜1/12を1回量の目安に早送り（${OP_MHLW}）。${label}${subcutaneous}<br>${opIncrease(id)}`;
-  return [`${drug.name} 1回 ${range}`, details, 'txt'];
-}
-
-// 日本緩和医療学会 2020 概要「種類の変更」。貼付剤の計算は表2の推定吸収量を基準にする。
-function opAdjustment(from, to, dose, ome) {
-  const managed = '痛みが管理されている場合：等鎮痛量の50〜75%（25〜50% 減量）';
-  const uncontrolled = '痛みが管理されていない場合：等鎮痛量の100〜125%';
-  const source = `交差耐性が不完全である可能性を考慮した目安（${OP_JSPM} 概要）。原文は痛みが管理されていない場合に100%または125%としている。`;
-  const patch = OP_PATCH[to];
-  const base = patch ? opFromOme(to, ome) : dose;
-  const upper = opAmount(opScale(base, 1, 1.25), 'mg/日');
-  const lower = opAmount(opScale(base, 0.5, 0.75), 'mg/日');
-  if (patch) return [
-    `${managed} ＝ ${lower}<br>${uncontrolled} ＝ ${upper}`,
-    `フェンタニル推定吸収量としての理論値（${OP_TABLE2}）。貼付規格の選択は製剤の初回換算表を参照。痛みが不安定な患者には貼付剤を使わない。<br>${source}`,
-    'txt warn'
-  ];
-  const priority = OP_PATCH[from] || to === 'fen_inj'
-    ? '<br>実際の開始量は、切り替え時の電子添文の開始量・低用量からの開始に関する記載を優先。' : '';
-  return [`${managed} ＝ ${lower}<br>${uncontrolled} ＝ ${upper} で開始してもよい`, source + priority, 'txt warn'];
-}
-
-// 厚労省ガイダンス図4の区分と、貼付剤の電子添文 7.2（フェントス 7.2.1）の使用方法例。
-const OP_PATCH_START = {
-  once: '最後の服用の12時間後に貼付を開始する。',
-  twice: '貼付開始と同時に、前の薬の最後の1回量を服用する。',
-  frequent: '貼付開始と同時に前の薬を1回服用し、その4〜6時間後にもう1回服用する。',
-  infusion: '貼付開始後6時間まで持続投与を続けて中止する。'
-};
-const OP_GUIDE_TO_PATCH = {
-  twice: '先行薬の最終投与と同時に貼付し、以降は変更薬のみ。',
-  once: '先行薬の最終投与12時間後に貼付し、以降は変更薬のみ。',
-  infusion: '貼付6〜12時間後を目安に先行薬を減量〜中止。'
-};
+// 開発者の所属施設のマニュアル 表2（厚労省ガイダンスを一部改編）。
 function opSwitch(from, to) {
-  const prev = OP_DRUGS[from].timing, next = OP_DRUGS[to].timing;
-  const figure = OP_MHLW + ' 図4';
-  const general = `図4に例なし。前の薬の効果が切れる時刻に次の薬の効果が出るように開始時刻を調整（${OP_MHLW}）。効果発現・最大効果・持続時間を考慮して開始時間・投与間隔を決める（${OP_JSPM}）。`;
-  if (OP_PATCH[from] && OP_PATCH[to]) return ['図4・添文に切り替え時刻の例なし', figure, 'txt warn'];
-  if (OP_PATCH[to]) {
-    const noInfusion = to === 'fen_1d' && prev === 'infusion';
-    const label = noInfusion ? 'ワンデュロの添文には持続投与からの例の記載がない。' : OP_PATCH_START[prev];
-    const guide = OP_GUIDE_TO_PATCH[prev] ? `ガイダンス：${OP_GUIDE_TO_PATCH[prev]}（${figure}）<br>` : `即放剤の定時投与は${figure}に例なし。<br>`;
-    const rise = to === 'fen_3d' ? '初回貼付後24時間まで血中濃度が徐々に上昇する。'
-      : '初回貼付後の血中濃度は徐々に上昇する。初回貼付後2日間は増量しない。';
-    return [`添文：${label}`, `${opSource(to, to === 'fen_ft' ? '7.2.1' : '7.2')}。<br>${guide}${rise}効果が出るまでレスキューで対応する。`, 'txt'];
+  const a = OP_DRUGS[from.id], b = OP_DRUGS[to.id];
+  if (a.patches) {
+    if (b.patches) return '院内マニュアルに記載なし。';
+    // 院内マニュアル表2：24時間製剤（パシーフ・ピーガード・ナルサス）は剥がすと同時、それ以外（MSコンチン・モルペスを含む）は12時間後。
+    return b.times === 1 ? '先行薬を剥がすと同時に変更薬を開始。' : '先行薬を剥がして12時間後を目安に変更薬を開始。';
   }
-  if (OP_PATCH[from]) {
-    const avoid = ['oxy', 'hm'].includes(opIngredient(to)) ? '<br>変更先の添文にも、剥離直後の使用を避け、低用量からとある。' : '';
-    const guide = next === 'frequent' ? general : `ガイダンス：先行薬を剥がして12時間後を目安に変更薬を開始（${figure}）。`;
-    return [
-      '添文：剥離後、血中フェンタニル濃度が50%に下がるまで17時間以上。次のオピオイドは低用量から開始し、状態を見ながら漸増。',
-      `${opSource(from, '7.4.2')}。<br>${guide}${avoid}`,
-      'txt warn'
-    ];
+  if (a.solutions) {
+    if (b.solutions) return '先行薬の投与終了と同時に変更薬を開始。';
+    if (b.patches) return '貼付6〜12時間後を目安に先行薬を減量もしくは中止。';
+    return '変更薬の開始2時間後を目安に先行薬を減量もしくは中止。';
   }
-  if (prev === 'frequent' || next === 'frequent') return [general, '', 'txt warn'];
-  const timing = prev === 'infusion'
-    ? (next === 'infusion' ? '先行薬の投与終了と同時に変更薬を開始。' : '変更薬の開始1〜2時間後を目安に先行薬を減量〜中止。')
-    : `先行薬の最終投与から${prev === 'twice' ? '12時間後に' : '24時間後を目安に'}変更薬を開始。`;
-  return [timing, figure, 'txt'];
+  if (!b.patches) return `先行薬の最終投与${a.times === 2 ? 12 : 24}時間後を目安に変更薬を開始。`;
+  return (a.times === 2 ? '先行薬の投与と同時に貼付' : '先行薬の最終投与の12時間後を目安に貼付') + 'し、次回より変更薬のみ。';
+}
+function opLabelStrength(id, amount) {
+  const rows = OP_LABEL_PATCH[id];
+  return rows.find(([min, max], i) => amount >= min && amount <= max && amount < (rows[i + 1]?.[0] ?? Infinity))?.[2];
+}
+function opSwitchNotes(from, to, ome, proposal) {
+  const a = OP_DRUGS[from.id], b = OP_DRUGS[to.id], notes = [];
+  if (a.days === 1 || b.days === 1) notes.push(`フェンタニル1日用貼付剤は初回貼付後少なくとも2日間は増量・切り替えを行わない（${OP_MANUAL}）。`);
+  if (from.id === 'tr_po' || to.id === 'tr_po') notes.push('ワントラムは1日1回製剤として24時間製剤の扱い。75歳以上は 1日 300 mg を超えない（電子添文）。');
+  if (b.patches) {
+    const start = opLabelStrength(to.id, ome[0]);
+    // OMEの両端が異なる区分なら、比較する初回規格は一意に決まらない。
+    if (start !== undefined && start === opLabelStrength(to.id, ome[1])) {
+      if (to.id === 'fen_ft') notes.push('フェントスの電子添文の初回換算表では経口モルヒネ 16〜29 mg/日 → 1 mg、30〜89 mg/日 → 2 mg（院内マニュアルは 30 mg/日 ↔ 1 mg）。');
+      if (proposal.dose !== undefined && start !== opPatchAmount(b, proposal.dose).total) notes.push(`電子添文の初回換算表では ${start} mg。`);
+    }
+  }
+  if (from.id === 'mor_po' && to.id === 'fen_inj') notes.push(`電子添文（引用の麻酔科学会ガイドライン）は経口モルヒネ1日量の 1/300 から開始（＝${opTextNumber(ome[0] / 300)} mg/日）。`);
+  if (a.patches && !b.patches) notes.push('電子添文では剥離後、血中濃度が 50% に下がるまで17時間以上。次のオピオイドは低用量から開始。ハンドブックは剥離6〜12時間後に開始。');
+  if (a.solutions && b.times) notes.push('ハンドブックは注射中止と同時に内服開始。厚労省ガイダンスは変更薬開始1〜2時間後に減量〜中止。');
+  const different = from.id.split('_')[0] !== to.id.split('_')[0];
+  if (different) notes.push('病状悪化時や高齢者では 25〜50% 少なめに換算する（ハンドブック）。');
+  if (different && to.id.startsWith('mor_')) notes.push('腎機能障害では副作用が出やすいため少量から（日本緩和医療学会 2020）。');
+  return { notes: notes.join('<br>'), stepwise: different && ome[1] >= 120 };
 }
 
-function opSwitchNotes(from, to) {
-  const previous = opIngredient(from), next = opIngredient(to);
-  const notes = ['変更前後は鎮痛効果が不安定になりやすい。痛みの増強に備えてレスキューの指示を出す。'];
-  if (previous !== next) {
-    notes.push('現在の投与量が比較的大量なら数回に分けて変更する。病状が悪い場合や高齢者は少量からの変更が望ましい。');
-    if (next === 'mor') notes.push('モルヒネへの変更では、腎機能障害があると副作用が生じる場合があるため少量から開始。');
-    if (next === 'fen') notes.push('フェンタニルへの変更では腸蠕動が亢進することが多く、便秘治療薬の減量が必要なことがある。');
+function opPut(el, html) {
+  if (el.dataset.html !== html) {
+    el.innerHTML = html;
+    el.dataset.html = html;
   }
-  return `${notes.join('<br>')}（${OP_MHLW}・${OP_JSPM} p.58〜59）。<br>腎機能障害・肝機能障害・高齢者では各添文で低用量からの開始・慎重投与。`;
 }
-
-const OP_OPTIONS = Object.entries(OP_DRUGS).map(([id, d]) => `<option value="${id}">${d.name} ／ ${d.route}</option>`).join('');
-$('op-from').innerHTML = '<option value="">選択してください</option>' + OP_OPTIONS;
-$('op-to').innerHTML = '<option value="">変更先なし</option>' + OP_OPTIONS;
-$('op-from').addEventListener('input', () => {
-  // 製剤を変更したら別の製剤の用量を誤って引き継がない。症例の呼び出しは入力イベントを発火しない。
-  $('op-dose').value = '';
-  $('op-strength').value = '';
-});
-function opBox(id, title, value, details, style) {
+function opShow(el, shown) {
+  if (el.hidden === shown) el.hidden = !shown;
+}
+function opNote(id, html) {
   const el = $(id);
-  if (el.hidden !== !title) el.hidden = !title;
-  if (!title) {
-    if (el.dataset.html) { el.textContent = ''; delete el.dataset.html; }
+  opShow(el, !!html);
+  opPut(el, html);
+}
+function opBox(id, title, result) {
+  const el = $(id);
+  opShow(el, !!result);
+  if (!result) {
+    opPut(el, '');
     return;
   }
-  const content = JSON.stringify([title, value, details, style]);
+  const content = JSON.stringify([title, ...result]);
   if (el.dataset.html !== content) {
-    box(id, title, value, details, style);
+    box(id, title, ...result);
     el.dataset.html = content;
   }
 }
-function calcOP() {
-  const from = $('op-from').value, to = $('op-to').value;
-  const patch = OP_PATCH[from], strength = $('op-strength');
-  $('op-dose-field').hidden = !OP_DRUGS[from] || !!patch;
-  $('op-strength-field').hidden = !patch;
-  const unit = [OP_UNITS[opIngredient(from)], 'mg/日'].filter(Boolean).join(' ');
-  if ($('op-dose-unit').textContent !== unit) $('op-dose-unit').textContent = unit;
-  const patchKey = patch ? from : '';
-  if (strength.dataset.drug !== patchKey) {
-    const keys = patch ? Object.keys(patch.absorption).map(Number).sort((a, b) => a - b) : [];
-    strength.innerHTML = '<option value="">選択してください</option>' + keys.map(s => `<option value="${s}">${s} mg/枚（吸収 ${patch.absorption[s]} mg/日）</option>`).join('');
-    strength.dataset.drug = patchKey;
+const opOption = (value, label) => `<option value="${value}">${label}</option>`;
+const OP_SIDES = ['current', 'next'];
+for (const side of OP_SIDES) {
+  const prefix = `op-${side}`;
+  const route = $(prefix + '-route'), drug = $(prefix + '-drug'), patch = $(prefix + '-patch'), daily = $(prefix + '-daily');
+  opPut(route, opOption('', side === 'current' ? '選択してください' : '変更先なし') +
+    Object.entries(OP_ROUTES).map(([id, r]) => opOption(id, r.name)).join(''));
+  // ユーザー操作で経路・薬を替えたときは前の量を持ち越さない。症例復元はイベントを発火せずに値を戻す。
+  const clearDose = () => { daily.value = ''; patch.value = ''; };
+  for (const event of ['input', 'change']) {
+    route.addEventListener(event, () => {
+      if (drug.dataset.route !== route.value) { drug.value = ''; clearDose(); }
+    });
+    drug.addEventListener(event, () => {
+      if (patch.dataset.drug !== drug.value) clearDose();
+    });
   }
-  const daily = patch ? num('op-strength') : num('op-dose');
-  const dose = [daily, daily];
-  const ome = OP_DRUGS[from] && Number.isFinite(daily) && daily > 0 && (!patch || patch.absorption[daily]) ? opOme(from, dose) : null;
-  const valid = ome && ome.every(Number.isFinite);
-  const omeTitle = '経口モルヒネ換算量（OME）の目安';
-  const basis = valid ? `${OP_TABLE2}による目安（係数 ${opAmount(opFactors(from))}）。` : '';
-  const absorption = valid && patch ? `推定平均吸収量 ${opNumber(patch.absorption[daily])} mg/日（${opPatchSource(from)}）。<br>` : '';
-  opBox('r-op-ome', omeTitle, valid ? opAmount(ome, 'mg/日') : null,
-    valid ? absorption + basis : (from ? (patch ? '貼付規格を選択' : '0より大きい1日量を入力') : '現在の製剤と定時投与量を入力'));
-  opBox('r-op-rescue', valid && '現在のレスキューの目安', ...(valid ? (patch ? opPatchRescue(from, ome) : opRescue(from, dose)) : []));
+}
+function opFields(side) {
+  const prefix = `op-${side}`;
+  const route = $(prefix + '-route').value;
+  const select = $(prefix + '-drug'), patch = $(prefix + '-patch');
+  opShow($(prefix + '-drug-field'), !!route);
+  if (select.dataset.route !== route) {
+    opPut(select, opOption('', '選択してください') +
+      (OP_ROUTES[route]?.drugs || []).map(id => opOption(id, OP_DRUGS[id].name)).join(''));
+    select.dataset.route = route;
+  }
+  const id = select.value, drug = OP_DRUGS[id];
+  opShow($(prefix + '-daily-field'), !!drug && !drug.patches);
+  opShow($(prefix + '-patch-field'), !!drug?.patches);
+  if (patch.dataset.drug !== id) {
+    const options = drug?.patches ? Array.from({ length: 16 / drug.step }, (_, i) => {
+      const units = (i + 1) * drug.step;
+      return opOption(units, `${opPatchAmount(drug, units).total} mg`);
+    }).join('') : '';
+    opPut(patch, opOption('', side === 'current' ? '選択してください' : '提案量を使う') + options);
+    patch.dataset.drug = id;
+  }
+  const amountId = prefix + (drug?.patches ? '-patch' : '-daily');
+  return { id, drug, route, dose: num(amountId), entered: $(amountId).value !== '' || $(amountId).validity?.badInput };
+}
+function opTreatmentOne(order, dose, ome) {
+  const { id, route, drug } = order;
+  let rx, rescue, infusion;
+  if (ome) {
+    if (drug.solutions) {
+      infusion = opInfusion(drug, id, route, dose);
+      rx = infusion.rx;
+    } else if (drug.patches) rx = opPatchRx(drug, dose);
+    else rx = opOral(drug, id, dose);
+    if (rx[2] === 'op-rx') rescue = opRescue(id, drug, dose, ome, infusion);
+  }
+  return { rx, rescue, infusion };
+}
+// high：範囲（院内マニュアルのモルヒネ注 10–15 ↔ 経口 30）の上限側。下限と上限の両方を並べる。
+function opTreatment(side, order, dose, ome, high) {
+  const low = opTreatmentOne(order, dose, ome);
+  let { rx, rescue, infusion } = low;
+  const unit = order.drug?.patches ? 'mg' : 'mg/日';
+  if (high && rx?.[2] === 'op-rx') {
+    const up = opTreatmentOne(order, high.dose, high.ome);
+    if (up.rx?.[2] === 'op-rx') {
+      const line = (tag, d, r) => `<span class="op-range-tag">${tag} ${d} ${unit}</span><br>${r[0]}` + (r[1] ? `<br><span class="op-range-sub">${r[1]}</span>` : '');
+      rx = [line('下限', dose, low.rx) + '<br><br>' + line('上限', high.dose, up.rx), '院内マニュアルの換算に幅があるため、下限と上限の両方を表示。', 'op-rx'];
+      if (low.rescue && up.rescue) {
+        rescue = low.rescue[0] === up.rescue[0] ? low.rescue
+          : [`下限：${low.rescue[0]}<br>上限：${up.rescue[0]}`, low.rescue[1], 'op-rx'];
+      }
+      const alerts = [...(low.infusion?.alerts || []), ...(up.infusion?.alerts || [])];
+      infusion = infusion && { ...infusion, alerts: [...new Set(alerts)] };
+    }
+  }
+  const label = side === 'current' ? '現在' : '変更後';
+  opBox(`r-op-${side}`, `${label}の${infusion ? '組成・流量' : '処方'}（目安）`, rx);
+  opBox(`r-op-${side}-alert`, '投与時の注意', infusion?.alerts.length ? [infusion.alerts.join('<br>'), '', 'alert txt'] : null);
+  opBox(side === 'current' ? 'r-op-rescue' : 'r-op-next-rescue', `${label}のレスキュー（目安）`, rescue);
+  return rx?.[2] === 'op-rx';
+}
+function calcOP() {
+  const from = opFields('current'), to = opFields('next');
+  opNote('op-current-start', from.drug ? '通常の開始用量（オピオイド未使用時）　' + from.drug.starting : '');
+  const usable = (drug, dose) => drug && dose > 0 && Number.isSafeInteger(Math.ceil(dose / drug.step)) &&
+    (!drug.patches || (dose <= 16 && Number.isInteger(dose / drug.step)));
+  const ome = usable(from.drug, from.dose) ? opOme(from.drug, from.dose) : null;
+  opTreatment('current', from, from.dose, ome);
+  opNote('r-op-ome', ome ? `経口モルヒネ換算 ${opRange(ome)} mg/日（参考）` +
+    (from.drug.patches ? `<br>フェンタニル推定平均吸収量 ${opTextNumber(from.dose * 0.3)} mg/日` : '') : '');
 
-  const result = valid && OP_DRUGS[to] ? opConversion(from, to, dose, ome) : null;
-  const destDose = result?.dose;
-  const range = destDose && destDose[0] !== destDose[1] ? '<br>範囲の低いほうから開始を考慮。' : '';
-  const val = result?.value ?? (destDose ? opAmount(destDose, OP_PATCH[to] ? 'mg/枚' : 'mg/日') : null);
-  const change = result && from !== to;
-  const toPatch = OP_PATCH[to];
-  const heading = toPatch ? '変更先の貼付規格の目安' : '変更先の等鎮痛量の目安';
-  const doseBasis = destDose && toPatch ? `<br>推定平均吸収量 ${toPatch.absorption[destDose[0]]} mg/日。`
-    : destDose && OP_UNITS[opIngredient(to)] ? `<br>${OP_UNITS[opIngredient(to)]} mg/日。` : '';
-  opBox('r-op-conv', result && heading + (result.condition || ''), val, result && result.details + doseBasis + range, result?.style);
-  // 候補・参考表示には規格を確定できない旨を添え、初回換算表の範囲外では手順例を隠す。
-  const canSwitch = change && !result.style?.includes('alert');
-  const conditional = canSwitch && !destDose ? '（貼付規格は要確認）' : '';
-  const adjustment = canSwitch && opIngredient(from) !== opIngredient(to);
-  const adjustmentTitle = toPatch ? '成分変更時の理論値（フェンタニル推定吸収量）' : '成分を変えるときの用量調整';
-  opBox('r-op-adjust', adjustment && adjustmentTitle, ...(adjustment ? opAdjustment(from, to, destDose, ome) : []));
-  const nextRescue = toPatch && canSwitch ? opPatchRescue(to, null, from, dose)
-    : destDose && (toPatch ? opPatchRescue(to, ome) : opRescue(to, destDose));
-  opBox('r-op-next', nextRescue && (toPatch && change ? '切り替え直後のレスキューの目安' : '変更先のレスキューの目安') + conditional, ...(nextRescue || []));
-  opBox('r-op-switch', canSwitch && '切り替えの手順（目安）' + conditional, ...(canSwitch ? opSwitch(from, to) : []));
-  opBox('r-op-use', valid && 'レスキューの使い方', '経口レスキューは1日量の10〜20%が目安',
-    `必要時は1時間以上あけて速放性製剤を使用できる（${OP_JSPM}）。速放製剤の最短投与間隔は1時間程度とされることが多い（${OP_MHLW}）。1日の上限回数は施設の指示を確認。使用回数を見て定時量の増量を検討。`, 'txt');
-  opBox('r-op-caution', change && '切り替え時の注意', '換算はあくまで目安',
-    change ? opSwitchNotes(from, to) : '', 'txt warn');
+  const proposal = ome && to.drug ? opProposal(from.id, to.id, ome, from.dose) : null;
+  opNote('r-op-conv', opProposalText(to.drug, proposal));
+  opBox('r-op-conv-alert', '変更先の用量', proposal?.alert ? [proposal.alert, '', 'alert txt'] : null);
+  const dose = to.entered ? to.dose : proposal?.dose;
+  const nextOme = proposal && usable(to.drug, dose) ? opOme(to.drug, dose) : null;
+  const highDose = !to.entered ? proposal?.high : undefined;
+  const high = highDose !== undefined && usable(to.drug, highDose) ? { dose: highDose, ome: opOme(to.drug, highDose) } : null;
+  const validRx = opTreatment('next', to, dose, nextOme, high);
+  const switching = proposal && (from.id !== to.id || from.route !== to.route || !!to.drug.patches);
+  const timing = switching && validRx ? opSwitch(from, to) : '';
+  opBox('r-op-switch', '切り替えのタイミング（目安）', timing ?
+    [timing, OP_MANUAL + '（厚労省ガイダンスを一部改編）', timing.includes('記載なし') ? 'txt warn' : 'txt'] : null);
+  const { notes, stepwise } = switching ? opSwitchNotes(from, to, ome, proposal) : {};
+  opBox('r-op-stepwise', '成分変更時の注意', stepwise ?
+    ['経口モルヒネ換算 120 mg/日以上からの変更は 30% 程度ずつ段階的に（ハンドブック）。', '', 'warn txt'] : null);
+  opNote('r-op-caution', notes || '');
 }
 
 /* ---------- CRS / ICANS（ASTCT 2019） ---------- */
