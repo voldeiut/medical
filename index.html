@@ -48,6 +48,7 @@
   header h1 { margin: 0; font-size: 28px; letter-spacing: .02em; }
   header h1 span { color: var(--mm-d); }
   header h1 em { display: block; font-style: normal; font-size: 14px; font-weight: 600; color: var(--sub); margin-top: -2px; letter-spacing: .03em; }
+  header h1 small { display: block; font-size: 11px; font-weight: 500; color: var(--sub); opacity: .75; margin-top: 3px; line-height: 1.45; letter-spacing: .03em; white-space: nowrap; font-variant-numeric: tabular-nums; }
   .hrow { display: flex; align-items: center; gap: 10px; }
   .hrow h1 { flex: 1; }
   .hbtn { all: unset; font-size: 13px; color: var(--ink); background: #fff; border-radius: 999px; padding: 7px 14px;
@@ -340,7 +341,7 @@
 <body>
 <header>
   <div class="hrow">
-    <h1>Medi<span>Cal</span><em>for Hematologist</em></h1>
+    <h1>Medi<span>Cal</span><em>for Hematologist</em><small id="build">ver 1.00<br>最終更新 2026-11-29 12:10</small></h1>
     <div class="hright">
       <div class="icons">
         <button class="icbtn" id="casebtn" type="button" aria-label="症例リスト">
@@ -1908,6 +1909,7 @@
     <h4>更新とオフライン</h4>
     <ul>
       <li>アプリに戻ったときに新しい版を確認し、あれば入力を保ったまま自動で切り替えます（「新しい版に更新しました」と表示）。</li>
+      <li>タイトルの下に、今の版（ver）と最終更新日時を表示しています。更新のたびに ver が 0.01 ずつ上がります。</li>
       <li>一度開いたあとは、圏外でも使えます。</li>
     </ul>
 
