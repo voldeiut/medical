@@ -250,6 +250,17 @@
   #ae-base h3 small { font-weight: 400; font-size: 12px; color: var(--sub); margin-left: 4px; }
   table.ae-ref small.ae-f { display: block; color: var(--sub); font-size: 11px; margin-top: 2px; }
   .ae-br { font-size: 12px; margin: 4px 0 2px; padding: 4px 8px; border-radius: 8px; background: var(--tint); }
+  .fr-note { font-size: 12px; color: var(--sub); line-height: 1.6; margin: 4px 0 10px; }
+  .fr-row { display: grid; grid-template-columns: minmax(0, 1fr) 6.2em 6.2em; gap: 6px; align-items: center; padding: 6px 0; border-bottom: 1px solid var(--line); }
+  .fr-row b { font-size: 14px; }
+  .fr-row b small { font-weight: 400; color: var(--sub); font-size: 11px; margin-left: 3px; }
+  .fr-row .fr-use { display: block; font-size: 11px; color: var(--sub); font-weight: 400; line-height: 1.4; }
+  .fr-row input { width: 100%; font: inherit; font-size: 16px; padding: 6px 8px; border-radius: 10px; border: 1.5px solid var(--line); }
+  .fr-row input.set { border-color: var(--acc, #7A5C99); background: #FBF8FD; }
+  .fr-row label { font-size: 11px; color: var(--sub); }
+  .fr-reset { margin-top: 12px; border: 1.5px solid var(--line); background: #fff; border-radius: 12px; padding: 8px 14px; font: inherit; font-size: 14px; color: var(--sub); }
+  .ae-frbtns { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 2px; }
+  .ae-frbtns button { border: 1px solid var(--acc); color: var(--acc); background: #fff; border-radius: 999px; padding: 4px 11px; font-size: 12px; }
   .ae-calc { margin-top: 16px; border-top: 1px solid var(--line, #E6E1EA); padding-top: 10px; }
   .ae-calc > summary { font-size: 14px; font-weight: 700; color: var(--acc); cursor: pointer; padding: 4px 0; }
   .ae-calc > summary small { font-weight: 400; color: var(--sub); margin-left: 6px; font-size: 12px; }
@@ -458,7 +469,7 @@
 <body>
 <header>
   <div class="hrow">
-    <h1>Medi<span>Cal</span><em>for Hematologist</em><small id="build">ver 2.06<br>最終更新 2026-11-29 22:12</small></h1>
+    <h1>Medi<span>Cal</span><em>for Hematologist</em><small id="build">ver 2.07<br>最終更新 2026-11-29 23:31</small></h1>
     <div class="hright">
       <div class="icons">
         <button class="icbtn" id="casebtn" type="button" aria-label="症例リスト">
@@ -2419,6 +2430,7 @@
       </div>
       <div class="tbl3 ae-in" id="ae-inrows"></div>
       <p class="ae-hint" id="ae-basehint"></p>
+      <div class="ae-frbtns"><button type="button" id="ae-frsave">この基準値を施設の既定にする</button><button type="button" id="ae-fropen">施設の基準値を開く</button></div>
     </div>
     <div id="ae-ref"></div>
     <p class="note">NCI CTCAE v5.0（2017年11月27日）と v6.0（2025年7月22日公開、2026年1月20日の正誤表を反映）の Excel 版（Clean Copy）から転記した。日本語は本アプリでの訳で、正式な日本語訳ではない。迷うときは「原文（英語）も表示」で原文を確認する。<br>
@@ -2511,13 +2523,24 @@
   </div>
 </div>
 
+<div class="calc" id="fr" hidden>
+  <div class="calc-panel tall">
+    <div class="calc-top"><span>施設の基準値</span><button type="button" id="fr-close">閉じる</button></div>
+    <p class="fr-note">ここに入れた値が、各ツールの基準値の欄の初期値になります。空欄なら JCCLS 共用基準範囲（灰色の数字）を使います。この端末にだけ保存し、外部には送りません。保存済みの症例を呼び出したときは、保存したときの値のままです。</p>
+    <div id="fr-list"></div>
+    <p class="fr-note">性別で変わる項目（Hb・ALT・γ-GT・Cr）は、性別を選んだツール（CTCAE Grade・TLS）で使います。</p>
+    <button type="button" class="fr-reset" id="fr-reset">すべて JCCLS の値に戻す</button>
+  </div>
+</div>
 <div class="calc" id="help" hidden>
   <div class="calc-panel tall help">
     <div class="calc-top"><span>使い方</span><button type="button" id="help-close">閉じる</button></div>
+    <p><button type="button" class="fr-reset" id="help-fr">施設の基準値を設定する</button></p>
 
     <h4>基本の使い方</h4>
     <ul>
       <li>ツールをタップすると開き、入力した時点で結果が出ます。計算ボタンはありません。</li>
+      <li><b>施設の基準値</b>：上の「施設の基準値を設定する」（検索で「基準値」でも出ます）で LDH・AST・Cr などの基準上限／下限を入れておくと、各ツールの基準値の欄の初期値になります（空欄の項目は JCCLS 共用基準範囲）。CTCAE Grade では、入れた基準値を「この基準値を施設の既定にする」でまとめて登録できます。この端末にだけ保存されます。</li>
       <li>年齢・性別・身長・体重・Cr・LDH・Hb・血小板・WBC など<b>共通の項目は、1か所に入れると全ツールに入ります</b>。</li>
       <li>各ツールの上の「入力値をクリア」の「このツールだけ」は、そのツール固有の入力だけを消します（年齢・体重・Cr など共通の項目は残ります）。「症例全体」は全ツールの入力を消します（確認あり。保存した症例は消えません）。</li>
       <li>検査項目は「未検査」と「陰性・なし」を区別します。未検査のままで結果が変わりうるときは、範囲（例：II〜III）や「判定保留」を<b>黄色</b>で表示します。</li>
@@ -4990,7 +5013,7 @@ function calcTL() {
   $('tl-ven').style.display = dz === 'cllv' ? '' : 'none';
   document.querySelectorAll('#tl [data-dz]').forEach(el => { el.style.display = el.dataset.dz.split(' ').includes(dz) ? '' : 'none'; });
   const cu = $('tl-cruln');                                        // Cr 基準上限は手で変えない限り性別で切り替える
-  if (!cu.dataset.edited) cu.value = sexOf('tl-sex') === 'F' ? '0.79' : '1.07';
+  if (!cu.dataset.edited) cu.value = frSex('cr-u', sexOf('tl-sex') === 'F' ? 'F' : 'M');   // 施設の基準値があればそれ
   const lr = has(ldh, uln) && uln > 0 ? ldh / uln : null;
   const adv = chk('tl-adv'), bulky = chk('tl-bulky');
   const ua = num('tl-ua'), k = num('tl-k'), p = num('tl-p'), cr = num('tl-cr'), crU = num('tl-cruln');
@@ -6470,7 +6493,6 @@ const AE_LABREF = [
       j5: ['治療前が正常：>ULN〜2.5×ULN／治療前が異常：治療前の 2.0〜2.5 倍', '>2.5〜5.0×ULN／治療前の >2.5〜5.0 倍', '>5.0〜20.0×ULN／治療前の >5.0〜20.0 倍', '>20.0×ULN／治療前の >20.0 倍', null],
       j6: ['治療前が正常か低値：>ULN〜2.5×ULN／治療前が >ULN：治療前の 1.0〜1.5 倍', '>2.5〜5.0×ULN／治療前の >1.5〜3.0 倍', '>5.0〜20.0×ULN／治療前の >3.0〜10.0 倍', '>20.0×ULN／治療前の >10.0 倍', null],
       d: ['c', 'c', 'c', 'c', ''], note: '基準上限と治療前を入れると、使う系統を選んで数値で表示する' },
-    { k: 'albl', n: '低アルブミン血症', j5: ['<LLN〜3 g/dL', '<3〜2 g/dL', '<2 g/dL', '生命を脅かす；緊急処置を要する', '死亡'] },
   ]],
   ['腎', [
     { k: 'cr', n: 'クレアチニン増加',
@@ -6501,12 +6523,15 @@ const AE_LABREF = [
     { k: 'fib', n: 'フィブリノゲン減少',
       j5: ['<1.0〜0.75×LLN；治療前が異常なら治療前から <25% の減少', '<0.75〜0.5×LLN；治療前が異常なら 25〜<50% の減少', '<0.5〜0.25×LLN；治療前が異常なら 50〜<75% の減少', '<0.25×LLN；治療前が異常なら 75% の減少；絶対値 <50 mg/dL', null] },
   ]],
+  ['その他', [
+    { k: 'albl', n: '低アルブミン血症', j5: ['<LLN〜3 g/dL', '<3〜2 g/dL', '<2 g/dL', '生命を脅かす；緊急処置を要する', '死亡'] },
+  ]],
 ];
 AE_LABREF.forEach(([, items]) => items.forEach((o, i) => { if (o.same) items[i] = { ...items.find(x => x.k === o.same), k: o.k, n: o.n }; }));
 // 「まとめて」見る組（id は 'g:'＋キー）。症状の項目も入れてよい
 const AE_SETS = [
   { k: 'cyt', n: '血球減少', items: ['wbc', 'neu', 'lym', 'hb', 'plt', 'fn'], kw: '骨髄抑制 汎血球減少 血液毒性 CBC' },
-  { k: 'liv', n: '肝障害', items: ['ast', 'alt', 'bil', 'alp', 'ggt', 'albl'], kw: '肝機能障害 肝毒性 トランスアミナーゼ LFT' },
+  { k: 'liv', n: '肝障害', items: ['ast', 'alt', 'bil', 'alp', 'ggt'], kw: '肝機能障害 肝毒性 トランスアミナーゼ LFT' },
   { k: 'ren', n: '腎障害', items: ['cr', 'ua', 'tls'], kw: '腎機能障害 腎毒性 AKI' },
   { k: 'ele', n: '電解質異常', items: ['nah', 'nal', 'kh', 'kl', 'cah', 'cal', 'mgl', 'phos'], kw: 'ナトリウム カリウム カルシウム マグネシウム リン' },
   { k: 'coa', n: '凝固異常', items: ['inr', 'aptt', 'fib', 'plt'], kw: 'DIC 出血 凝固' },
@@ -6529,9 +6554,9 @@ const AE_D = { c: '変更', p: '小児の記載を追加', n: '新設', x: '削�
 
 function calcAE() {
   const sex = sexOf('ae-sex');
-  for (const [k, [m, f]] of Object.entries(AE_SEXREF)) {          // 性別で変わる基準値：手で変えない限り性別に合わせる（未選択なら空欄）
+  for (const k of Object.keys(AE_SEXREF)) {                      // 性別で変わる基準値：手で変えない限り性別に合わせる（未選択なら空欄）。施設の基準値があればそれ
     const el = $('ae-' + k);
-    if (!el.dataset.edited) el.value = sex === 'M' ? m : sex === 'F' ? f : '';
+    if (!el.dataset.edited) el.value = sex ? frSex(FR_SEXID['ae-' + k], sex) : '';
   }
   renderAESym();
 }
@@ -6601,6 +6626,92 @@ $('ae-q').addEventListener('input', aeFind);
 $('ae-q').addEventListener('keydown', e => { if (e.key === 'Enter') { const b = $('ae-qres').querySelector('button'); if (b) { e.preventDefault(); aePick(b.dataset.v); } } });
 $('ae-qres').addEventListener('click', e => { const b = e.target.closest('button[data-v]'); if (b) aePick(b.dataset.v); });
 
+/* ---------- 施設の基準値 ---------- */
+// [キー, 名前, 単位, 'U' 上限／'L' 下限, JCCLS 共用基準範囲の値（性別で違うものは [男, 女]、なしは ''）, 初期値を入れる欄（性別で変わる欄は FR_SEXID）]
+// JCCLS の値は日本臨床検査医学会「学生用共通基準範囲 2025年改定」の JCCLS 共用基準範囲の欄で確認（sources/guidelines/jslm-kyotsu-kijun-2025.pdf）
+const FR = [
+  ['wbc-l', '白血球', '/μL', 'L', '3300', ['ae-wbcl']], ['neu-l', '好中球', '/μL', 'L', '', ['ae-neul']], ['lym-l', 'リンパ球', '/μL', 'L', '', ['ae-lyml']],
+  ['hb-l', 'Hb', 'g/dL', 'L', ['13.7', '11.6'], []], ['plt-l', '血小板', '/μL', 'L', '158000', ['ae-pltl']],
+  ['ast-u', 'AST', 'U/L', 'U', '30', ['ae-astu', 'hc-astu']], ['alt-u', 'ALT', 'U/L', 'U', ['42', '23'], []],
+  ['bil-u', 'T-Bil', 'mg/dL', 'U', '1.5', ['ae-bilu', 'hc-tbilu']], ['alp-u', 'ALP（IFCC）', 'U/L', 'U', '113', ['ae-alpu']],
+  ['ggt-u', 'γ-GT', 'U/L', 'U', ['64', '32'], []], ['ldh-u', 'LDH（IFCC）', 'U/L', 'U', '222', ['tl-uln', 'ml-uln', 'at-uln', 'mm-uln']],
+  ['alb-l', 'Alb', 'g/dL', 'L', '4.1', ['ae-albl', 'at-albl']], ['bun-u', 'BUN', 'mg/dL', 'U', '20', ['at-bunu']],
+  ['cr-u', 'Cr', 'mg/dL', 'U', ['1.07', '0.79'], []], ['cr-l', 'Cr', 'mg/dL', 'L', ['0.65', '0.46'], []], ['ua-u', '尿酸', 'mg/dL', 'U', '', ['ae-uau']],
+  ['na-l', 'Na', 'mmol/L', 'L', '138', ['ae-nal']], ['na-u', 'Na', 'mmol/L', 'U', '145', ['ae-nau']],
+  ['k-l', 'K', 'mmol/L', 'L', '3.6', ['ae-kl']], ['k-u', 'K', 'mmol/L', 'U', '4.8', ['ae-ku']],
+  ['ca-l', 'Ca', 'mg/dL', 'L', '8.8', ['ae-cal']], ['ca-u', 'Ca', 'mg/dL', 'U', '10.1', ['ae-cau', 'mt-caU']],
+  ['mg-l', 'Mg', 'mg/dL', 'L', '', ['ae-mgl']], ['aptt-u', 'APTT', '秒', 'U', '', ['ae-apttu']], ['fib-l', 'フィブリノゲン', 'mg/dL', 'L', '', ['ae-fibl']],
+];
+const FR_SEXID = { 'ae-hbl': 'hb-l', 'ae-altu': 'alt-u', 'ae-ggtu': 'ggt-u', 'ae-cru': 'cr-u', 'ae-crl': 'cr-l', 'tl-cruln': 'cr-u' };   // 性別で入れ替える欄
+const FR_KEY = 'medical-facility-ref';
+const FR_BY = Object.fromEntries(FR.map(r => [r[0], r]));
+const FR_OF = Object.fromEntries(FR.flatMap(r => r[5].map(id => [id, r[0]])));   // 欄の id → キー
+const frLoad = () => { try { const o = JSON.parse(localStorage.getItem(FR_KEY) || '{}'); return o && typeof o === 'object' ? o : {}; } catch (e) { return {}; } };
+let frData = frLoad();
+const frClean = v => { const t = String(v ?? '').trim(); return t !== '' && Number.isFinite(+t) && +t >= 0 ? String(+t) : ''; };
+const frVal = k => frClean(frData[k]) || FR_BY[k][4];                         // 性別で変わらない項目の初期値
+const frSex = (k, sex) => { const i = sex === 'F' ? 1 : 0; return frClean((frData[k] || {})[sex === 'F' ? 'F' : 'M']) || FR_BY[k][4][i]; };
+function frSave() { try { localStorage.setItem(FR_KEY, JSON.stringify(frData)); } catch (e) {} }
+// 施設の値を各ツールの欄の初期値にする。手で変えていない欄（今の値が前の初期値のまま）は今の値も入れ替える
+function frApply() {
+  for (const [id, k] of Object.entries(FR_OF)) {
+    const el = $(id); if (!el) continue;
+    const old = el.defaultValue, nv = frVal(k);
+    if (old === nv) continue;
+    const keep = el.value !== old;
+    el.defaultValue = nv;
+    if (!keep) el.value = nv;
+  }
+}
+const frTools = r => [...new Set([...r[5], ...Object.entries(FR_SEXID).filter(([, k]) => k === r[0]).map(([id]) => id)]
+  .map(id => { const c = $(id) && $(id).closest('.card'); return c ? srClean((c.querySelector('.ttl b') || {}).textContent) : ''; }).filter(Boolean))].join('・');
+function frRender() {
+  $('fr-list').innerHTML = FR.map(r => {
+    const [k, n, u, ul, def] = r, sex = Array.isArray(def), cur = frData[k];
+    const inp = (sub, ph, v, lab) => `<label>${lab}<input type="number" inputmode="decimal" data-fr="${k}"${sub ? ` data-sex="${sub}"` : ''} placeholder="${ph || '施設値'}" value="${esc(v || '')}" class="${v ? 'set' : ''}" aria-label="${n} ${ul === 'U' ? '基準上限' : '基準下限'}${lab ? ' ' + lab : ''}"></label>`;
+    const cells = sex ? inp('M', def[0], (cur || {}).M, '男性') + inp('F', def[1], (cur || {}).F, '女性')
+      : '<span></span>' + inp('', def, cur, '');
+    return `<div class="fr-row"><b>${n} ${ul === 'U' ? '上限' : '下限'}<small>${u}</small><span class="fr-use">${frTools(r)}</span></b>${cells}</div>`;
+  }).join('');
+}
+const openFR = on => { $('fr').hidden = !on; if (on) { frRender(); $('fr').querySelector('.calc-panel').scrollTop = 0; } };
+$('fr-close').addEventListener('click', () => openFR(false));
+$('fr').addEventListener('click', e => { if (e.target.id === 'fr') openFR(false); });
+$('fr-list').addEventListener('input', e => {
+  const el = e.target, k = el.dataset.fr; if (!k) return;
+  const v = frClean(el.value);
+  if (el.dataset.sex) { const o = { ...(frData[k] || {}) }; if (v) o[el.dataset.sex] = v; else delete o[el.dataset.sex]; if (Object.keys(o).length) frData[k] = o; else delete frData[k]; }
+  else if (v) frData[k] = v; else delete frData[k];
+  el.classList.toggle('set', !!v);
+  frSave(); frApply(); calcAll();
+});
+$('fr-reset').addEventListener('click', () => {
+  if (!confirm('施設の基準値をすべて消して、JCCLS 共用基準範囲の値に戻しますか？')) return;
+  frData = {}; frSave(); frApply(); calcAll(); frRender(); toast('JCCLS の値に戻しました');
+});
+// CTCAE：今の基準値の欄（表示中の行の下限・上限）を施設の既定にする
+$('ae-fropen').addEventListener('click', () => openFR(true));
+$('ae-frsave').addEventListener('click', () => {
+  const sex = sexOf('ae-sex');
+  let n = 0, skip = 0;
+  $('ae-inrows').querySelectorAll('input:not([hidden])').forEach(el => {
+    const sk = FR_SEXID[el.id], k = sk || FR_OF[el.id];
+    if (!k) return;                                                // 治療前の欄は対象外
+    const v = frClean(el.value);
+    if (sk) {
+      if (!sex) { skip++; return; }
+      const o = { ...(frData[k] || {}) };
+      if (v && v !== FR_BY[k][4][sex === 'F' ? 1 : 0]) o[sex] = v; else delete o[sex];
+      if (Object.keys(o).length) frData[k] = o; else delete frData[k];
+      delete el.dataset.edited;
+    } else if (v && v !== FR_BY[k][4]) frData[k] = v; else delete frData[k];
+    n++;
+  });
+  frSave(); frApply(); calcAll();
+  toast(`施設の基準値に保存しました（${n} 項目${skip ? `。性別で変わる ${skip} 項目は性別を選んでから` : ''}）`);
+});
+frApply();
+
 const calcAll = () => { calcML(); calcFL(); calcCL(); calcHL(); calcAT(); calcCM(); calcCQ(); calcMD(); calcPM(); calcMM(); calcMT(); calcMR(); calcLR(); calcRC(); calcKD(); calcRX(); calcVC(); calcNT(); calcGM(); calcOP(); calcCT(); calcTL(); calcDM(); calcHC(); calcAE(); };
 
 /* ---------- 共通項目の同期（年齢・身長・体重・Cr・性別など） ---------- */
@@ -6615,7 +6726,7 @@ const syncFrom = src => {
   });
 };
 document.addEventListener('input', e => {
-  if (e.target.closest('#calc, #cases, #dates, #srch')) return;
+  if (e.target.closest('#calc, #cases, #dates, #srch, #fr')) return;
   if (e.target.id === 'tl-cruln' || e.target.dataset.auto) e.target.dataset.edited = '1';
   syncFrom(e.target);
   // 肥満のチェックは年齢区分が変わったときに確認し直す。
@@ -7039,6 +7150,7 @@ $('fb').addEventListener('click', e => { if (e.target.id === 'fb') openFb(false)
 const openHelp = on => { $('help').hidden = !on; if (on) $('help').querySelector('.calc-panel').scrollTop = 0; };
 $('helpbtn').addEventListener('click', () => openHelp(true));
 $('help-close').addEventListener('click', () => openHelp(false));
+$('help-fr').addEventListener('click', () => { openHelp(false); openFR(true); });
 $('help').addEventListener('click', e => { if (e.target.id === 'help') openHelp(false); });
 
 /* ---------- 表示の切り替え（リスト／アイコン） ---------- */
@@ -7098,6 +7210,7 @@ const SR_FEAT = [                                                  // ヘッダ�
   ['datebtn', '日数確認', 'にっすう ひづけ 日付 日数 何日後 何日目 何週後 day カレンダー 曜日 期間'],
   ['calcbtn', '電卓', 'でんたく 計算機 四則演算 パーセント %'],
   ['helpbtn', '使い方', 'つかいかた ヘルプ 説明 マニュアル 操作方法'],
+  ['help-fr', '施設の基準値', 'しせつ きじゅんち 基準値 基準範囲 正常値 ULN LLN 基準上限 基準下限 施設値 既定 JCCLS LDH'],
   ['fbbtn', '要望・報告', 'ようぼう ほうこく 要望 不具合 バグ 報告 間違い 誤り 指摘 問い合わせ フィードバック 意見 追加してほしい'],
   ['viewbtn', '表示の切り替え', 'アイコン表示 リスト表示 タイル 一覧'],
   ['sortbtn', '並べ替え', 'ならべかえ 並び順 順番 移動 ドラッグ'],
