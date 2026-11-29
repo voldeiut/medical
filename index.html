@@ -40,6 +40,7 @@
     --at: #F8E5E1;   --at-d: #9F5E57;
     --md: #F5DFE7;   --md-d: #9D536C;
     --pm: #E1EDE0;   --pm-d: #4D785B;
+    --hc: #F4E7CF;   --hc-d: #87653F;
   }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   body {
@@ -181,9 +182,16 @@
   .at .ico { background: var(--at); }  .at { --acc: var(--at-d); --tint: var(--at); }
   .md .ico { background: var(--md); }  .md { --acc: var(--md-d); --tint: var(--md); }
   .pm .ico { background: var(--pm); }  .pm { --acc: var(--pm-d); --tint: var(--pm); }
-  :is(.hl, .at, .md, .pm) .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  :is(.hl, .at, .md, .pm) select { min-width: 0; text-overflow: ellipsis; }
-  :is(.hl, .at, .md, .pm) .res { min-width: 0; overflow-wrap: anywhere; }
+  .hc .ico { background: var(--hc); }  .hc { --acc: var(--hc-d); --tint: var(--hc); }
+  :is(.hl, .at, .md, .pm, .hc) .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  :is(.hl, .at, .md, .pm, .hc) select { min-width: 0; text-overflow: ellipsis; }
+  :is(.hl, .at, .md, .pm, .hc) .res { min-width: 0; overflow-wrap: anywhere; }
+  .hc .hc-history { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+  .hc-history .chk span { display: block; border-radius: 12px; }
+  .hc .chk b { font-weight: inherit; }
+  .hc .chk small { display: block; color: var(--sub); font-size: 11px; font-weight: 400; line-height: 1.45; }
+  .hc .chk input:focus-visible + span { outline: 2px solid var(--acc); outline-offset: 2px; }
+  .hc .hc-derived { margin: 6px 0; font-size: 12px; color: var(--sub); }
   .grid.heme-genes { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: end; }
   .heme-genes select { font-size: 16px; padding-inline: 8px; }
   label.f .heme-test:has(option[value="1"]:checked) {
@@ -381,7 +389,7 @@
 <body>
 <header>
   <div class="hrow">
-    <h1>Medi<span>Cal</span><em>for Hematologist</em><small id="build">ver 2.01<br>最終更新 2026-11-29 14:54</small></h1>
+    <h1>Medi<span>Cal</span><em>for Hematologist</em><small id="build">ver 2.02<br>最終更新 2026-11-29 15:23</small></h1>
     <div class="hright">
       <div class="icons">
         <button class="icbtn" id="casebtn" type="button" aria-label="症例リスト">
@@ -893,13 +901,13 @@
 <section class="card ml" id="ml">
   <button class="head" type="button">
     <div class="ico">
-      <!-- リンパ球 -->
-      <svg viewBox="0 0 64 64">
-        <circle cx="32" cy="32" r="26" fill="#F7F3FF" stroke="#8E7CC3" stroke-width="2.5"/>
-        <circle cx="32" cy="32" r="19" fill="#B7A6E6"/>
-        <circle cx="26" cy="27" r="3" fill="#9A87D4"/><circle cx="37" cy="36" r="4" fill="#9A87D4"/>
-        <circle cx="35" cy="24" r="2" fill="#9A87D4"/><circle cx="25" cy="38" r="2.2" fill="#9A87D4"/>
-        <ellipse cx="22" cy="22" rx="4" ry="2.5" fill="#fff" opacity=".6" transform="rotate(-35 22 22)"/>
+      <svg viewBox="0 0 64 64" aria-hidden="true">
+        <!-- ぷよっとしたリンパ球 -->
+        <path d="M32 9c14 0 24 9 24 23 0 7-2 12-6 16-4 4-10 6-18 6s-14-2-18-6c-4-4-6-9-6-16C8 18 18 9 32 9Z" fill="#F4F0FF" stroke="#8E7CC3" stroke-width="2"/>
+        <ellipse cx="32" cy="33.5" rx="17" ry="16" fill="#C3B5EE" stroke="#8E7CC3" stroke-width="1.8"/>
+        <circle cx="27" cy="32" r="2.4" fill="#A291DA"/><circle cx="37" cy="37" r="3" fill="#A291DA"/><circle cx="36" cy="28" r="1.7" fill="#A291DA"/><circle cx="28" cy="40" r="1.8" fill="#A291DA"/>
+        <ellipse cx="20" cy="18" rx="5" ry="2.6" transform="rotate(-28 20 18)" fill="#FFFFFF" opacity="0.85"/>
+        <ellipse cx="26" cy="25" rx="3.2" ry="1.6" transform="rotate(-28 26 25)" fill="#FFFFFF" opacity="0.7"/>
       </svg>
     </div>
     <div class="ttl"><b>ML​リスク分類</b><small>IPI ・ NCCN-IPI ・ CNS-IPI ・ FLIPI ・ FLIPI2 ・ MIPI ・ MIPI-c</small></div>
@@ -969,13 +977,13 @@
 <section class="card fl" id="fl">
   <button class="head" type="button">
     <div class="ico">
-      <!-- 濾胞（胚中心を囲むマントル帯） -->
-      <svg viewBox="0 0 64 64">
-        <circle cx="32" cy="32" r="26" fill="#F4FBEF" stroke="#6FA35A" stroke-width="2.5"/>
-        <circle cx="24" cy="26" r="10" fill="#BFE0AE"/><circle cx="24" cy="26" r="5.5" fill="#E9F6E1"/>
-        <circle cx="41" cy="24" r="8" fill="#BFE0AE"/><circle cx="41" cy="24" r="4.2" fill="#E9F6E1"/>
-        <circle cx="34" cy="43" r="10" fill="#BFE0AE"/><circle cx="34" cy="43" r="5.5" fill="#E9F6E1"/>
-        <circle cx="20" cy="44" r="2" fill="#8DBF78"/><circle cx="47" cy="38" r="2" fill="#8DBF78"/><circle cx="31" cy="14" r="1.8" fill="#8DBF78"/>
+      <svg viewBox="0 0 64 64" aria-hidden="true">
+        <!-- ぷよっとしたリンパ節と濾胞（胚中心） -->
+        <path d="M32 9c14 0 24 9 24 23 0 7-2 12-6 16-4 4-10 6-18 6s-14-2-18-6c-4-4-6-9-6-16C8 18 18 9 32 9Z" fill="#F2FAEC" stroke="#6FA35A" stroke-width="2"/>
+        <circle cx="24" cy="30" r="9" fill="#C7E5B6" stroke="#7FB26A" stroke-width="1.6"/><circle cx="25" cy="31" r="4.6" fill="#EEF8E8"/>
+        <circle cx="41" cy="27" r="7.5" fill="#C7E5B6" stroke="#7FB26A" stroke-width="1.6"/><circle cx="41.8" cy="28" r="3.8" fill="#EEF8E8"/>
+        <circle cx="35" cy="44" r="8" fill="#C7E5B6" stroke="#7FB26A" stroke-width="1.6"/><circle cx="35.8" cy="45" r="4" fill="#EEF8E8"/>
+        <ellipse cx="20" cy="18" rx="5" ry="2.6" transform="rotate(-28 20 18)" fill="#FFFFFF" opacity="0.85"/>
       </svg>
     </div>
     <div class="ttl"><b>FL​治療開始規準</b><small>GELF 規準 ・ BNLI 規準</small></div>
@@ -1021,13 +1029,12 @@
 <section class="card cl" id="cl">
   <button class="head" type="button">
     <div class="ico">
-      <!-- 小型リンパ球の集簇＋smudge 細胞 -->
-      <svg viewBox="0 0 64 64">
-        <circle cx="21" cy="22" r="11" fill="#F3F5FD" stroke="#6276C2" stroke-width="2.2"/><circle cx="21" cy="22" r="8.5" fill="#A8B4E8"/>
-        <circle cx="43" cy="22" r="11" fill="#F3F5FD" stroke="#6276C2" stroke-width="2.2"/><circle cx="43" cy="22" r="8.5" fill="#A8B4E8"/>
-        <circle cx="25" cy="44" r="11" fill="#F3F5FD" stroke="#6276C2" stroke-width="2.2"/><circle cx="25" cy="44" r="8.5" fill="#A8B4E8"/>
-        <path d="M41 37c5-2 11 1 12 6s-2 9-6 10c-3 1-5-1-8 0-4 1-6-3-4-6 1-2-1-4 0-6 1-2 3-3 6-4z" fill="#C9D1F1" stroke="#8C9AD8" stroke-width="1.6" stroke-dasharray="3 2"/>
-        <circle cx="18" cy="19" r="1.6" fill="#8291D6"/><circle cx="45" cy="24" r="1.6" fill="#8291D6"/><circle cx="27" cy="42" r="1.6" fill="#8291D6"/>
+      <svg viewBox="0 0 64 64" aria-hidden="true">
+        <!-- ぷよっとした小型リンパ球の集簇と smudge 細胞 -->
+        <path d="M32 9c14 0 24 9 24 23 0 7-2 12-6 16-4 4-10 6-18 6s-14-2-18-6c-4-4-6-9-6-16C8 18 18 9 32 9Z" transform="translate(3.30 4.30) scale(0.522)" fill="#F2F4FD" stroke="#6276C2" stroke-width="3.83"/><ellipse cx="20" cy="21.62608695652174" rx="9.1" ry="8.6" fill="#AEB9EA" stroke="#6276C2" stroke-width="1.5"/><ellipse cx="15.826086956521738" cy="15.26086956521739" rx="2.191304347826087" ry="1.0956521739130436" transform="rotate(-28 15.826086956521738 15.26086956521739)" fill="#FFFFFF" opacity="0.9"/>
+        <path d="M32 9c14 0 24 9 24 23 0 7-2 12-6 16-4 4-10 6-18 6s-14-2-18-6c-4-4-6-9-6-16C8 18 18 9 32 9Z" transform="translate(26.30 4.30) scale(0.522)" fill="#F2F4FD" stroke="#6276C2" stroke-width="3.83"/><ellipse cx="43" cy="21.62608695652174" rx="9.1" ry="8.6" fill="#AEB9EA" stroke="#6276C2" stroke-width="1.5"/><ellipse cx="38.82608695652174" cy="15.26086956521739" rx="2.191304347826087" ry="1.0956521739130436" transform="rotate(-28 38.82608695652174 15.26086956521739)" fill="#FFFFFF" opacity="0.9"/>
+        <path d="M32 9c14 0 24 9 24 23 0 7-2 12-6 16-4 4-10 6-18 6s-14-2-18-6c-4-4-6-9-6-16C8 18 18 9 32 9Z" transform="translate(7.30 27.30) scale(0.522)" fill="#F2F4FD" stroke="#6276C2" stroke-width="3.83"/><ellipse cx="24" cy="44.62608695652174" rx="9.1" ry="8.6" fill="#AEB9EA" stroke="#6276C2" stroke-width="1.5"/><ellipse cx="19.82608695652174" cy="38.26086956521739" rx="2.191304347826087" ry="1.0956521739130436" transform="rotate(-28 19.82608695652174 38.26086956521739)" fill="#FFFFFF" opacity="0.9"/>
+        <path d="M41 38c5-3 12 0 13 6s-3 10-8 10c-3 0-5-1-8 0-4 0-6-3-5-6 1-2 0-4 1-6 1-2 4-3 7-4z" fill="#D3DAF4" stroke="#8C9AD8" stroke-width="1.6" stroke-dasharray="3 2.2"/>
       </svg>
     </div>
     <div class="ttl"><b>CLL​治療開始規準</b><small>改訂 Rai 分類 ・ Binet 分類 ・ iwCLL 治療開始規準</small></div>
@@ -1158,10 +1165,12 @@
   <button class="head" type="button">
     <div class="ico">
       <svg viewBox="0 0 64 64" aria-hidden="true">
-        <!-- 多分葉の核をもつ花細胞 -->
-        <path d="M7 32C7 17 18 8 32 8c15 0 24 10 25 23 0 12-8 24-22 25C20 57 7 47 7 32Z" fill="#F9E5E1" stroke="#AF6C64" stroke-width="2"/>
-        <path d="M31 28c-8-11 2-19 7-11 2 4 0 8-2 12 8-7 16-5 15 1-1 5-7 7-14 6 7 5 6 13 0 14-6 1-8-6-7-12-4 7-11 10-14 5-3-6 3-10 10-10-9-2-13-8-8-12 5-4 10 1 13 7Z" fill="#C793B7" stroke="#8D628C" stroke-width="2" stroke-linejoin="round"/>
-        <path d="M13 18l3-3m35 28-2 3M22 51l3 1" stroke="#DC9D98" stroke-width="2" stroke-linecap="round"/>
+        <!-- ぷよっとした花細胞（花びら状の核） -->
+        <path d="M32 9c14 0 24 9 24 23 0 7-2 12-6 16-4 4-10 6-18 6s-14-2-18-6c-4-4-6-9-6-16C8 18 18 9 32 9Z" fill="#FBE9E5" stroke="#AF6C64" stroke-width="2"/>
+        <circle cx="32.0" cy="24.0" r="6.4" fill="#CFA0C3" stroke="#8D628C" stroke-width="1.6"/><circle cx="40.6" cy="30.2" r="6.4" fill="#CFA0C3" stroke="#8D628C" stroke-width="1.6"/><circle cx="37.3" cy="40.3" r="6.4" fill="#CFA0C3" stroke="#8D628C" stroke-width="1.6"/><circle cx="26.7" cy="40.3" r="6.4" fill="#CFA0C3" stroke="#8D628C" stroke-width="1.6"/><circle cx="23.4" cy="30.2" r="6.4" fill="#CFA0C3" stroke="#8D628C" stroke-width="1.6"/>
+        <circle cx="32" cy="33" r="6" fill="#CFA0C3"/>
+        <circle cx="32" cy="33" r="2.6" fill="#B07AA6"/>
+        <ellipse cx="19" cy="18" rx="5" ry="2.6" transform="rotate(-28 19 18)" fill="#FFFFFF" opacity="0.85"/>
       </svg>
     </div>
     <div class="ttl"><b>ATL&#8203;病型分類</b><small>成人T細胞白血病・リンパ腫 ・ 下山分類 ・ 予後指標</small></div>
@@ -1250,9 +1259,7 @@
         <rect x="32" y="19" width="7" height="9" rx="3.5" fill="#B9D6D9"/><rect x="40" y="19" width="7" height="9" rx="3.5" fill="#B9D6D9"/>
         <rect x="32" y="6" width="7" height="22" rx="3.5" fill="none" stroke="#4F7F86" stroke-width="2"/><rect x="40" y="6" width="7" height="22" rx="3.5" fill="none" stroke="#4F7F86" stroke-width="2"/>
         <path d="M32 13h15" stroke="#4F7F86" stroke-width="1.8" stroke-linecap="round"/>
-        <circle cx="46" cy="47" r="12" fill="#FBF3F6" stroke="#C98AA0" stroke-width="2"/>
-        <path d="M39 46c0-3 3-4 4-2s-1 4 1 5 3-3 5-2 1 4 3 4 2-3 1-5" fill="none" stroke="#9E6C8F" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
-        <circle cx="42" cy="53" r="1.1" fill="#C98AA0"/><circle cx="51" cy="40" r="1.1" fill="#C98AA0"/><circle cx="50" cy="54" r="1.1" fill="#C98AA0"/>
+        <path d="M32 9c14 0 24 9 24 23 0 7-2 12-6 16-4 4-10 6-18 6s-14-2-18-6c-4-4-6-9-6-16C8 18 18 9 32 9Z" transform="translate(28.61 29.61) scale(0.543)" fill="#FBF1F5" stroke="#C98AA0" stroke-width="3.68"/><path d="M39 47c0-3 3-4 4-2s-1 4 1 5 3-3 5-2 1 4 3 4 2-3 1-5" fill="none" stroke="#9E6C8F" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="43" cy="53" r="1.1" fill="#C98AA0"/><circle cx="50" cy="54" r="1.1" fill="#C98AA0"/><ellipse cx="41" cy="40" rx="3" ry="1.5" transform="rotate(-28 41 40)" fill="#FFFFFF" opacity="0.85"/>
       </svg>
     </div>
     <div class="ttl"><b>CML​リスク分類</b><small>ELTS ・ Sokal ・ Hasford ・ EUTOS ・ 病期（ELN・ICC）</small></div>
@@ -1369,13 +1376,15 @@
   <button class="head" type="button">
     <div class="ico">
       <svg viewBox="0 0 64 64" aria-hidden="true">
-        <!-- 形や大きさの不ぞろいな血球 -->
-        <path d="M7 24c-1-8 6-14 13-12 6 1 9 6 7 12-1 6-6 10-12 8-5-1-8-4-8-8Z" fill="#EFB6C4" stroke="#AA6579" stroke-width="2"/>
-        <path d="M12 23c2-4 7-4 10-2m-7 5 3 1" fill="none" stroke="#C88295" stroke-width="2" stroke-linecap="round"/>
-        <path d="M30 17c4-6 13-9 19-3 4 3 3 7 7 11 4 6 0 15-8 17-8 2-15-2-17-8-3-6-4-11-1-17Z" fill="#F9E9F1" stroke="#AA6579" stroke-width="2"/>
-        <path d="M35 24c2-6 8-6 10-1 1 2-1 4-2 5-3 4-10 1-8-4Zm10 8c2-4 7-3 7 0 0 4-4 6-6 4-1-1-2-2-1-4Z" fill="#B686B5"/>
-        <path d="M10 46c2-4 6-4 10-5 5-2 10 1 11 6s-4 8-10 9c-7 1-13-4-11-10Z" fill="#F1BDC7" stroke="#AA6579" stroke-width="2"/>
-        <path d="M15 48c3-1 7-1 11-2m13 3 2 2m9-2 2 1" fill="none" stroke="#C88295" stroke-width="2" stroke-linecap="round"/>
+        <!-- 大きさや形の不ぞろいな、ぷよっとした血球 -->
+        <path d="M32 9c14 0 24 9 24 23 0 7-2 12-6 16-4 4-10 6-18 6s-14-2-18-6c-4-4-6-9-6-16C8 18 18 9 32 9Z" transform="translate(4.09 6.09) scale(0.435)" fill="#F2BDCA" stroke="#AA6579" stroke-width="4.60"/>
+        <ellipse cx="14" cy="15.5" rx="2.6" ry="1.3" transform="rotate(-28 14 15.5)" fill="#FFFFFF" opacity="0.85"/>
+        <path d="M32 9c14 0 24 9 24 23 0 7-2 12-6 16-4 4-10 6-18 6s-14-2-18-6c-4-4-6-9-6-16C8 18 18 9 32 9Z" transform="translate(21.13 5.13) scale(0.652)" fill="#FAEBF2" stroke="#AA6579" stroke-width="3.07"/>
+        <ellipse cx="38" cy="25" rx="5.5" ry="4.6" fill="#BE92BD" stroke="#9A6E99" stroke-width="1.3"/><ellipse cx="47" cy="32" rx="4" ry="3.4" fill="#BE92BD" stroke="#9A6E99" stroke-width="1.3"/>
+        <ellipse cx="35" cy="17" rx="3.6" ry="1.8" transform="rotate(-28 35 17)" fill="#FFFFFF" opacity="0.85"/>
+        <path d="M32 9c14 0 24 9 24 23 0 7-2 12-6 16-4 4-10 6-18 6s-14-2-18-6c-4-4-6-9-6-16C8 18 18 9 32 9Z" transform="translate(4.70 30.70) scale(0.478)" fill="#F4C6CF" stroke="#AA6579" stroke-width="4.18"/>
+        <ellipse cx="20" cy="47" rx="4.5" ry="2.6" fill="#E8A6B4"/>
+        <ellipse cx="15.5" cy="41" rx="2.8" ry="1.4" transform="rotate(-28 15.5 41)" fill="#FFFFFF" opacity="0.85"/>
       </svg>
     </div>
     <div class="ttl"><b>MDS&#8203;リスク分類</b><small>骨髄異形成腫瘍 ・ IPSS ・ IPSS-R ・ IPSS-RA ・ IPSS-M</small></div>
@@ -1491,10 +1500,11 @@
   <button class="head" type="button">
     <div class="ico">
       <svg viewBox="0 0 64 64" aria-hidden="true">
-        <!-- 骨髄の線維と涙滴赤血球 -->
-        <path d="M5 19c11-11 16 16 31 8 10-5 12-16 23-14M5 29c13-12 19 12 31 8 8-3 12-13 22-14M5 39c13-11 19 11 32 7 9-3 13-12 23-12M6 49c13-10 17 10 29 6 9-3 16-11 24-10" fill="none" stroke="#7EA88D" stroke-width="2" stroke-linecap="round"/>
-        <path d="M32 6c-6 12-13 14-13 25 0 7 6 12 13 12 8 0 13-5 13-12C45 22 40 18 32 6Z" fill="#E9AFAF" stroke="#A5686F" stroke-width="2" stroke-linejoin="round"/>
-        <path d="M26 32c0-3 2-5 5-6m-3 10c2 1 5 1 7 0" fill="none" stroke="#C5808B" stroke-width="2" stroke-linecap="round"/>
+        <!-- 骨髄の線維と、ぷよっとした涙滴赤血球 -->
+        <path d="M5 19c11-11 16 16 31 8 10-5 12-16 23-14M5 29c13-12 19 12 31 8 8-3 12-13 22-14M5 39c13-11 19 11 32 7 9-3 13-12 23-12M6 49c13-10 17 10 29 6 9-3 16-11 24-10" fill="none" stroke="#8FB79C" stroke-width="2" stroke-linecap="round"/>
+        <path d="M32 7c-5 11-14 15-14 25 0 8 6 13 14 13s14-5 14-13C46 22 37 18 32 7Z" fill="#F0BBBB" stroke="#A5686F" stroke-width="2" stroke-linejoin="round"/>
+        <ellipse cx="32" cy="34" rx="6.5" ry="5" fill="#F7D6D6"/>
+        <ellipse cx="25" cy="26" rx="3.6" ry="2" transform="rotate(-40 25 26)" fill="#FFFFFF" opacity="0.85"/>
       </svg>
     </div>
     <div class="ttl"><b>PMF&#8203;リスク分類</b><small>骨髄線維症 ・ IPSS／DIPSS ・ 分子スコア ・ MYSEC-PM</small></div>
@@ -1724,14 +1734,15 @@
 <section class="card mm" id="mm">
   <button class="head" type="button">
     <div class="ico">
-      <!-- 形質細胞（偏在核＋核周明庭） -->
-      <svg viewBox="0 0 64 64">
-        <ellipse cx="32" cy="33" rx="27" ry="22" fill="#FDF3F6" stroke="#D17A96" stroke-width="2.5"/>
-        <ellipse cx="34" cy="33" rx="22" ry="17" fill="#F2B7C8"/>
-        <circle cx="21" cy="31" r="12" fill="#FFF6F8"/>
-        <circle cx="20" cy="31" r="9.5" fill="#B9618A"/>
-        <circle cx="17" cy="28" r="1.8" fill="#8F4569"/><circle cx="23" cy="33" r="2" fill="#8F4569"/>
-        <circle cx="18" cy="35" r="1.4" fill="#8F4569"/><circle cx="23" cy="27" r="1.4" fill="#8F4569"/>
+      <svg viewBox="0 0 64 64" aria-hidden="true">
+        <!-- ぷよっとした形質細胞（偏在核と核周明庭） -->
+        <path d="M31 11c15 0 26 8 26 21 0 7-3 12-7 15-5 4-11 6-19 6s-14-2-18-6c-4-3-7-8-7-15C6 19 17 11 31 11Z" fill="#FDF0F4" stroke="#D17A96" stroke-width="2"/>
+        <ellipse cx="35" cy="33" rx="19" ry="14" fill="#F4C3D1"/>
+        <circle cx="21.5" cy="32" r="11.5" fill="#FFF5F8"/>
+        <circle cx="21" cy="32" r="9" fill="#C27497" stroke="#A65A80" stroke-width="1.5"/>
+        <circle cx="18" cy="29.5" r="1.6" fill="#99507A"/><circle cx="23.5" cy="34" r="1.9" fill="#99507A"/><circle cx="19" cy="36" r="1.3" fill="#99507A"/>
+        <ellipse cx="19" cy="18" rx="5" ry="2.6" transform="rotate(-28 19 18)" fill="#FFFFFF" opacity="0.85"/>
+        <ellipse cx="17.5" cy="27.5" rx="2.2" ry="1.1" transform="rotate(-28 17.5 27.5)" fill="#FFFFFF" opacity="0.65"/>
       </svg>
     </div>
     <div class="ttl"><b>MM​リスク分類</b><small>ISS ・ R-ISS ・ R2-ISS ・ Durie &amp; Salmon</small></div>
@@ -2082,16 +2093,16 @@
 <section class="card ct" id="ct">
   <button class="head" type="button">
     <div class="ico">
-      <!-- CAR-T 細胞 -->
-      <svg viewBox="0 0 64 64">
+      <svg viewBox="0 0 64 64" aria-hidden="true">
+        <!-- ぷよっとした CAR-T 細胞 -->
         <g stroke="#3E9AA8" stroke-width="2.4" stroke-linecap="round">
           <path d="M32 8v8M32 48v8M8 32h8M48 32h8M15 15l6 6M43 43l6 6M15 49l6-6M43 21l6-6"/>
         </g>
-        <g fill="#7CCAD4"><circle cx="32" cy="7" r="3"/><circle cx="32" cy="57" r="3"/><circle cx="7" cy="32" r="3"/><circle cx="57" cy="32" r="3"/>
-          <circle cx="14" cy="14" r="3"/><circle cx="50" cy="50" r="3"/><circle cx="14" cy="50" r="3"/><circle cx="50" cy="14" r="3"/></g>
-        <circle cx="32" cy="32" r="16" fill="#F0FAFB" stroke="#3E9AA8" stroke-width="2.5"/>
-        <circle cx="32" cy="32" r="10" fill="#9FD8DF"/>
-        <ellipse cx="27" cy="27" rx="3" ry="2" fill="#fff" opacity=".7" transform="rotate(-35 27 27)"/>
+        <g fill="#8DD2DA" stroke="#3E9AA8" stroke-width="1.3"><circle cx="32" cy="7" r="3.2"/><circle cx="32" cy="57" r="3.2"/><circle cx="7" cy="32" r="3.2"/><circle cx="57" cy="32" r="3.2"/>
+          <circle cx="14" cy="14" r="3.2"/><circle cx="50" cy="50" r="3.2"/><circle cx="14" cy="50" r="3.2"/><circle cx="50" cy="14" r="3.2"/></g>
+        <path d="M32 9c14 0 24 9 24 23 0 7-2 12-6 16-4 4-10 6-18 6s-14-2-18-6c-4-4-6-9-6-16C8 18 18 9 32 9Z" transform="translate(9.04 9.04) scale(0.717)" fill="#EFFAFB" stroke="#3E9AA8" stroke-width="3.07"/>
+        <ellipse cx="32" cy="33" rx="10" ry="9.5" fill="#A6DCE2" stroke="#5AAAB5" stroke-width="1.4"/>
+        <ellipse cx="25" cy="23.5" rx="3.6" ry="1.8" transform="rotate(-28 25 23.5)" fill="#FFFFFF" opacity="0.85"/>
       </svg>
     </div>
     <div class="ttl"><b>CRS /​ ICANS</b><small>ASTCT グレーディング ・ ICE スコア ・ 薬剤別の対応（適正使用ガイド）</small></div>
@@ -2191,6 +2202,105 @@
   </div>
 </section>
 
+
+<section class="card hc" id="hc">
+  <button class="head" type="button">
+    <div class="ico">
+      <svg viewBox="0 0 64 64" aria-hidden="true">
+        <!-- 造血幹細胞の輸注バッグ -->
+        <path d="M30 9c0-5 7-5 7 0v3M35 47v5c0 6 10 7 10 2v-4" fill="none" stroke="#936C53" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M22 12c3-1 7 0 11 0h10c5 0 7 4 7 8l-2 20c-1 5-4 8-9 8H24c-5 0-9-3-10-8l-1-20c0-4 3-8 9-8Z" fill="#FFFAF1" stroke="#936C53" stroke-width="2.2"/>
+        <path d="M16 29c8-6 14 3 20 1 5-1 8-4 11-3l-1 12c-1 4-3 6-8 6H24c-4 0-7-2-7-6Z" fill="#E8AFA6"/>
+        <rect x="23" y="20" width="17" height="14" rx="3.5" transform="rotate(-5 31 27)" fill="#FFF5E8" stroke="#B4826F" stroke-width="1.3"/>
+        <g fill="#BF786F"><circle cx="29" cy="25" r="2"/><circle cx="35" cy="27" r="2.3"/><circle cx="30" cy="30" r="1.5"/></g>
+      </svg>
+    </div>
+    <div class="ttl"><b>HCT-CI</b><small>移植前の併存症指数 ・ HCT-CI/age ・ augmented</small></div>
+    <svg class="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+  </button>
+  <div class="body">
+    <div class="resets"><span class="rl">入力値をクリア</span><button class="reset" type="button">このツールだけ</button><button class="reset all" type="button">症例全体</button></div>
+    <h3>年齢・体格</h3>
+    <div class="grid">
+      <label class="f">年齢 <span class="unit">歳</span><input type="number" inputmode="numeric" id="hc-age" data-sync="age"></label>
+      <label class="f">身長 <span class="unit">cm</span><input type="number" inputmode="decimal" id="hc-ht" data-sync="ht"></label>
+      <label class="f">体重 <span class="unit">kg</span><input type="number" inputmode="decimal" id="hc-wt" data-sync="wt"></label>
+    </div>
+    <p class="hc-derived" id="hc-bmi" hidden></p>
+    <div class="checks sub">
+      <label class="chk" id="hc-obese-row"><input type="checkbox" id="hc-obese"><span><b id="hc-obese-label">BMI &gt;35</b><small id="hc-obese-help">18歳超。身長・体重から計算できない場合</small></span></label>
+    </div>
+    <h3>併存症</h3>
+    <div class="grid hc-history">
+      <label class="chk"><input type="checkbox" id="hc-arr"><span>不整脈 <small>心房細動・粗動、洞不全症候群、心室性不整脈など、特異的な治療を要した不整脈の既往</small></span></label>
+      <label class="chk"><input type="checkbox" id="hc-card"><span>心疾患 <small>冠動脈疾患（労作性・不安定狭心症、心筋梗塞、ステント・CABG）、うっ血性心不全、EF ≤50%（小児は左室内径短縮率 ≤26%）。心エコーか MUGA の直近の値</small></span></label>
+      <label class="chk"><input type="checkbox" id="hc-ibd"><span>炎症性腸疾患 <small>クローン病・潰瘍性大腸炎（内視鏡などで診断され、治療を要した）</small></span></label>
+      <label class="chk"><input type="checkbox" id="hc-dm"><span>糖尿病 <small>ステロイド高血糖を含む。基準日前4週間にインスリン・経口血糖降下薬で継続治療（食事療法のみは除く）</small></span></label>
+      <label class="chk"><input type="checkbox" id="hc-cvd"><span>脳血管疾患 <small>TIA、くも膜下出血、脳血栓・塞栓・出血の既往</small></span></label>
+      <label class="chk"><input type="checkbox" id="hc-psy"><span>精神疾患 <small>気分障害・不安障害など。基準日前4週間に継続治療（頓用のみは除く）</small></span></label>
+      <label class="chk"><input type="checkbox" id="hc-inf"><span>感染症 <small>記録された感染症・不明熱・真菌を疑う肺結節・予防投与を要するツベルクリン反応陽性。基準日前に特異的な治療を始め、前処置中から day 0 を過ぎても継続する方針</small></span></label>
+      <label class="chk"><input type="checkbox" id="hc-rheum"><span>膠原病 <small>SLE・RA・多発性筋炎・皮膚筋炎・MCTD・リウマチ性多発筋痛症・シェーグレン症候群・全身性強皮症・血管炎・サルコイドーシスなど（特異的治療を要した）</small></span></label>
+      <label class="chk"><input type="checkbox" id="hc-pu"><span>消化性潰瘍 <small>内視鏡・画像で診断された胃・十二指腸潰瘍の既往</small></span></label>
+      <label class="chk"><input type="checkbox" id="hc-valve"><span>心臓弁膜症 <small>心エコー（直近）で中等度以上の狭窄・逆流（僧帽弁・大動脈弁・三尖弁・肺動脈弁）、人工弁（僧帽弁・大動脈弁）、症候性の僧帽弁逸脱</small></span></label>
+      <label class="chk"><input type="checkbox" id="hc-tumor"><span>悪性腫瘍の既往 <small>治療を要した悪性腫瘍（現疾患と同じ系統、皮膚の基底細胞癌・扁平上皮癌は除く。悪性黒色腫は含む）</small></span></label>
+    </div>
+    <h3>腎</h3>
+    <div class="grid hc-history">
+      <label class="chk"><input type="checkbox" id="hc-cr2"><span>Cr &gt;2 mg/dL が別の日に2回以上（day −24〜−10）<small>その期間に1回しか測っていなければ day −40 まで遡る</small></span></label>
+      <label class="chk"><input type="checkbox" id="hc-dial"><span>透析（基準日前4週間に週ごとの透析を要した慢性腎疾患）</span></label>
+      <label class="chk"><input type="checkbox" id="hc-rtx"><span>腎移植の既往</span></label>
+    </div>
+    <h3>肝</h3>
+    <p class="hc-derived" id="hc-liver-guide">day −24〜−10 に別の日に2回以上基準上限を超えたときに、基準日に最も近い異常値を入れる（1回だけの上昇は数えない）。その期間に1回しか測っていなければ day −40 まで遡る。</p>
+    <!-- 上限の初期値は JCCLS 共用基準範囲。ALT は男女で異なるため空欄。 -->
+    <div class="grid">
+      <label class="f">総ビリルビン <span class="unit">mg/dL</span><input type="number" inputmode="decimal" id="hc-tbil" aria-describedby="hc-liver-guide"></label>
+      <label class="f">ビリルビン 基準上限 <span class="unit">mg/dL</span><input type="number" inputmode="decimal" id="hc-tbilu" value="1.5"></label>
+      <label class="f">AST <span class="unit">U/L</span><input type="number" inputmode="decimal" id="hc-ast" aria-describedby="hc-liver-guide"></label>
+      <label class="f">AST 基準上限 <span class="unit">U/L</span><input type="number" inputmode="decimal" id="hc-astu" value="30"></label>
+      <label class="f">ALT <span class="unit">U/L</span><input type="number" inputmode="decimal" id="hc-alt" aria-describedby="hc-liver-guide"></label>
+      <label class="f">ALT 基準上限 <span class="unit">U/L</span><input type="number" inputmode="decimal" id="hc-altu"></label>
+    </div>
+    <p class="hc-derived">ビリルビン 1.5 mg/dL・AST 30 U/L は JCCLS 共用基準範囲の目安。施設の基準値に置き換える。</p>
+    <div class="checks sub">
+      <label class="chk"><input type="checkbox" id="hc-hbv"><span>B 型・C 型肝炎の既往</span></label>
+      <label class="chk"><input type="checkbox" id="hc-cirr"><span>肝硬変</span></label>
+    </div>
+    <h3>肺</h3>
+    <div class="grid">
+      <label class="f">DLco（Hb 補正後） <span class="unit">%予測値</span><input type="number" inputmode="decimal" id="hc-dlco"></label>
+      <label class="f">FEV1（気管支拡張薬投与前） <span class="unit">%予測値</span><input type="number" inputmode="decimal" id="hc-fev1"></label>
+      <label class="f">DLco（Hb 補正前、任意） <span class="unit">%予測値</span><input type="number" inputmode="decimal" id="hc-dlcoraw"></label>
+      <label class="f">Hb（肺機能検査と同じ時期） <span class="unit">g/dL</span><input type="number" inputmode="decimal" id="hc-hb" data-sync="hb"></label>
+    </div>
+    <p class="hc-derived" id="hc-dlco-corrected" hidden></p>
+    <div class="grid">
+      <label class="f full">呼吸困難<select id="hc-dysp" aria-describedby="hc-dysp-guide">
+        <option value="">なし</option><option value="2">軽い労作で</option><option value="3">安静時</option>
+      </select></label>
+    </div>
+    <p class="hc-derived" id="hc-dysp-guide">肺疾患による呼吸困難で、輸血で貧血を補正しても改善しないもの（基準日前2週間の診察で評価）。</p>
+    <div class="grid hc-history">
+      <label class="chk"><input type="checkbox" id="hc-o2"><span>酸素投与 <small>基準日前4週間に間欠的・持続的な酸素投与を要した</small></span></label>
+      <label class="chk"><input type="checkbox" id="hc-nopft"><span>肺機能検査が実施できない（小児など）</span></label>
+    </div>
+    <h3>augmented HCT-CI の追加検査</h3>
+    <div class="grid">
+      <label class="f">フェリチン <span class="unit">ng/mL</span><input type="number" inputmode="decimal" id="hc-ferr"></label>
+      <label class="f">Alb <span class="unit">g/dL</span><input type="number" inputmode="decimal" id="hc-alb" data-sync="alb"></label>
+      <label class="f">Plt <span class="unit">/μL</span><input type="number" inputmode="numeric" id="hc-plt" data-sync="plt" placeholder="例 100000"></label>
+    </div>
+    <div class="results">
+      <div class="res full txt" id="r-hc-score"></div>
+      <div class="res full txt" id="r-hc-age"></div>
+      <div class="res full txt" id="r-hc-aug"></div>
+    </div>
+    <p class="note">基準日は day −10（当日を含む）。前処置が day −10 より前に始まるときは開始の前日。検査値・所見は基準日までの直近のものを使う（Sorror ML. Blood 2013;121:2854）。併存症の重みは Sorror ML, et al. Blood 2005;106:2912（Table 4）。<br>
+      DLco は Hb 補正後の値を用いる。補正後が空欄なら、補正前 DLco ÷ (0.06965 × Hb［g/dL］) で補正する（Sorror 2013 が引用する Dinakara の式）。DLco・FEV1 が 65% を超え 66% 未満なら中等度として扱う（原著の区分は整数）。<br>
+      HCT-CI/age は Sorror ML, et al. J Clin Oncol 2014;32:3249、augmented HCT-CI は Vaughn JE, et al. Biol Blood Marrow Transplant 2015;21:1418。<br>
+      肺機能検査が未入力で肺の点数が確定しない場合は、総点の範囲を表示する。検査が実施できない場合は検査による加点を0とし、呼吸困難・酸素投与で評価する。HCT-CI では未入力の肝検査値は該当なしとして数えるため、過小評価になりうる。計算結果は目安。</p>
+  </div>
+</section>
 
 </main>
 
@@ -2327,6 +2437,7 @@
 
     <h4>ツールごとのポイント</h4>
     <ul>
+      <li><b>HCT-CI</b> 移植前の基準日までの併存症・検査値を入力します。DLco は Hb 補正後の値を優先します。肺機能検査の未入力で点数が確定しないときは範囲を表示します。検査が実施できない場合は該当欄をチェックしてください。</li>
       <li><b>CHLリスク分類</b> I〜II 期は各分類の領域数と、胸郭の最大内径・第5・6胸椎の高さの内径を分けて入力します。III〜IV 期と GHSG で進行期に該当する IIB 期は IPS を表示します。</li>
       <li><b>ATL病型分類</b> 血算・LDH・補正Ca と、ATL 病変の部位・組織で確認した部位を入力します。フローチャートで病型を判定し、該当する予後指標を表示します。組織で確認していない病変で判定したときは「組織未確認」と出るので、生検で確認してください。</li>
       <li><b>MDSリスク分類</b> 診断時・治療前の値を入力します。IPSS-M は遺伝子ごとに陰性・陽性・未検査を選ぶと、欠測を補ったスコアと群の範囲を表示します。</li>
@@ -5792,7 +5903,146 @@ function calcHL() {
   }
 }
 
-const calcAll = () => { calcML(); calcFL(); calcCL(); calcHL(); calcAT(); calcCM(); calcCQ(); calcMD(); calcPM(); calcMM(); calcMT(); calcMR(); calcLR(); calcRC(); calcKD(); calcRX(); calcVC(); calcNT(); calcGM(); calcOP(); calcCT(); calcTL(); calcDM(); };
+/* ---------- HCT-CI ---------- */
+// 併存症の重みは Sorror ML, et al. Blood 2005;106:2912 Table 4、採点規則は Sorror ML. Blood 2013;121:2854。
+const HCTCI_CHECKS = [
+  ['arr', '不整脈', 1], ['card', '心疾患', 1], ['ibd', '炎症性腸疾患', 1], ['dm', '糖尿病', 1],
+  ['cvd', '脳血管疾患', 1], ['psy', '精神疾患', 1], ['inf', '感染症', 1], ['rheum', '膠原病', 2],
+  ['pu', '消化性潰瘍', 2], ['valve', '心臓弁膜症', 3], ['tumor', '悪性腫瘍の既往', 3]
+];
+const HCTCI_LIVER = [['tbil', 'ビリルビン', 1.5], ['ast', 'AST', 2.5], ['alt', 'ALT', 2.5]];
+const HCTCI_AUG_LABS = { ferr: 'フェリチン', alb: 'Alb', plt: 'Plt' };
+const hctciPediatric = age => has(age) && age >= 0 && age <= 18;
+
+function hctciScore(x) {
+  const matches = HCTCI_CHECKS.filter(([key]) => x[key]).map(([, label, points]) => [label, points]);
+  const bmi = x.ht > 0 && x.wt > 0 ? x.wt / (x.ht / 100) ** 2 : null;
+  // Sorror 2013。18歳以下は年齢別 BMI のチェックを使い、年齢未入力時は成人の基準で暫定判定する。
+  const pediatric = hctciPediatric(x.age);
+  const obese = pediatric || bmi === null ? !!x.obese : bmi > 35 + EPS;
+  if (obese) matches.push(['肥満', 1]);
+  // Sorror 2013。Cr >2 mg/dL は別の日に2回以上を確認したチェックだけで採点する。
+  if (x.cr2 || x.dial || x.rtx) matches.push(['腎（中等度〜重度）', 2]);
+
+  let liver = x.cirr ? 3 : x.hbv ? 1 : 0;
+  const missingLimits = [];
+  for (const [key, label, factor] of HCTCI_LIVER) {
+    if (!has(x[key])) continue;
+    const uln = x[key + 'u'];
+    if (!(uln > 0)) {
+      missingLimits.push(label + ' 基準上限');
+      continue;
+    }
+    const high = uln * factor;
+    // 上限の乗算で境界がわずかにずれる場合を吸収する。
+    const points = x[key] - high > high * Number.EPSILON ? 3 : x[key] > uln ? 1 : 0;
+    liver = Math.max(liver, points);
+  }
+  if (liver) matches.push([liver === 3 ? '肝（中等度〜重度）' : '肝（軽度）', liver]);
+
+  // Sorror 2013 が引用する Dinakara の式。補正後の入力があれば、その値を優先する。
+  const correctedDlco = !x.nopft && !has(x.dlco) && has(x.dlcoraw) && x.hb > 0 ? x.dlcoraw / (0.06965 * x.hb) : null;
+  const dlco = correctedDlco ?? x.dlco;
+  // 補正式の演算誤差を境界で吸収し、測定値は入力値のまま比較する。
+  const lungPoints = (v, epsilon = 0) => !has(v) || v - 80 > 80 * epsilon ? 0 : v - 65 > 65 * epsilon ? 2 : 3;
+  const dyspnea = x.dysp === '3' ? 3 : x.dysp === '2' ? 2 : 0;
+  // Sorror 2013。肺機能検査を実施できない場合は症状と酸素投与で評価する。
+  const pftMissing = x.nopft ? [] : hemeMissing({ ...x, dlco }, { dlco: 'DLco', fev1: 'FEV1' });
+  const pft = x.nopft ? 0 : Math.max(lungPoints(dlco, correctedDlco === null ? 0 : Number.EPSILON), lungPoints(x.fev1));
+  const lungMin = Math.max(pft, dyspnea, x.o2 ? 3 : 0);
+  // 欠測があれば、肺の点数は入力済み所見による点数から重度の3点までを取り得る。
+  const lungMax = pftMissing.length ? 3 : lungMin;
+  if (lungMin) {
+    const severity = lungMin === 3 ? '重度' : lungMin === lungMax ? '中等度' : '中等度以上';
+    matches.push([`肺（${severity}）`, lungMin]);
+  }
+
+  const score = matches.reduce((total, [, points]) => total + points, 0);
+  const scoreRange = [score, score + lungMax - lungMin];
+  const missing = hemeMissing(x, { tbil: 'ビリルビン', ast: 'AST', alt: 'ALT' });
+  if (pftMissing.includes('DLco') && has(x.dlcoraw) && !(x.hb > 0)) missing.push('Hb（DLco 補正用）');
+
+  // Sorror ML, et al. J Clin Oncol 2014;32:3249。年齢 ≥40 歳で 1 点。
+  const ageBonus = x.age >= 40 ? 1 : 0;
+  const ageRange = has(x.age) ? scoreRange.map(points => points + ageBonus) : null;
+  // Vaughn JE, et al. Biol Blood Marrow Transplant 2015;21:1418。3 項目がそろったときに加点する。
+  const augmentedMissing = hemeMissing(x, HCTCI_AUG_LABS);
+  const augmentedFactors = augmentedMissing.length ? [] : [
+    ['フェリチン', x.ferr >= 2500 ? 1 : 0],
+    ['Alb', x.alb < 3.0 ? 2 : x.alb < 3.5 ? 1 : 0],
+    ['Plt', x.plt < 100000 ? 1 : 0]
+  ].filter(([, points]) => points > 0);
+  const augmentedBonus = augmentedFactors.reduce((total, [, points]) => total + points, 0);
+  const augmentedRange = augmentedMissing.length ? null : scoreRange.map(points => points + augmentedBonus);
+  return { scoreRange, matches, missing, missingLimits, pftMissing, bmi, obese, correctedDlco, ageRange, ageBonus, augmentedRange,
+    augmentedFactors, augmentedMissing };
+}
+
+// HCT-CI/age と augmented HCT-CI の群は Sorror 2014、Vaughn 2015。
+function hctciGroup(score) {
+  return score >= 5 ? '≥5' : score >= 3 ? '3〜4' : score >= 1 ? '1〜2' : '0';
+}
+
+function calcHC() {
+  const x = {};
+  for (const key of ['age', 'ht', 'wt', 'tbil', 'tbilu', 'ast', 'astu', 'alt', 'altu',
+    'dlco', 'dlcoraw', 'fev1', 'hb', ...Object.keys(HCTCI_AUG_LABS)]) {
+    const v = num('hc-' + key);
+    x[key] = Number.isFinite(v) && v >= 0 ? v : null;
+  }
+  for (const key of [...HCTCI_CHECKS.map(([key]) => key), 'obese', 'cr2', 'dial', 'rtx', 'hbv', 'cirr', 'o2', 'nopft']) {
+    x[key] = chk('hc-' + key);
+  }
+  x.dysp = $('hc-dysp').value;
+  const r = hctciScore(x);
+  const bmi = $('hc-bmi'), dlco = $('hc-dlco-corrected');
+  bmi.hidden = r.bmi === null;
+  bmi.textContent = bmi.hidden ? '' : `BMI ${fmt(r.bmi)} kg/m²`;
+  const pediatric = hctciPediatric(x.age);
+  $('hc-obese-row').hidden = !pediatric && !bmi.hidden;
+  $('hc-obese-label').textContent = pediatric ? '年齢別 BMI が 95 パーセンタイル以上' : 'BMI >35';
+  $('hc-obese-help').hidden = pediatric;
+  for (const key of ['dlco', 'dlcoraw', 'fev1']) $('hc-' + key).disabled = x.nopft;
+  dlco.hidden = r.correctedDlco === null;
+  dlco.textContent = dlco.hidden ? '' : `DLco（Hb 補正後） ${fmt(r.correctedDlco)}% 予測値`;
+
+  const list = factors => factors.map(([label, points]) => `${label} ${points}`).join('・');
+  const missing = labels => labels.length ? '未入力：' + labels.join('・') : '';
+  const pftNote = r.pftMissing.length ? `肺機能検査（${r.pftMissing.join('・')}）が未入力` : '';
+  const details = [
+    r.matches.length ? '該当項目：' + list(r.matches) : '確認できた該当項目なし',
+    r.obese && !has(x.age) && '肥満は年齢未入力のため18歳超の基準で暫定判定',
+    pftNote,
+    x.nopft && '肺機能検査が実施できないため、呼吸困難・酸素投与で評価',
+    missing(r.missing),
+    missing(r.missingLimits)
+  ];
+
+  // Sorror 2005 の HCT-CI リスク群。各スコアでは範囲の上下端で群が一致するかを確認する。
+  const risk = points => points >= 3 ? '高' : points > 0 ? '中間' : '低';
+  const render = (id, title, range, notes, base = false) => {
+    const desc = notes.filter(Boolean).join('<br>');
+    if (range === null) {
+      box(id, title, null, desc);
+      return;
+    }
+    const [min, max] = range;
+    const [lo, hi] = range.map(base ? risk : hctciGroup);
+    const pending = lo !== hi;
+    const points = min === max ? min : `${min}〜${max}`;
+    const group = pending ? `範囲 ${base ? `${lo}〜${hi}` : `${lo} 群〜${hi} 群`}（判定保留）` :
+      `（${lo}${base ? 'リスク' : ' 群'}）`;
+    const color = pending ? 'warn' : min >= (base ? 3 : 5) ? 'alert' : min >= (base ? 1 : 3) ? 'warn' : '';
+    box(id, title, `${points}点 <small>${group}</small>`, desc, color);
+  };
+  render('r-hc-score', 'HCT-CI', r.scoreRange, details, true);
+  render('r-hc-age', 'HCT-CI/age', r.ageRange,
+    r.ageRange === null ? ['未入力：年齢'] : [`年齢 ≥40 歳の加点 ${r.ageBonus}点`, pftNote]);
+  render('r-hc-aug', 'augmented HCT-CI', r.augmentedRange, r.augmentedRange === null ? [missing(r.augmentedMissing)] :
+    [r.augmentedFactors.length ? '加点：' + list(r.augmentedFactors) : '追加検査による加点なし', pftNote]);
+}
+
+const calcAll = () => { calcML(); calcFL(); calcCL(); calcHL(); calcAT(); calcCM(); calcCQ(); calcMD(); calcPM(); calcMM(); calcMT(); calcMR(); calcLR(); calcRC(); calcKD(); calcRX(); calcVC(); calcNT(); calcGM(); calcOP(); calcCT(); calcTL(); calcDM(); calcHC(); };
 
 /* ---------- 共通項目の同期（年齢・身長・体重・Cr・性別など） ---------- */
 const syncFrom = src => {
@@ -5809,6 +6059,8 @@ document.addEventListener('input', e => {
   if (e.target.closest('#calc, #cases, #dates')) return;
   if (e.target.id === 'tl-cruln') e.target.dataset.edited = '1';
   syncFrom(e.target);
+  // 肥満のチェックは年齢区分が変わったときに確認し直す。
+  if (e.target.dataset.sync === 'age' && $('hc-obese-help').hidden !== hctciPediatric(num('hc-age'))) $('hc-obese').checked = false;
   calcAll();
 });
 document.addEventListener('change', calcAll);
@@ -5985,18 +6237,21 @@ const MIGRATE = { 'mm-17p': 'mm-f17p', 'mm-414': 'mm-f414', 'mm-1416': 'mm-f1416
 const restore = ({ data, edited }) => {                          // 保存にない項目（後から増えた欄など）は初期値に戻す
   data = { ...data };
   for (const [o, n] of Object.entries(MIGRATE)) if (o in data && !(n in data)) data[n] = data[o] === true ? '1' : '';
-  // 旧版の症例では、新しい4ツールの共通欄を既存ツールに保存された値から補う。
-  const hemeFields = '#hl, #at, #md, #pm';
+  // 旧版の症例では、追加ツールの共通欄を既存ツールに保存された値から補う。
   const shared = [...document.querySelectorAll('main [data-sync]')];
-  const legacyShared = shared.filter(el => !el.closest(hemeFields) && fkey(el) in data);
-  for (const el of shared.filter(el => el.closest(hemeFields))) {
-    const key = fkey(el);
-    if (key in data) continue;
-    const sources = legacyShared.filter(src => src.dataset.sync === el.dataset.sync).map(src => data[fkey(src)]);
-    const known = [...new Set(sources.filter(v => has(v)))];
-    if (known.length === 1) data[key] = known[0];
-    else if (sources.length) data[key] = '';
+  for (const group of ['#hl, #at, #md, #pm', '#hc']) {
+    const legacyShared = shared.filter(el => !el.closest(group) && fkey(el) in data);
+    for (const el of shared.filter(el => el.closest(group))) {
+      const key = fkey(el);
+      if (key in data) continue;
+      const sources = legacyShared.filter(src => src.dataset.sync === el.dataset.sync).map(src => data[fkey(src)]);
+      const known = [...new Set(sources.filter(v => has(v)))];
+      if (known.length === 1) data[key] = known[0];
+      else if (sources.length) data[key] = '';
+    }
   }
+  // 旧版の肥満チェックは成人基準だけを表していた。
+  if (!('hc-nopft' in data) && hctciPediatric(data['hc-age'])) delete data['hc-obese'];
   const put = el => {
     const k = fkey(el), has_ = k in data;
     if (el.type === 'radio') el.checked = has_ ? data[k] === el.value : el.defaultChecked;
