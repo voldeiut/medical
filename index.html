@@ -259,6 +259,15 @@
   .fr-row input.set { border-color: var(--acc, #7A5C99); background: #FBF8FD; }
   .fr-row label { font-size: 11px; color: var(--sub); }
   .fr-reset { margin-top: 12px; border: 1.5px solid var(--line); background: #fff; border-radius: 12px; padding: 8px 14px; font: inherit; font-size: 14px; color: var(--sub); }
+  .ae-meta { margin: 6px 0 4px; }
+  .ae-meta > summary { font-size: 12px; color: var(--acc); cursor: pointer; font-weight: 600; }
+  .ae-meta dl { margin: 4px 0 0; font-size: 13px; line-height: 1.55; }
+  .ae-meta dt { font-weight: 600; font-size: 12px; color: var(--sub); margin-top: 8px; }
+  .ae-meta dd { margin: 2px 0 0; padding: 6px 9px; border-radius: 9px; background: #F6F4F7; }
+  .ae-meta dd small { display: block; color: var(--sub); font-size: 11px; margin-top: 2px; }
+  .ae-meta ul { margin: 0; padding-left: 1.1em; }
+  .ae-go { border: 0; background: none; padding: 0; font: inherit; color: var(--acc); text-decoration: underline; }
+  .fr-save { margin: 6px 0 2px; }
   .ae-frbtns { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 2px; }
   .ae-frbtns button { border: 1px solid var(--acc); color: var(--acc); background: #fff; border-radius: 999px; padding: 4px 11px; font-size: 12px; }
   .ae-calc { margin-top: 16px; border-top: 1px solid var(--line, #E6E1EA); padding-top: 10px; }
@@ -469,7 +478,7 @@
 <body>
 <header>
   <div class="hrow">
-    <h1>Medi<span>Cal</span><em>for Hematologist</em><small id="build">ver 2.07<br>最終更新 2026-11-29 23:31</small></h1>
+    <h1>Medi<span>Cal</span><em>for Hematologist</em><small id="build">ver 2.08<br>最終更新 2026-11-30 08:42</small></h1>
     <div class="hright">
       <div class="icons">
         <button class="icbtn" id="casebtn" type="button" aria-label="症例リスト">
@@ -6258,6 +6267,117 @@ const AE_EN = {                                                  // 原文（NCI
   phos: { t5: "Hypophosphatemia", t6: "Hypophosphatemia", v5: ["Laboratory finding only and intervention not indicated", "Oral replacement therapy indicated", "Severe or medically significant but not immediately life-threatening; hospitalization or prolongation of existing hospitalization indicated", "Life-threatening consequences", "Death"], v6: ["Laboratory finding only and intervention not indicated", "Oral replacement therapy indicated", "Severe or medically significant but not immediately life-threatening; hospitalization or prolongation of existing hospitalization indicated", "Life-threatening consequences", "Death"] },
   ua: { t5: "Hyperuricemia", t6: "Hyperuricemia", v5: [">ULN without physiologic consequences", null, ">ULN with physiologic consequences", "Life-threatening consequences", "Death"], v6: [">ULN without physiologic consequences", null, ">ULN with physiologic consequences", "Life-threatening consequences", "Death"] },
 };
+const AE_META_EN = {                                             // 器官別大分類（s5・s6）、v6.0 の定義（d6）・ナビゲーションノート（n6）・v5.0 からの変更（c6）。NCI の Excel の Clean Copy から機械的に転記
+  neu: {"s5": "Investigations", "s6": "Investigations", "d6": "A finding based on laboratory test results that indicate a decrease in number of neutrophils (ANC) in a blood specimen.", "n6": "", "c6": "Clarification: Grade 1, 2, 3, 4, Definition"},
+  plt: {"s5": "Investigations", "s6": "Blood and lymphatic system disorders", "d6": "A disorder characterized by a decrease in number of platelets in a blood specimen.", "n6": "", "c6": "Addition: Term"},
+  hb: {"s5": "Blood and lymphatic system disorders", "s6": "Blood and lymphatic system disorders", "d6": "A disorder characterized by a reduction in the amount of hemoglobin in 100 ml of blood. Signs and symptoms of anemia may include pallor of the skin and mucous membranes, shortness of breath, palpitations of the heart, soft systolic murmurs, lethargy, and fatigability.", "n6": "", "c6": "Clarification: Grade 2"},
+  wbc: {"s5": "Investigations", "s6": "Investigations", "d6": "A finding based on laboratory test results that indicate a decrease in number of white blood cells (WBC) in a blood specimen.", "n6": "", "c6": "Clarification: Grade 1, 2, 3, 4, Definition"},
+  lym: {"s5": "Investigations", "s6": "Blood and lymphatic system disorders", "d6": "A finding based on laboratory test results that indicate a decrease in number of lymphocytes in a blood specimen.", "n6": "", "c6": "Addition: Term"},
+  ast: {"s5": "Investigations", "s6": "Investigations", "d6": "A finding based on laboratory test results that indicate an increase in the level of aspartate aminotransferase (AST or SGOT) in a blood specimen.", "n6": "Consider Hepatobiliary disorders: Hepatic failure. Report Autoimmune hepatitis under Hepatobiliary disorders: Other, specify.", "c6": "Clarification: Grade 1, 2, 3, 4, Navigational Note"},
+  alt: {"s5": "Investigations", "s6": "Investigations", "d6": "A finding based on laboratory test results that indicate an increase in the level of alanine aminotransferase (ALT or SGPT) in the blood specimen.", "n6": "Consider Hepatobiliary disorders: Hepatic failure. Report Autoimmune hepatitis under Hepatobiliary disorders: Other, specify.", "c6": "Clarification: Grade 1, 2, 3, 4, Navigational Note"},
+  bil: {"s5": "Investigations", "s6": "Investigations", "d6": "A finding based on laboratory test results that indicate an abnormally high level of total bilirubin in the blood. Excess bilirubin is associated with jaundice.", "n6": "Consider Hepatobiliary disorders: Hepatic failure. Report Autoimmune hepatitis under Hepatobiliary disorders: Other, specify.", "c6": "Clarification: Grade 1, 2, 3, 4, Definition, Navigational Note"},
+  alp: {"s5": "Investigations", "s6": "Investigations", "d6": "A finding based on laboratory test results that indicate an increase in the level of alkaline phosphatase (ALP) in a blood specimen.", "n6": "", "c6": "Clarification: Grade 1, Definition; Deletion Grade 2, 3, 4"},
+  ggt: {"s5": "Investigations", "s6": "Investigations", "d6": "A finding based on laboratory test results that indicate higher than normal levels of the enzyme gamma-glutamyltransferase in the blood specimen. GGT (gamma-glutamyltransferase ) catalyzes the transfer of a gamma glutamyl group from a gamma glutamyl peptide to another peptide, amino acids or water.", "n6": "", "c6": "Clarification: Grade 1, 2, 3, 4"},
+  inr: {"s5": "Investigations", "s6": "Investigations", "d6": "A finding based on laboratory test results that indicate an increase in the ratio of the patient's prothrombin time (PT) to a control sample in the blood.", "n6": "", "c6": "Clarification: Definition"},
+  aptt: {"s5": "Investigations", "s6": "Investigations", "d6": "A finding based on laboratory test results in which the partial thromboplastin time is found to be greater than the control value. As a possible indicator of coagulopathy, a prolonged partial thromboplastin time (PTT) may occur in a variety of diseases and disorders, both primary and related to treatment.", "n6": "", "c6": "No Change"},
+  cr: {"s5": "Investigations", "s6": "Investigations", "d6": "A finding based on laboratory test results that indicate increased levels of creatinine in a biological specimen.", "n6": "Consider Renal and urinary disorders: Acute kidney injury, Glomerulonephritis, Tubulointerstitial nephritis.", "c6": "Clarification: Grade 2, 3, Navigational Note"},
+  fib: {"s5": "Investigations", "s6": "Investigations", "d6": "A finding based on laboratory test results that indicate an decrease in levels of fibrinogen in a blood specimen.", "n6": "", "c6": "No Change"},
+  nah: {"s5": "Metabolism and nutrition disorders", "s6": "Metabolism and nutrition disorders", "d6": "A disorder characterized by laboratory test results that indicate an elevation in the concentration of sodium in the blood.", "n6": "", "c6": "No Change"},
+  nal: {"s5": "Metabolism and nutrition disorders", "s6": "Metabolism and nutrition disorders", "d6": "A disorder characterized by laboratory test results that indicate a low concentration of sodium in the blood.", "n6": "", "c6": "Clarification: Grade 2, 3"},
+  kh: {"s5": "Metabolism and nutrition disorders", "s6": "Metabolism and nutrition disorders", "d6": "A disorder characterized by laboratory test results that indicate an elevation in the concentration of potassium in the blood; associated with kidney failure or sometimes with the use of diuretic drugs.", "n6": "", "c6": "No Change"},
+  kl: {"s5": "Metabolism and nutrition disorders", "s6": "Metabolism and nutrition disorders", "d6": "A disorder characterized by laboratory test results that indicate a low concentration of potassium in the blood.", "n6": "", "c6": "No Change"},
+  cah: {"s5": "Metabolism and nutrition disorders", "s6": "Metabolism and nutrition disorders", "d6": "A disorder characterized by laboratory test results that indicate an elevation in the concentration of calcium (corrected for albumin) in blood.", "n6": "", "c6": "No Change"},
+  cal: {"s5": "Metabolism and nutrition disorders", "s6": "Metabolism and nutrition disorders", "d6": "A disorder characterized by laboratory test results that indicate a low concentration of calcium (corrected for albumin) in the blood.", "n6": "", "c6": "No Change"},
+  mgl: {"s5": "Metabolism and nutrition disorders", "s6": "Metabolism and nutrition disorders", "d6": "A disorder characterized by laboratory test results that indicate a low concentration of magnesium in the blood.", "n6": "", "c6": "No Change"},
+  albl: {"s5": "Metabolism and nutrition disorders", "s6": "Metabolism and nutrition disorders", "d6": "A disorder characterized by laboratory test results that indicate a low concentration of albumin in the blood.", "n6": "", "c6": "No Change"},
+  fn: {"s5": "Blood and lymphatic system disorders", "s6": "Blood and lymphatic system disorders", "d6": "A disorder characterized by an ANC <1000/mm3 and a single temperature of >38.3 degrees C (101 degrees F) or a sustained temperature of >=38 degrees C (100.4 degrees F) for more than one hour.", "n6": "", "c6": "Clarification: Definition"},
+  fever: {"s5": "General disorders and administration site conditions", "s6": "General disorders and administration site conditions", "d6": "A disorder characterized by elevation of the body's temperature above the upper limit of normal.", "n6": "Consider Injury, poisoning and procedural complications: Infusion related reaction.", "c6": "Addition: Navigational Note"},
+  nau: {"s5": "Gastrointestinal disorders", "s6": "Gastrointestinal disorders", "d6": "A disorder characterized by a queasy sensation and/or the urge to vomit.", "n6": "Consider Gastrointestinal disorders: Enterocolitis, Gastritis and/or Endocrine disorders: Adrenal insufficiency, Hypophysitis.", "c6": "Addition: Navigational Note; Clarification: Grade 2"},
+  vom: {"s5": "Gastrointestinal disorders", "s6": "Gastrointestinal disorders", "d6": "A disorder characterized by the reflexive act of ejecting the contents of the stomach through the mouth.", "n6": "Consider Gastrointestinal disorders: Enterocolitis, Gastritis and/or Endocrine disorders: Adrenal insufficiency, Hypophysitis.", "c6": "Addition: Navigational Note; Clarification: Grade 2, 3"},
+  dia: {"s5": "Gastrointestinal disorders", "s6": "Gastrointestinal disorders", "d6": "A disorder characterized by an increase in frequency and/or loose or watery bowel movements.", "n6": "Consider Gastrointestinal disorders: Colitis, Enterocolitis.", "c6": "Addition: Navigational Note; Clarification: Grade 1, 2, 3"},
+  con: {"s5": "Gastrointestinal disorders", "s6": "Gastrointestinal disorders", "d6": "A disorder characterized by irregular and infrequent or difficult evacuation of the bowels.", "n6": "", "c6": "Clarification: Grade 2, 3"},
+  muc: {"s5": "Gastrointestinal disorders", "s6": "Gastrointestinal disorders", "d6": "A disorder characterized by ulceration or inflammation of the oral mucosal.", "n6": "", "c6": "No Change"},
+  ano: {"s5": "Metabolism and nutrition disorders", "s6": "Metabolism and nutrition disorders", "d6": "A disorder characterized by a loss of appetite.", "n6": "", "c6": "No Change"},
+  fat: {"s5": "General disorders and administration site conditions", "s6": "General disorders and administration site conditions", "d6": "A disorder characterized by a state of generalized weakness with a pronounced inability to summon sufficient energy to accomplish daily activities.", "n6": "Record final diagnosis/cause once determined.", "c6": "Addition: Navigational Note; Clarification: Grade 2, 3"},
+  psn: {"s5": "Nervous system disorders", "s6": "Nervous system disorders", "d6": "A disorder characterized by damage or dysfunction of the peripheral sensory nerves.", "n6": "", "c6": "Clarification: Grade 1, 2, 3"},
+  pmn: {"s5": "Nervous system disorders", "s6": "Nervous system disorders", "d6": "A disorder characterized by damage or dysfunction of the peripheral motor nerves.", "n6": "Consider Nervous system disorders: Peripheral sensory neuropathy.", "c6": "Clarification: Grade 1, 2, 3, Navigational Note"},
+  rash: {"s5": "Skin and subcutaneous tissue disorders", "s6": "Skin and subcutaneous tissue disorders", "d6": "A disorder characterized by the presence of macules (flat) and papules (elevated). Also known as morbilliform rash, it is one of the most common cutaneous adverse events, frequently affecting the upper trunk, spreading centripetally and associated with pruritis.", "n6": "Consider Skin and subcutaneous tissue disorders: Pustular drug eruption.", "c6": "Addition: Grade 4, 5, Navigational Note; Clarification: Grade 1, 2, 3, Definition"},
+  irr: {"s5": "Injury, poisoning and procedural complications", "s6": "Injury, poisoning and procedural complications", "d6": "A disorder characterized by adverse reaction to the infusion of pharmacological or biological substances.", "n6": "If the reaction is an allergic reaction related to an agent, consider reporting as Immune system disorders: Allergic reaction. Do not report both.", "c6": "Addition: Navigational Note"},
+  htn: {"s5": "Vascular disorders", "s6": "Vascular disorders", "d6": "A disorder characterized by a pathological increase in blood pressure.", "n6": "", "c6": "Clarification: Grade 2, 3, 4; Deletion: Grade 1"},
+  pneu: {"s5": "Respiratory, thoracic and mediastinal disorders", "s6": "Respiratory, thoracic and mediastinal disorders", "d6": "A disorder characterized by inflammation focally or diffusely affecting the lung parenchyma.", "n6": "", "c6": "Clarification: Grade 2, 3"},
+  lung: {"s5": "Infections and infestations", "s6": "Infections and infestations", "d6": "A disorder characterized by an infectious process involving the lungs.", "n6": "Replaces Lung infection as this term is more commonly used. If due to aspiration, consider reporting Respiratory, thoracic and mediastinal disorders: Aspiration", "c6": "Addition: Term"},
+  vte: {"s5": "Vascular disorders", "s6": "Vascular disorders", "d6": "A disorder characterized by occlusion of a vessel by a thrombus that has migrated from a distal site via the blood stream (for example, deep vein thrombosis (DVT), pulmonary embolism (PE), etc.).", "n6": "Consider Nervous system disorders: Stroke, Transient ischemic attacks for CNS-related events. Use Vascular disorders: Arterial thromboembolism for arterial thrombi. Use Injury, poisoning and procedural complications: Vascular access complication if related to a catheter.", "c6": "Addition: Term"},
+  sep: {"s5": "Infections and infestations", "s6": "Infections and infestations", "d6": "A disorder characterized by the presence of pathogenic microorganisms in the blood stream that cause varying degrees of organ dysfunction due to a dysregulated host response to infection.", "n6": "Consider Infections and infestations: Bacteremia (Grade 2).", "c6": "Clarification: Grade 3, 4, Definition, Navigational Note"},
+  tls: {"s5": "Metabolism and nutrition disorders", "s6": "Metabolism and nutrition disorders", "d6": "A disorder characterized by metabolic abnormalities that result from a spontaneous or therapy-related cytolysis of tumor cells. Clinical tumor lysis syndrome (CTLS) requires one or more clinical manifestations along with criteria for laboratory tumor lysis syndrome (LTLS). LTLS is defined by two or more of the following laboratory abnormalities within 3 days before or 7 days after the initiation of chemotherapy: Uric acid ≥ 476 mcmol/L or 25% increase from baseline, Potassium ≥ 6.0 mmol/L or 25% increase from baseline, Phosphorous ≥ 2.1 mmol/L (children), ≥1.45 mmol/L (adults) or 25% increase from baseline, Calcium ≤ 1.75 mmol/L or 25% decrease from baseline.", "n6": "", "c6": "Addition: Grade 1, 2; Clarification: Grade 3, 4, Definition"},
+  phos: {"s5": "Metabolism and nutrition disorders", "s6": "Metabolism and nutrition disorders", "d6": "A disorder characterized by laboratory test results that indicate a low concentration of phosphates in the blood.", "n6": "", "c6": "No Change"},
+  ua: {"s5": "Metabolism and nutrition disorders", "s6": "Metabolism and nutrition disorders", "d6": "A disorder characterized by laboratory test results that indicate an elevation in the concentration of uric acid.", "n6": "", "c6": "No Change"},
+};
+// 定義・ナビゲーションノートの日本語（本アプリでの訳）。{{キー|語}} はそのキーの項目への飛び先
+const AE_META_JA = {
+  neu: { d: '血液検査で、血中の好中球数（ANC）の減少を示す所見' },
+  plt: { d: '血中の血小板数が減少する障害' },
+  hb: { d: '血液 100 mL 中のヘモグロビン量が減少する障害。貧血の徴候・症状として、皮膚・粘膜の蒼白、息切れ、動悸、軽い収縮期雑音、無気力、易疲労感がある' },
+  wbc: { d: '血液検査で、血中の白血球数（WBC）の減少を示す所見' },
+  lym: { d: '血液検査で、血中のリンパ球数の減少を示す所見' },
+  ast: { d: '血液検査で、血中のアスパラギン酸アミノトランスフェラーゼ（AST、SGOT）の上昇を示す所見', n: '肝胆道系障害の「肝不全」も検討する。自己免疫性肝炎は肝胆道系障害の「その他（具体的に記載）」として報告する' },
+  alt: { d: '血液検査で、血中のアラニンアミノトランスフェラーゼ（ALT、SGPT）の上昇を示す所見', n: '肝胆道系障害の「肝不全」も検討する。自己免疫性肝炎は肝胆道系障害の「その他（具体的に記載）」として報告する' },
+  bil: { d: '血液検査で、血中の総ビリルビンの異常高値を示す所見。過剰なビリルビンは黄疸を伴う', n: '肝胆道系障害の「肝不全」も検討する。自己免疫性肝炎は肝胆道系障害の「その他（具体的に記載）」として報告する' },
+  alp: { d: '血液検査で、血中のアルカリホスファターゼ（ALP）の上昇を示す所見' },
+  ggt: { d: '血液検査で、血中の γ-グルタミルトランスフェラーゼ（GGT）が正常より高いことを示す所見。GGT は γ-グルタミル基を γ-グルタミルペプチドからほかのペプチド・アミノ酸・水へ移す酵素' },
+  inr: { d: '血液検査で、患者のプロトロンビン時間（PT）の対照検体に対する比の上昇を示す所見' },
+  aptt: { d: '血液検査で、部分トロンボプラスチン時間が対照値より長いことを示す所見。凝固障害の指標となりうるもので、さまざまな疾患・障害（原発性のもの、治療に関連するもの）で延長する' },
+  cr: { d: '検査で、生体試料中のクレアチニンの上昇を示す所見', n: '腎および尿路障害の「急性腎障害」「糸球体腎炎」「尿細管間質性腎炎」も検討する' },
+  fib: { d: '血液検査で、血中のフィブリノゲンの低下を示す所見' },
+  nah: { d: '血中のナトリウム濃度の上昇を示す検査結果を特徴とする障害' },
+  nal: { d: '血中のナトリウム濃度の低下を示す検査結果を特徴とする障害' },
+  kh: { d: '血中のカリウム濃度の上昇を示す検査結果を特徴とする障害。腎不全や、ときに利尿薬の使用に伴う' },
+  kl: { d: '血中のカリウム濃度の低下を示す検査結果を特徴とする障害' },
+  cah: { d: '血中のカルシウム濃度（アルブミンで補正）の上昇を示す検査結果を特徴とする障害' },
+  cal: { d: '血中のカルシウム濃度（アルブミンで補正）の低下を示す検査結果を特徴とする障害' },
+  mgl: { d: '血中のマグネシウム濃度の低下を示す検査結果を特徴とする障害' },
+  albl: { d: '血中のアルブミン濃度の低下を示す検査結果を特徴とする障害' },
+  fn: { d: 'ANC <1,000/mm³ で、1回でも 38.3℃（101°F）を超える体温、または 38℃（100.4°F）以上が1時間を超えて持続することを特徴とする障害' },
+  fever: { d: '体温が正常上限を超えて上昇することを特徴とする障害', n: '傷害、中毒および処置合併症の「{{irr|注入に伴う反応}}」も検討する' },
+  nau: { d: 'むかつき感や吐きたい衝動を特徴とする障害', n: '胃腸障害の「腸炎」「胃炎」、内分泌障害の「副腎機能不全」「下垂体炎」も検討する' },
+  vom: { d: '胃の内容物を口から反射的に吐き出すことを特徴とする障害', n: '胃腸障害の「腸炎」「胃炎」、内分泌障害の「副腎機能不全」「下垂体炎」も検討する' },
+  dia: { d: '排便回数の増加や、軟便・水様便を特徴とする障害', n: '胃腸障害の「大腸炎」「腸炎」も検討する' },
+  con: { d: '不規則でまれな、または困難な排便を特徴とする障害' },
+  muc: { d: '口腔粘膜の潰瘍または炎症を特徴とする障害' },
+  ano: { d: '食欲の消失を特徴とする障害' },
+  fat: { d: '日常の活動をこなすのに十分な気力を出せない、全身の脱力した状態を特徴とする障害', n: '原因（最終診断）が分かったら、それを記録する' },
+  psn: { d: '末梢の感覚神経の損傷または機能障害を特徴とする障害' },
+  pmn: { d: '末梢の運動神経の損傷または機能障害を特徴とする障害', n: '神経系障害の「{{psn|末梢性感覚ニューロパチー}}」も検討する' },
+  rash: { d: '斑（平坦）と丘疹（隆起）を特徴とする障害。麻疹様皮疹とも呼ばれ、最も多い皮膚の有害事象の一つ。体幹上部に多く、中心に向かって広がり、そう痒を伴う', n: '皮膚および皮下組織障害の「膿疱性薬疹」も検討する' },
+  irr: { d: '薬理学的または生物学的な物質の注入に対する有害反応を特徴とする障害', n: '薬剤によるアレルギー反応なら、免疫系障害の「アレルギー反応」として報告することを検討する。両方は報告しない' },
+  htn: { d: '病的な血圧の上昇を特徴とする障害' },
+  pneu: { d: '肺実質に局所的またはびまん性に及ぶ炎症を特徴とする障害' },
+  lung: { d: '肺に及ぶ感染過程を特徴とする障害', n: 'より一般的に使われる用語として「肺感染」に代わった。誤嚥によるものなら、呼吸器、胸郭および縦隔障害の「誤嚥」として報告することを検討する' },
+  vte: { d: '遠くの部位から血流に乗って移動した血栓による血管の閉塞を特徴とする障害（例：深部静脈血栓症〔DVT〕、肺塞栓症〔PE〕）', n: '中枢神経系の事象は、神経系障害の「脳卒中」「一過性脳虚血発作」も検討する。動脈の血栓は血管障害の「動脈血栓塞栓症」、カテーテルに関連するものは傷害、中毒および処置合併症の「血管アクセス合併症」を使う' },
+  sep: { d: '感染に対する宿主反応の調節不全により、さまざまな程度の臓器障害を起こす病原微生物が血流中に存在することを特徴とする障害', n: '感染症および寄生虫症の「菌血症」（Grade 2）も検討する' },
+  tls: { d: '腫瘍細胞の自然な、または治療による崩壊から生じる代謝異常を特徴とする障害。臨床的 TLS（CTLS）は、臨床検査上の TLS（LTLS）の基準に加えて1つ以上の臨床症状を要する。LTLS は、化学療法開始の3日前から7日後までに次の検査異常が2つ以上あるもの：尿酸 ≥476 μmol/L または治療前から25%増加、K ≥6.0 mmol/L または25%増加、P ≥2.1 mmol/L（小児）・≥1.45 mmol/L（成人）または25%増加、Ca ≤1.75 mmol/L または25%減少' },
+  phos: { d: '血中のリン酸濃度の低下を示す検査結果を特徴とする障害' },
+  ua: { d: '尿酸濃度の上昇を示す検査結果を特徴とする障害' },
+};
+// MedDRA/J の器官別大分類（SOC）の日本語名
+const AE_SOC = { 'Investigations': '臨床検査', 'Blood and lymphatic system disorders': '血液およびリンパ系障害', 'Metabolism and nutrition disorders': '代謝および栄養障害',
+  'Gastrointestinal disorders': '胃腸障害', 'General disorders and administration site conditions': '一般・全身障害および投与部位の状態', 'Nervous system disorders': '神経系障害',
+  'Skin and subcutaneous tissue disorders': '皮膚および皮下組織障害', 'Respiratory, thoracic and mediastinal disorders': '呼吸器、胸郭および縦隔障害', 'Vascular disorders': '血管障害',
+  'Infections and infestations': '感染症および寄生虫症', 'Injury, poisoning and procedural complications': '傷害、中毒および処置合併症' };
+// Excel の「CTCAE v6.0 Change」（例：Clarification: Grade 1, 2, Navigational Note; Deletion Grade 3）を日本語の箇条にする
+function aeChg(t) {
+  if (!t || /^No Change$/i.test(t.trim())) return ['変更なし'];
+  const W = { Definition: '定義', 'Navigational Note': 'ナビゲーションノート', Term: '用語' }, V = { Addition: '追加', Clarification: '変更', Deletion: '削除' };
+  return t.split(';').map(x => x.trim()).filter(Boolean).map(x => {
+    const m = x.match(/^(Addition|Clarification|Deletion):?\s*(.*)$/i);
+    if (!m) return x;
+    const verb = V[m[1][0].toUpperCase() + m[1].slice(1).toLowerCase()];
+    const parts = m[2].split(',').map(y => y.trim()).filter(Boolean), grades = [], other = [];
+    parts.forEach(y => { const g = y.match(/^(?:Grade\s*)?(\d)$/i); if (g) grades.push(g[1]); else other.push(W[y] || y); });
+    const items = [...(grades.length ? ['Grade ' + grades.join('・')] : []), ...other];
+    if (verb === '追加' && other.includes('用語') && !grades.length && other.length === 1) return 'v6.0 で新しく設けられた用語';
+    return `${items.join('・')}を${verb}`;
+  });
+}
 /* ---------- CTCAE Grade ---------- */
 // 出典：NCI CTCAE v5.0（2017-11-27）と v6.0（2025-07-22 公開、2026-01-20 の Errata を反映）の Excel 版 Clean Copy。
 // 原文の「;」は「または」。いずれかの条件を満たす最も高い Grade をとる。
@@ -6359,14 +6479,14 @@ const AE_SYM = [
       j5: [null, null, 'ANC <1,000/mm³ で、1回でも 38.3℃ を超える体温、または 38℃ 以上が1時間を超えて持続', '生命を脅かす；緊急処置を要する', '死亡'] },
     { k: 'fever', n: '発熱',
       j5: ['38.0〜39.0℃', '>39.0〜40.0℃', '>40.0℃ が 24 時間以内', '>40.0℃ が 24 時間を超える', '死亡'],
-      note: 'v6.0 は注入に伴う反応も検討するよう注記を追加' },
+    },
     { k: 'fat', n: '疲労',
       j5: ['休息で軽快する疲労', '休息で軽快しない疲労；身の回り以外の日常生活動作の制限', '休息で軽快しない疲労で、身の回りの日常生活動作の制限', null, null],
-      d: ['', 'p', 'p', '', ''], note: 'v6.0 は「原因が分かったら最終診断を記録する」と注記を追加' },
+      d: ['', 'p', 'p', '', ''] },
     { k: 'sep', n: '敗血症',
       j5: [null, null, '血液培養陽性で徴候・症状を伴う；治療を要する', '生命を脅かす；緊急処置を要する', '死亡'],
       j6: [null, null, '静注による治療を要する', '生命を脅かす', '死亡'], d: ['', '', 'c', 'c', ''],
-      note: 'v6.0 は血液培養の陽性を条件にしていない。菌血症（Grade 2）も検討' },
+      note: 'v6.0 は血液培養の陽性を条件にしていない' },
     { k: 'lung', n: '肺感染', n6: '肺炎',
       j5: [null, '中等度の症状；内服治療を要する（例：抗菌薬・抗真菌薬・抗ウイルス薬）', '抗菌薬・抗真菌薬・抗ウイルス薬の静注を要する；侵襲的処置を要する', '生命を脅かす；緊急処置を要する', '死亡'],
       note: 'v6.0 では用語が「肺炎（Pneumonia）」に変わった（Grade の基準は同じ）' },
@@ -6383,11 +6503,11 @@ const AE_SYM = [
     { k: 'nau', n: '悪心',
       j5: ['摂食習慣に影響のない食欲低下', '顕著な体重減少・脱水・栄養失調を伴わない経口摂取量の減少', 'カロリーや水分の経口摂取が不十分；経管栄養・TPN・入院を要する', null, null],
       j6: ['摂食習慣に影響のない食欲低下', '顕著な体重減少・脱水・栄養失調を伴わない経口摂取量の減少；静注による治療を要する', 'カロリーや水分の経口摂取が不十分；経管栄養・TPN・入院を要する', null, null],
-      d: ['', 'c', '', '', ''], note: 'v6.0 は腸炎・胃炎・副腎不全・下垂体炎も検討するよう注記を追加' },
+      d: ['', 'c', '', '', ''] },
     { k: 'vom', n: '嘔吐',
       j5: ['治療を要さない', '外来での静脈内輸液；内科的治療を要する', '経管栄養・TPN・入院を要する', '生命を脅かす', '死亡'],
       j6: ['治療を要さない', '外来での静脈内輸液を開始；内科的治療を要する', '経管栄養・TPN を開始；入院を要する', '生命を脅かす', '死亡'],
-      d: ['', 'c', 'c', '', ''], note: 'v6.0 は腸炎・胃炎・副腎不全・下垂体炎も検討するよう注記を追加' },
+      d: ['', 'c', 'c', '', ''] },
     { k: 'dia', n: '下痢',
       j5: ['ベースラインと比べて <4 回/日の排便回数増加；人工肛門からの排泄量が軽度に増加',
         'ベースラインと比べて 4〜6 回/日の排便回数増加；人工肛門からの排泄量が中等度に増加；身の回り以外の日常生活動作の制限',
@@ -6397,7 +6517,7 @@ const AE_SYM = [
         'ベースラインと比べて 4〜6 回/日の排便回数増加；人工肛門からの排泄量が中等度に増加；身の回り以外の日常生活動作の制限；便の性状または回数の変化があり、かつ身の回り以外の日常生活動作の制限',
         'ベースラインと比べて 7 回以上/日の排便回数増加；入院を要する；人工肛門からの排泄量が高度に増加；静注による治療を要する；身の回りの日常生活動作の制限',
         '生命を脅かす；緊急処置を要する', '死亡'],
-      d: ['c', 'c', 'c', '', ''], note: 'v6.0 は大腸炎・腸炎も検討するよう注記を追加。v6.0 の Grade 2・3 には小児の記載も追加' },
+      d: ['c', 'c', 'c', '', ''], note: 'v6.0 の Grade 2・3 には小児の記載も追加' },
     { k: 'con', n: '便秘',
       j5: ['不定期または間欠的な症状；便軟化薬・緩下薬・食事の工夫・浣腸を不定期に使用', '緩下薬または浣腸の定期的な使用を要する持続的な症状；身の回り以外の日常生活動作の制限',
         '摘便を要する頑固な便秘；身の回りの日常生活動作の制限', '生命を脅かす；緊急処置を要する', '死亡'],
@@ -6424,12 +6544,12 @@ const AE_SYM = [
         '症状の有無を問わず、体表面積の 10〜30% を占める斑状疹・丘疹；身の回り以外の日常生活動作の制限；軽度の症状の有無を問わず、体表面積の >30% を占める皮疹',
         '中等度または高度の症状を伴い、体表面積の >30% を占める斑状疹・丘疹；身の回りの日常生活動作の制限', null, null],
       j6: ['症状がない', '軽度の症状', '体表面積の >50% を占める斑状疹・丘疹；中等度または高度の症状', '生命を脅かす；緊急処置を要する', '死亡'],
-      d: ['c', 'c', 'c', 'n', 'n'], note: 'v6.0 は Grade 1・2 を面積ではなく症状で判定し、Grade 3 の面積は >50%。膿疱性薬疹も検討するよう注記を追加' },
+      d: ['c', 'c', 'c', 'n', 'n'], note: 'v6.0 は Grade 1・2 を面積ではなく症状で判定し、Grade 3 の面積は >50%' },
     { k: 'irr', n: '注入に伴う反応',
       j5: ['軽度で一過性の反応；点滴の中断を要さない；治療を要さない',
         '治療または点滴の中断を要するが、症状に対する治療（例：抗ヒスタミン薬・NSAIDs・麻薬性鎮痛薬・静脈内輸液）に速やかに反応する；24 時間以内の予防的投薬を要する',
         '遷延する（例：症状に対する治療や短時間の点滴中断に速やかに反応しない）；いったん改善しても再発する；続発症のために入院を要する', '生命を脅かす；緊急処置を要する', '死亡'],
-      note: 'v6.0 は「薬剤によるアレルギー反応なら、免疫系障害のアレルギー反応として報告し、両方は報告しない」と注記を追加' },
+    },
   ]],
   ['循環・呼吸', [
     { k: 'htn', n: '高血圧',
@@ -6445,7 +6565,7 @@ const AE_SYM = [
     { k: 'vte', n: '血栓塞栓症', n6: '静脈血栓塞栓症',
       j5: ['内科的治療を要さない（例：表在性血栓症）', '内科的治療を要する', '緊急の内科的治療を要する（例：肺塞栓症、心腔内血栓）', '血行動態または神経学的に不安定で、生命を脅かす', '死亡'],
       j6: ['内科的治療を要さない（例：表在性血栓症）', '内科的治療を要する', '緊急の内科的治療を要する', '血行動態または神経学的に不安定で、生命を脅かす', '死亡'],
-      d: ['', '', 'c', '', ''], note: 'v6.0 では「静脈血栓塞栓症」になり、動脈は「動脈血栓塞栓症」、カテーテル関連は「血管アクセス合併症」で報告する。Grade 3 の例示（肺塞栓症など）は削除' },
+      d: ['', '', 'c', '', ''], note: 'v6.0 では「静脈血栓塞栓症」になった。Grade 3 の例示（肺塞栓症など）は削除' },
     { k: 'pneu', n: '肺臓炎',
       j5: ['症状がない；臨床所見または検査所見のみ；治療を要さない', '症状がある；内科的治療を要する；身の回り以外の日常生活動作の制限', '高度の症状；身の回りの日常生活動作の制限；酸素投与を要する',
         '生命を脅かす呼吸不全；緊急処置を要する（例：気管切開、挿管）', '死亡'],
@@ -6560,13 +6680,13 @@ function calcAE() {
   }
   renderAESym();
 }
-function aeRefTable(k, en) {
+function aeRefTable(k, en, open) {
   const o = AE_SYM_BY[k], E = AE_EN[k], j6 = o.j6 || o.j5, d = o.d || [], x = aeIn(k);
   const P = { v5: aeTpl(k, 'v5', x), v6: aeTpl(k, 'v6', x) };
   const text = (ver, i) => {                                       // [表示する文, 元の式（値を当てはめたときだけ）]
     const tp = P[ver] && P[ver].t, tr = (ver === 'v5' ? o.j5 : j6)[i];
     if (!tp || tp[i] === null || tp[i] === undefined) return [tp && tp[i] === null ? null : tr, ''];
-    const filled = aeFill(tp[i], x, false), sym = aeFill(tp[i], x, true);
+    const filled = aeFill(tp[i], x, false), sym = aeFill(tp[i], x, true).replace(/（原文は.*?つき）/, '');
     return [filled, filled !== sym ? sym : ''];
   };
   const cell = (ver, i, e, badge) => {
@@ -6587,7 +6707,19 @@ function aeRefTable(k, en) {
   if ((k === 'ast' || k === 'alt') && has(x.U) && has(x.B) && x.B > 5 * x.U)
     h += '<p class="ae-hint">治療前が基準上限の 5 倍を超える。v6.0 Grade 3 の「up to 5 x ULN」を治療前の上限と読むと、Grade 3 の条件に当てはまらない（要確認）</p>';
   if (o.note) h += `<p class="ae-hint">${esc(o.note)}</p>`;
+  h += aeMeta(k, en, open);
   return h;
+}
+function aeMeta(k, en, open) {
+  const M = AE_META_EN[k], J = AE_META_JA[k] || {};
+  if (!M) return '';
+  const soc = x => AE_SOC[x] || x, link = t => esc(t).replace(/\{\{(\w+)\|([^}]+)\}\}/g, (m, key, w) => AE_SYM_BY[key] ? `<button type="button" class="ae-go" data-go="${key}">${w}</button>` : w);
+  const sub = t => en && t ? `<small class="ae-en">${esc(t)}</small>` : '';
+  let b = `<dt>器官別大分類</dt><dd>${esc(soc(M.s6))}${M.s5 !== M.s6 ? `<small>v5.0 では ${esc(soc(M.s5))}</small>` : ''}${sub(M.s6)}</dd>`;
+  if (J.d) b += `<dt>定義（v6.0）</dt><dd>${esc(J.d)}${sub(M.d6)}</dd>`;
+  if (J.n) b += `<dt>ナビゲーションノート（v6.0）</dt><dd>${link(J.n)}${sub(M.n6)}</dd>`;
+  b += `<dt>v5.0 から v6.0 への変更点</dt><dd><ul>${aeChg(M.c6).map(t => `<li>${esc(t)}</li>`).join('')}</ul>${sub(M.c6)}</dd>`;
+  return `<details class="ae-meta"${open ? ' open' : ''}><summary>定義・ナビゲーションノート・変更点</summary><dl>${b}</dl></details>`;
 }
 
 function renderAESym() {
@@ -6601,8 +6733,8 @@ function renderAESym() {
   const hasB = [...rows].some(r => AE_ROWS.find(R => R[0] === r)[3].B);
   $('ae-basehint').textContent = hasB ? '治療前は治療開始前の直近の値。空欄なら治療前は正常として表示します。PT-INR の治療前は抗凝固療法中のときだけ使います。' : '';
   if (!k) { el.innerHTML = ''; return; }
-  el.innerHTML = g ? `<p class="ae-grp">${esc(g.n)}：${g.items.length} 項目（上から ${g.items.map(k => esc(AE_SYM_BY[k].n)).join('・')}）</p>` + g.items.map(k => aeRefTable(k, en)).join('')
-    : AE_SYM_BY[k] ? aeRefTable(k, en) : '';
+  el.innerHTML = g ? `<p class="ae-grp">${esc(g.n)}：${g.items.length} 項目（上から ${g.items.map(k => esc(AE_SYM_BY[k].n)).join('・')}）</p>` + g.items.map(k => aeRefTable(k, en, false)).join('')
+    : AE_SYM_BY[k] ? aeRefTable(k, en, true) : '';
 }
 
 // ツール内の「項目を探す」：まとめての組と全項目から、日本語・英語・略語で探す（srNorm で表記ゆれを吸収）
@@ -6623,6 +6755,7 @@ function aePick(v) {
   setTimeout(() => $('ae-ref').scrollIntoView({ behavior: 'smooth', block: 'start' }), 60);
 }
 $('ae-q').addEventListener('input', aeFind);
+$('ae-ref').addEventListener('click', e => { const b = e.target.closest('button[data-go]'); if (b) aePick(b.dataset.go); });
 $('ae-q').addEventListener('keydown', e => { if (e.key === 'Enter') { const b = $('ae-qres').querySelector('button'); if (b) { e.preventDefault(); aePick(b.dataset.v); } } });
 $('ae-qres').addEventListener('click', e => { const b = e.target.closest('button[data-v]'); if (b) aePick(b.dataset.v); });
 
@@ -6691,10 +6824,11 @@ $('fr-reset').addEventListener('click', () => {
 });
 // CTCAE：今の基準値の欄（表示中の行の下限・上限）を施設の既定にする
 $('ae-fropen').addEventListener('click', () => openFR(true));
-$('ae-frsave').addEventListener('click', () => {
-  const sex = sexOf('ae-sex');
+// 欄の今の値を施設の既定にする（性別で変わる欄は sexName のラジオで選んだ性別の分だけ）。JCCLS と同じ値は登録しない
+function frSaveFrom(els, sexName) {
+  const sex = sexOf(sexName);
   let n = 0, skip = 0;
-  $('ae-inrows').querySelectorAll('input:not([hidden])').forEach(el => {
+  els.forEach(el => {
     const sk = FR_SEXID[el.id], k = sk || FR_OF[el.id];
     if (!k) return;                                                // 治療前の欄は対象外
     const v = frClean(el.value);
@@ -6709,6 +6843,19 @@ $('ae-frsave').addEventListener('click', () => {
   });
   frSave(); frApply(); calcAll();
   toast(`施設の基準値に保存しました（${n} 項目${skip ? `。性別で変わる ${skip} 項目は性別を選んでから` : ''}）`);
+}
+$('ae-frsave').addEventListener('click', () => frSaveFrom([...$('ae-inrows').querySelectorAll('input:not([hidden])')], 'ae-sex'));
+// 基準値の欄があるほかのツール：最後の基準値の欄の後ろにボタンを置く
+document.querySelectorAll('main > .card').forEach(card => {
+  if (card.id === 'ae') return;
+  const els = [...card.querySelectorAll('input')].filter(el => FR_OF[el.id] || FR_SEXID[el.id]);
+  if (!els.length) return;
+  const names = [...new Set(els.map(el => FR_BY[FR_OF[el.id] || FR_SEXID[el.id]][1].replace(/（.*）/, '')))].join('・');
+  const sexName = (card.querySelector('input[type="radio"][data-sync="sex"]') || {}).name;
+  const after = els.at(-1).closest('.grid') || els.at(-1).closest('label');
+  after.insertAdjacentHTML('afterend', `<div class="ae-frbtns fr-save"><button type="button" data-frsave="${card.id}">${names} の基準値を施設の既定にする</button><button type="button" data-fropen="1">施設の基準値を開く</button></div>`);
+  after.nextElementSibling.querySelector('[data-frsave]').addEventListener('click', () => frSaveFrom(els, sexName));
+  after.nextElementSibling.querySelector('[data-fropen]').addEventListener('click', () => openFR(true));
 });
 frApply();
 
