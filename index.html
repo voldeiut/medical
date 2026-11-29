@@ -63,7 +63,6 @@
   body.sorting #sortbtn svg { display: none; }
   body.sorting #sortbtn .s-done { display: inline; }
   body.sorting #fbbtn { display: none; }
-  #fbbtn { font-size: 12px; padding: 8px 9px; }   /* iPhone の幅（375〜390px）でも丸アイコン2つと同じ行に収まるように */
   /* 要望・報告 */
   .fb-lead { font-size: 12px; color: var(--sub); margin: 6px 0 10px; line-height: 1.6; }
   .fb-kinds { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin: 4px 0 12px; }
@@ -353,7 +352,7 @@
   .help .warn { background: #FFF1EE; }
 
   /* アイコン表示（タイル） */
-  .hrow2 { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; justify-content: flex-end; }   /* 2行に収める（375px 以上）。それより狭い端末だけ「要望・報告」が下に回る */
+  .hrow2 { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; justify-content: flex-end; }   /* 丸アイコン3つ（表示切替・並べ替え・要望）。ヘッダー右側を2行に収める */
   #viewbtn .v-list { display: none; }
   body.tiles #viewbtn .v-grid { display: none; }
   body.tiles #viewbtn .v-list { display: block; }
@@ -389,7 +388,7 @@
 <body>
 <header>
   <div class="hrow">
-    <h1>Medi<span>Cal</span><em>for Hematologist</em><small id="build">ver 2.02<br>最終更新 2026-11-29 15:23</small></h1>
+    <h1>Medi<span>Cal</span><em>for Hematologist</em><small id="build">ver 2.03<br>最終更新 2026-11-29 15:55</small></h1>
     <div class="hright">
       <div class="icons">
         <button class="icbtn" id="casebtn" type="button" aria-label="症例リスト">
@@ -431,7 +430,10 @@
             <path d="M16 5v14m0 0-3.4-3.4M16 19l3.4-3.4" fill="none" stroke="#D17A96" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
           <span class="s-done">完了</span>
         </button>
-        <button class="hbtn" id="fbbtn" type="button">要望・報告</button>
+        <button class="icbtn" id="fbbtn" type="button" aria-label="要望">
+          <svg viewBox="0 0 24 24"><path d="M6.5 4h11A3.5 3.5 0 0 1 21 7.5v6.5a3.5 3.5 0 0 1-3.5 3.5H11l-4.2 3.3c-.4.3-.8 0-.8-.4v-2.9h.5A3.5 3.5 0 0 1 3 14V7.5A3.5 3.5 0 0 1 6.5 4z" fill="#FFEBD6" stroke="#E09A57" stroke-width="1.6" stroke-linejoin="round"/>
+            <g fill="#E09A57"><circle cx="8" cy="10.8" r="1.2"/><circle cx="12" cy="10.8" r="1.2"/><circle cx="16" cy="10.8" r="1.2"/></g></svg>
+        </button>
       </div>
     </div>
   </div>
@@ -2430,7 +2432,7 @@
 
     <h4>要望・報告</h4>
     <ul>
-      <li>右上の「要望・報告」から、不具合の報告・計算や記載の間違いの指摘・機能の変更や追加の要望を送れます。種類と対象のツールを選び、内容を書いて「送信」を押します（ツールを開いた状態で押すと、そのツールが選ばれています）。</li>
+      <li>右上の吹き出しのアイコン（要望）から、不具合の報告・計算や記載の間違いの指摘・機能の変更や追加の要望を送れます。種類と対象のツールを選び、内容を書いて「送信」を押します（ツールを開いた状態で押すと、そのツールが選ばれています）。</li>
       <li>送られるのは、選んだ種類・ツール・内容と、アプリの版・端末の種類だけです。入力中の値や症例は送られません。患者さんを特定できる情報は書かないでください。</li>
       <li>圏外などで送れなかったときは、内容がこの端末に残るので、あとでもう一度「送信」を押してください。</li>
     </ul>
