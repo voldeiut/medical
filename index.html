@@ -53,7 +53,26 @@
   .hrow h1 { flex: 1; }
   .hbtn { all: unset; font-size: 13px; color: var(--ink); background: #fff; border-radius: 999px; padding: 7px 14px;
           box-shadow: 0 1px 6px rgba(120, 100, 140, .12); cursor: pointer; white-space: nowrap; }
-  body.sorting .hbtn { background: var(--ink); color: #fff; }
+  body.sorting #sortbtn { background: var(--ink); color: #fff; }
+  body.sorting #fbbtn { display: none; }
+  /* 要望・報告 */
+  .fb-lead { font-size: 12px; color: var(--sub); margin: 6px 0 10px; line-height: 1.6; }
+  .fb-kinds { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin: 4px 0 12px; }
+  .fb-kinds button { all: unset; text-align: center; font-size: 13px; padding: 9px 4px; border-radius: 12px; background: #F4F0F6; color: var(--ink); cursor: pointer; }
+  .fb-kinds button.on { background: var(--mm-d); color: #fff; font-weight: 600; }
+  .fb label.f { margin-bottom: 10px; }
+  .fb textarea { margin-top: 3px; font: inherit; font-size: 16px; line-height: 1.5; padding: 9px 10px; border-radius: 12px; border: 1.5px solid var(--line);
+                 background: #FCFBFD; color: var(--ink); width: 100%; display: block; min-height: 150px; resize: vertical; -webkit-appearance: none; appearance: none; }
+  .fb textarea:focus { outline: none; border-color: var(--acc); background: #fff; }
+  .fb-note { font-size: 11px; color: var(--sub); margin: 0 0 12px; line-height: 1.55; }
+  .fb-note b { color: #C0473B; font-weight: 600; }
+  .fb-hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+  .fb-send { all: unset; box-sizing: border-box; display: block; width: 100%; text-align: center; padding: 13px 0; border-radius: 14px; font-size: 16px; font-weight: 600; background: var(--mm-d); color: #fff; cursor: pointer; }
+  .fb-send[disabled] { opacity: .45; cursor: default; }
+  .fb-msg { font-size: 13px; margin: 10px 0 0; line-height: 1.55; min-height: 0; }
+  .fb-msg:empty { display: none; }
+  .fb-msg.ok { color: #3F8A6A; }
+  .fb-msg.ng { color: #C0473B; }
   #sortreset { display: none; margin: 4px 20px 0; }
   body.sorting #sortreset { display: inline-block; }
   .card { position: relative; }
@@ -257,7 +276,7 @@
   .toast.show { opacity: .94; }
 
   .hrow { align-items: flex-start; }
-  .hright { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
+  .hright { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; min-width: 0; }   /* 幅が足りないときは縮んで、下の行（.hrow2）を折り返す */
   .icons { display: flex; gap: 8px; }
 
   /* 日数確認 */
@@ -305,7 +324,7 @@
   .help .warn { background: #FFF1EE; }
 
   /* アイコン表示（タイル） */
-  .hrow2 { display: flex; gap: 8px; align-items: center; }
+  .hrow2 { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; justify-content: flex-end; }   /* iPhone の幅では「要望・報告」が並べ替えの下に回る */
   #viewbtn .v-list { display: none; }
   body.tiles #viewbtn .v-grid { display: none; }
   body.tiles #viewbtn .v-list { display: block; }
@@ -341,7 +360,7 @@
 <body>
 <header>
   <div class="hrow">
-    <h1>Medi<span>Cal</span><em>for Hematologist</em><small id="build">ver 1.39<br>最終更新 2026-11-29 12:29</small></h1>
+    <h1>Medi<span>Cal</span><em>for Hematologist</em><small id="build">ver 1.40<br>最終更新 2026-11-29 12:57</small></h1>
     <div class="hright">
       <div class="icons">
         <button class="icbtn" id="casebtn" type="button" aria-label="症例リスト">
@@ -379,6 +398,7 @@
             <rect x="3" y="15.9" width="18" height="4.6" rx="1.6" fill="#DDF3EA" stroke="#5FA889" stroke-width="1.3"/></svg>
         </button>
         <button class="hbtn" id="sortbtn" type="button">並べ替え</button>
+        <button class="hbtn" id="fbbtn" type="button">要望・報告</button>
       </div>
     </div>
   </div>
@@ -1832,6 +1852,26 @@
   </div>
 </div>
 
+<div class="calc" id="fb" hidden>
+  <div class="calc-panel tall fb">
+    <div class="calc-top"><span>要望・報告</span><button type="button" id="fb-close">閉じる</button></div>
+    <p class="fb-lead">不具合の報告、計算・基準・記載の間違いの指摘、機能の変更や追加の要望を送れます。届いた内容は開発者が確認し、明らかな不具合は修正します。</p>
+    <div class="f" style="font-size:12px;color:var(--sub)">種類</div>
+    <div class="fb-kinds" id="fb-kinds">
+      <button type="button" data-k="bug">不具合</button>
+      <button type="button" data-k="error">内容の間違い</button>
+      <button type="button" data-k="request">機能の変更・追加</button>
+      <button type="button" data-k="other">その他</button>
+    </div>
+    <label class="f">対象のツール<select id="fb-tool"></select></label>
+    <label class="f">内容<textarea id="fb-text" maxlength="4000" placeholder="例：〇〇に体重を入れても結果が出ない／〇〇の用量が電子添文と違う（電子添文 2025年5月版の表3）／〇〇のツールがほしい"></textarea></label>
+    <input type="text" id="fb-hp" class="fb-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <p class="fb-note"><b>患者さんを特定できる情報（氏名・ID・生年月日など）は書かないでください。</b>送られるのは、この画面で選んだ種類・ツールと内容、アプリの版、端末の種類（iOS・ブラウザの版）だけです。入力中の計算の値や保存した症例は送られません。書きかけの内容はこの端末に残ります。</p>
+    <button type="button" class="fb-send" id="fb-send">送信</button>
+    <p class="fb-msg" id="fb-msg"></p>
+  </div>
+</div>
+
 <div class="calc" id="help" hidden>
   <div class="calc-panel tall help">
     <div class="calc-top"><span>使い方</span><button type="button" id="help-close">閉じる</button></div>
@@ -1885,6 +1925,13 @@
     <h4>並べ替え</h4>
     <ul>
       <li>ツール（アイコン）を長押しすると持ち上がるので、そのままドラッグして好きな位置で離します。「並べ替え」を押すとアイコンが揺れ、短い長押しで動かせます（リスト表示では ▲▼ でも移動可）。順番はこの端末に保存されます。「完了」で終了、「初期の並び順に戻す」で元に戻ります。</li>
+    </ul>
+
+    <h4>要望・報告</h4>
+    <ul>
+      <li>右上の「要望・報告」から、不具合の報告・計算や記載の間違いの指摘・機能の変更や追加の要望を送れます。種類と対象のツールを選び、内容を書いて「送信」を押します（ツールを開いた状態で押すと、そのツールが選ばれています）。</li>
+      <li>送られるのは、選んだ種類・ツール・内容と、アプリの版・端末の種類だけです。入力中の値や症例は送られません。患者さんを特定できる情報は書かないでください。</li>
+      <li>圏外などで送れなかったときは、内容がこの端末に残るので、あとでもう一度「送信」を押してください。</li>
     </ul>
 
     <h4>ツールごとのポイント</h4>
@@ -5050,6 +5097,65 @@ dtChips();
 $('datebtn').addEventListener('click', () => openDates(true));
 $('dates-close').addEventListener('click', () => openDates(false));
 $('dates').addEventListener('click', e => { if (e.target.id === 'dates') openDates(false); });
+
+/* ---------- 要望・報告（送信先は本人の Google Apps Script。tools/medical-feedback/README.md） ---------- */
+// アプリで唯一、外部に送る機能。送るのはフォームに書いた内容・種類・対象ツール・版・端末の種類だけ（入力値・症例は送らない）
+const FB_URL = 'https://script.google.com/macros/s/AKfycbx4E-rQg4VpDZHY4_clBzoMzNeyFZyYB-bWIMlDe-1wE-mr73c5mWTEgtnhNO2XBLuu/exec';
+const FB_KEY = 'medical-feedback-draft';
+const fbKinds = [...document.querySelectorAll('#fb-kinds button')];
+const fbKind = () => (fbKinds.find(b => b.classList.contains('on')) || {}).dataset?.k || '';
+const fbSave = () => { try { localStorage.setItem(FB_KEY, JSON.stringify({ kind: fbKind(), tool: $('fb-tool').value, text: $('fb-text').value })); } catch (e) {} };
+const fbMsg = (txt, cls) => { const m = $('fb-msg'); m.textContent = txt; m.className = 'fb-msg' + (cls ? ' ' + cls : ''); };
+const fbSetKind = k => fbKinds.forEach(b => b.classList.toggle('on', b.dataset.k === k));
+const fbUid = () => (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 10));
+function fbTools() {
+  const opts = [['', '全体・特定のツールではない'], ...[...document.querySelectorAll('main > .card')].map(c => [c.id, (c.querySelector('.ttl b') || {}).textContent || c.id])];
+  $('fb-tool').innerHTML = opts.map(([v, t]) => `<option value="${v}">${esc(t.replace(/​/g, ''))}</option>`).join('');
+}
+function openFb(on) {
+  $('fb').hidden = !on;
+  if (!on) return;
+  fbTools(); fbMsg('');
+  let d = null; try { d = JSON.parse(localStorage.getItem(FB_KEY) || 'null'); } catch (e) {}
+  const cur = document.querySelector('main > .card.focused') || document.querySelector('main > .card.open');
+  fbSetKind(d ? d.kind : '');
+  $('fb-text').value = d ? d.text : '';
+  $('fb-tool').value = cur ? cur.id : (d ? d.tool : '');
+  if ($('fb-tool').selectedIndex < 0) $('fb-tool').value = '';
+  $('fb').querySelector('.calc-panel').scrollTop = 0;
+}
+async function sendFb() {
+  const text = $('fb-text').value.trim();
+  if (!text) { fbMsg('内容を書いてください', 'ng'); return; }
+  if (!FB_URL) { fbMsg('送信先が未設定です（開発中）。内容はこの端末に残してあります。', 'ng'); return; }
+  const btn = $('fb-send'); btn.disabled = true; btn.textContent = '送信中…'; fbMsg('');
+  fbSave();
+  const body = {
+    id: fbUid(), kind: fbKind(), tool: $('fb-tool').value, toolName: $('fb-tool').selectedOptions[0]?.textContent || '', text,
+    ver: ($('build').textContent.match(/ver\s*[\d.]+/) || [''])[0], ua: navigator.userAgent, standalone: !!(navigator.standalone || matchMedia('(display-mode: standalone)').matches),
+    hp: $('fb-hp').value
+  };
+  const ac = new AbortController(), tm = setTimeout(() => ac.abort(), 20000);
+  try {
+    const res = await fetch(FB_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body), signal: ac.signal });
+    const r = await res.json();
+    if (!r.ok) throw new Error(r.error || 'ng');
+    try { localStorage.removeItem(FB_KEY); } catch (e) {}
+    $('fb-text').value = ''; fbSetKind('');
+    fbMsg('送信しました。ありがとうございます。内容を確認して対応します。', 'ok');
+    toast('送信しました');
+  } catch (e) {
+    fbMsg(e.message === 'busy' ? '送信が混み合っています。しばらくしてからもう一度送ってください（内容はこの端末に残してあります）。'
+      : '送信できませんでした（圏外など）。内容はこの端末に残してあるので、あとでもう一度「送信」を押してください。', 'ng');
+  } finally { clearTimeout(tm); btn.disabled = false; btn.textContent = '送信'; }
+}
+fbKinds.forEach(b => b.addEventListener('click', () => { fbSetKind(b.classList.contains('on') ? '' : b.dataset.k); fbSave(); }));
+$('fb-text').addEventListener('input', fbSave);
+$('fb-tool').addEventListener('change', fbSave);
+$('fb-send').addEventListener('click', sendFb);
+$('fbbtn').addEventListener('click', () => openFb(true));
+$('fb-close').addEventListener('click', () => openFb(false));
+$('fb').addEventListener('click', e => { if (e.target.id === 'fb') openFb(false); });
 
 /* ---------- 使い方 ---------- */
 const openHelp = on => { $('help').hidden = !on; if (on) $('help').querySelector('.calc-panel').scrollTop = 0; };
