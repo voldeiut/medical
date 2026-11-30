@@ -479,7 +479,7 @@
 <body>
 <header>
   <div class="hrow">
-    <h1>Medi<span>Cal</span><em>for Hematologist</em><small id="build">ver 2.09<br>最終更新 2026-11-30 09:24</small></h1>
+    <h1>Medi<span>Cal</span><em>for Hematologist</em><small id="build">ver 2.10<br>最終更新 2026-11-30 11:36</small></h1>
     <div class="hright">
       <div class="icons">
         <button class="icbtn" id="casebtn" type="button" aria-label="症例リスト">
@@ -2419,12 +2419,13 @@
   <div class="body">
     <div class="resets"><span class="rl">入力値をクリア</span><button class="reset" type="button">このツールだけ</button><button class="reset all" type="button">症例全体</button></div>
     <div class="grid">
-      <label class="f full">項目を探す<input type="search" id="ae-q" data-nosave="1" placeholder="全項目から探す（例：好中球・低K・しびれ）" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="search"></label>
+      <label class="f full">項目を探す<input type="search" id="ae-q" data-nosave="1" placeholder="全項目から探す（例：好中球・しびれ）" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="search"></label>
     </div>
     <div id="ae-qres"></div>
     <div class="grid">
       <label class="f full">項目<select id="ae-sym"><option value="">選んでください</option></select></label><input type="hidden" id="ae-symv">
     </div>
+    <p class="ae-hint">ここでは代表的な項目だけを選べます。そのほかの項目（CTCAE の全 879 項目）は、上の「項目を探す」で探せます。</p>
     <div class="checks sub">
       <label class="chk"><input type="checkbox" id="ae-en"><span>原文（英語）も表示</span></label>
     </div>
