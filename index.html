@@ -266,6 +266,7 @@
   .ae-meta dd { margin: 2px 0 0; padding: 6px 9px; border-radius: 9px; background: #F6F4F7; }
   .ae-meta dd small { display: block; color: var(--sub); font-size: 11px; margin-top: 2px; }
   .ae-meta ul { margin: 0; padding-left: 1.1em; }
+  .ae-rel { display: block; margin-top: 4px; font-size: 12px; }
   .ae-go { border: 0; background: none; padding: 0; font: inherit; color: var(--acc); text-decoration: underline; }
   .fr-save { margin: 6px 0 2px; }
   .ae-frbtns { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 2px; }
@@ -478,7 +479,7 @@
 <body>
 <header>
   <div class="hrow">
-    <h1>Medi<span>Cal</span><em>for Hematologist</em><small id="build">ver 2.08<br>最終更新 2026-11-30 08:42</small></h1>
+    <h1>Medi<span>Cal</span><em>for Hematologist</em><small id="build">ver 2.09<br>最終更新 2026-11-30 09:24</small></h1>
     <div class="hright">
       <div class="icons">
         <button class="icbtn" id="casebtn" type="button" aria-label="症例リスト">
@@ -2418,11 +2419,11 @@
   <div class="body">
     <div class="resets"><span class="rl">入力値をクリア</span><button class="reset" type="button">このツールだけ</button><button class="reset all" type="button">症例全体</button></div>
     <div class="grid">
-      <label class="f full">項目を探す<input type="search" id="ae-q" data-nosave="1" placeholder="例：好中球・肝・GOT・低K・しびれ" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="search"></label>
+      <label class="f full">項目を探す<input type="search" id="ae-q" data-nosave="1" placeholder="全項目から探す（例：好中球・低K・しびれ）" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="search"></label>
     </div>
     <div id="ae-qres"></div>
     <div class="grid">
-      <label class="f full">項目<select id="ae-sym"><option value="">選んでください</option></select></label>
+      <label class="f full">項目<select id="ae-sym"><option value="">選んでください</option></select></label><input type="hidden" id="ae-symv">
     </div>
     <div class="checks sub">
       <label class="chk"><input type="checkbox" id="ae-en"><span>原文（英語）も表示</span></label>
@@ -2442,7 +2443,7 @@
       <div class="ae-frbtns"><button type="button" id="ae-frsave">この基準値を施設の既定にする</button><button type="button" id="ae-fropen">施設の基準値を開く</button></div>
     </div>
     <div id="ae-ref"></div>
-    <p class="note">NCI CTCAE v5.0（2017年11月27日）と v6.0（2025年7月22日公開、2026年1月20日の正誤表を反映）の Excel 版（Clean Copy）から転記した。日本語は本アプリでの訳で、正式な日本語訳ではない。迷うときは「原文（英語）も表示」で原文を確認する。<br>
+    <p class="note">NCI CTCAE v5.0（2017年11月27日）と v6.0（2025年7月22日公開、2026年1月20日の正誤表を反映）の Excel 版（Clean Copy）から転記した（全 879 項目。選択欄には頻用項目だけを置き、ほかは「項目を探す」から）。日本語は NCI の原文から本アプリで訳したもので、JCOG 版（有害事象共通用語規準 日本語訳 JCOG 版）の訳ではない。解釈に迷う点は JCOG 版の扱いに準じた。迷うときは「原文（英語）も表示」で原文を確認する。<br>
       表の数字は、上の欄の基準値・治療前の値を当てはめたもの（各欄の下の小さい字が元の式）。空欄の値は「ULN」「LLN」「治療前」のまま表示する。「&gt;a〜b」は a を超え b 以下、「&lt;a〜b」は a 未満 b 以上。原文の「;」は「または」で、いずれかを満たす最も高い Grade をとる。<br>
       治療前の値で基準が変わる項目：AST・ALT・ビリルビン・ALP・GGT は治療前が基準上限を超えるとき治療前の倍率で（v5.0 の「baseline was abnormal」も基準上限超として扱う）、Cr は v5.0 では常に、v6.0 では治療前が基準下限未満のときだけ治療前の倍率も使う。フィブリノゲンは治療前が基準下限未満なら治療前からの減少率で示す。<br>
       主な変更点（v6.0）：好中球数減少は区切りがずれ、同じ値で Grade が1段低くなる（1,000〜1,500 未満が Grade 1、100 未満が Grade 4）。血小板数減少は「血小板減少症」になり、Grade 3 は 1万〜5万未満・輸血の適応、Grade 4 は 1万未満。リンパ球数減少は「リンパ球減少症」になり Grade 1 のみ。AST・ALT・ビリルビン・GGT は治療前が基準上限を超える場合の倍率が変わり、ALP は Grade 1 のみ。<br>
@@ -2616,7 +2617,7 @@
 
     <h4>ツールごとのポイント</h4>
     <ul>
-      <li><b>CTCAE Grade</b> 項目を選ぶと v5.0 と v6.0 の Grade の基準表を並べて表示し、v6.0 で変わった欄に印をつけます。「まとめて見る」の血球減少・肝障害・腎障害・電解質異常・凝固異常を選ぶと、関係する項目の表を続けて出します。項目が多いので、上の「項目を探す」に日本語・英語・略語（ANC・GOT・γ-GTP・しびれ など）を入れると候補が出ます。検査値の項目では表の上に「基準値・治療前の値」の欄が出ます。施設の基準値と治療前の値を入れると、表の ULN・LLN・治療前の倍率が実際の数値になるので、手元の検査結果と見比べてください（基準値は JCCLS 共用基準範囲が初期値。肝機能・Cr・フィブリノゲンは治療前の値で使う基準が変わり、どちらで表示しているかを表の上に書きます）。</li>
+      <li><b>CTCAE Grade</b> 項目を選ぶと v5.0 と v6.0 の Grade の基準表を並べて表示し、v6.0 で変わった欄に印をつけます。「まとめて見る」の血球減少・肝障害・腎障害・電解質異常・凝固異常を選ぶと、関係する項目の表を続けて出します。項目の選択欄には血液内科でよく使う項目だけを置いています。CTCAE の全項目（v5.0・v6.0 の 879 項目）は、上の「項目を探す」に日本語・英語・略語（ANC・GOT・γ-GTP・しびれ・低K など）を入れると候補が出ます（日本語は NCI の原文から本アプリで訳したもので、JCOG 版の訳ではありません）。検査値の項目では表の上に「基準値・治療前の値」の欄が出ます。施設の基準値と治療前の値を入れると、表の ULN・LLN・治療前の倍率が実際の数値になるので、手元の検査結果と見比べてください（基準値は JCCLS 共用基準範囲が初期値。肝機能・Cr・フィブリノゲンは治療前の値で使う基準が変わり、どちらで表示しているかを表の上に書きます）。</li>
       <li><b>HCT-CI</b> 移植前の基準日までの併存症・検査値を入力します。DLco は Hb 補正後の値を優先します。肺機能検査の未入力で点数が確定しないときは範囲を表示します。検査が実施できない場合は該当欄をチェックしてください。</li>
       <li><b>CHLリスク分類</b> I〜II 期は各分類の領域数と、胸郭の最大内径・第5・6胸椎の高さの内径を分けて入力します。III〜IV 期と GHSG で進行期に該当する IIB 期は IPS を表示します。</li>
       <li><b>ATL病型分類</b> 血算・LDH・補正Ca と、ATL 病変の部位・組織で確認した部位を入力します。フローチャートで病型を判定し、該当する予後指標を表示します。組織で確認していない病変で判定したときは「組織未確認」と出るので、生検で確認してください。</li>
@@ -6449,7 +6450,6 @@ const AE_TPL = {
     ? ['治療前から <25% の減少（>{B*0.75}〜<{B} mg/dL）', '25〜<50% の減少（>{B*0.5}〜{B*0.75} mg/dL）', '50〜<75% の減少（>{B*0.25}〜{B*0.5} mg/dL）', '75% 以上の減少（{B*0.25} mg/dL 以下）；絶対値 <50 mg/dL', null]
     : ['<{L}〜{L*0.75} mg/dL', '<{L*0.75}〜{L*0.5} mg/dL', '<{L*0.5}〜{L*0.25} mg/dL', '<{L*0.25} mg/dL；絶対値 <50 mg/dL', null] },
 };
-AE_TPL.ast.liver.a6[2] += '（原文は「up to 5 x ULN」つき）';
 AE_TPL.alt = AE_TPL.ast;
 // 項目キーの入力値 { L, U, B }
 function aeIn(k) {
@@ -6599,8 +6599,8 @@ const AE_LABREF = [
   ['肝', [
     { k: 'ast', n: 'AST 増加',
       j5: ['治療前が正常：>ULN〜3.0×ULN／治療前が異常：治療前の 1.5〜3.0 倍', '>3.0〜5.0×ULN／治療前の >3.0〜5.0 倍', '>5.0〜20.0×ULN／治療前の >5.0〜20.0 倍', '>20.0×ULN／治療前の >20.0 倍', null],
-      j6: ['治療前が正常か低値：>ULN〜3.0×ULN／治療前が >ULN：治療前の 1.0〜1.5 倍', '>3.0〜5.0×ULN／治療前の >1.5〜2.0 倍', '>5.0〜20.0×ULN／治療前の >2.0〜4.0 倍（原文は「up to 5 x ULN」つき）', '>20.0×ULN／治療前の >4.0 倍', null],
-      d: ['c', 'c', 'c', 'c', ''], note: '基準上限と治療前を入れると、使う系統（基準上限の倍率か治療前の倍率か）を選んで数値で表示する。v6.0 は治療前が基準上限を超えるときの倍率が小さくなった' },
+      j6: ['治療前が正常か低値：>ULN〜3.0×ULN／治療前が >ULN：治療前の 1.0〜1.5 倍', '>3.0〜5.0×ULN／治療前の >1.5〜2.0 倍', '>5.0〜20.0×ULN／治療前の >2.0〜4.0 倍', '>20.0×ULN／治療前の >4.0 倍', null],
+      d: ['c', 'c', 'c', 'c', ''], note: '基準上限と治療前を入れると、使う系統（基準上限の倍率か治療前の倍率か）を選んで数値で表示する。v6.0 は治療前が基準上限を超えるときの倍率が小さくなった。v6.0 Grade 3 の原文にある「up to 5 x ULN」は、論理的に矛盾するため JCOG 版に準じて表に入れていない' },
     { k: 'alt', n: 'ALT 増加', same: 'ast' },
     { k: 'bil', n: '血中ビリルビン増加',
       j5: ['治療前が正常：>ULN〜1.5×ULN／治療前が異常：治療前の >1.0〜1.5 倍', '>1.5〜3.0×ULN／治療前の >1.5〜3.0 倍', '>3.0〜10.0×ULN／治療前の >3.0〜10.0 倍', '>10.0×ULN／治療前の >10.0 倍', null],
@@ -6653,7 +6653,7 @@ const AE_SETS = [
   { k: 'cyt', n: '血球減少', items: ['wbc', 'neu', 'lym', 'hb', 'plt', 'fn'], kw: '骨髄抑制 汎血球減少 血液毒性 CBC' },
   { k: 'liv', n: '肝障害', items: ['ast', 'alt', 'bil', 'alp', 'ggt'], kw: '肝機能障害 肝毒性 トランスアミナーゼ LFT' },
   { k: 'ren', n: '腎障害', items: ['cr', 'ua', 'tls'], kw: '腎機能障害 腎毒性 AKI' },
-  { k: 'ele', n: '電解質異常', items: ['nah', 'nal', 'kh', 'kl', 'cah', 'cal', 'mgl', 'phos'], kw: 'ナトリウム カリウム カルシウム マグネシウム リン' },
+  { k: 'ele', n: '電解質異常', items: ['nah', 'nal', 'kh', 'kl', 'cah', 'cal', 'mgl', 'phos'], kw: 'ナトリウム カリウム カルシウム マグネシウム リン', nolist: true },
   { k: 'coa', n: '凝固異常', items: ['inr', 'aptt', 'fib', 'plt'], kw: 'DIC 出血 凝固' },
 ];
 // 項目を探すときの言い換え・略語（項目名・英語名にない語）
@@ -6666,10 +6666,26 @@ const AE_ALIAS = { wbc: 'WBC 白血球', neu: 'ANC 好中球減少 neutropenia',
   rash: '発疹 皮疹 薬疹', irr: 'インフュージョンリアクション IRR 輸注反応', htn: '血圧', vte: 'DVT PE 深部静脈血栓 肺塞栓', pneu: '間質性肺炎 ILD' };
 const AE_SYM_BY = Object.fromEntries([...AE_LABREF, ...AE_SYM].flatMap(([, items]) => items.map(o => [o.k, o])));
 // 項目の選択欄：まとめて → 検査値 → 症状
+// 選択欄に入れる頻用項目（血液内科の診療を想定。電解質・代謝などそれ以外はツール内の検索で全項目から探す）。'c:' は全項目データ（ctcae.json）の MedDRA コード
+const AE_EXT = { 'c:10019491': '溶血', 'c:10043645': '血栓性微小血管症', 'c:10069339': '急性腎障害', 'c:10003999': '菌血症', 'c:10046300': '上気道感染症',
+  'c:10007810': 'カテーテル関連感染症', 'c:10058666': 'サイトメガロウイルス感染の再活性化', 'c:10058827': 'B型肝炎再活性化', 'c:10052015': 'サイトカイン放出症候群',
+  'c:10083347': '免疫エフェクター細胞関連神経毒性症候群', 'c:10018651': '移植片対宿主病', 'c:10081409': '二次性血球貪食性リンパ組織球症', 'c:10014625': '脳症',
+  'c:10001718': 'アレルギー反応', 'c:10021097': '低血圧', 'c:10003658': '心房細動', 'c:10014383': '心電図補正QT間隔延長', 'c:10019279': '心不全' };
+const AE_FREQ = [
+  ['血球・凝固', ['wbc', 'neu', 'lym', 'hb', 'plt', 'c:10019491', 'c:10043645', 'inr', 'aptt', 'fib']],
+  ['肝・腎', ['ast', 'alt', 'bil', 'alp', 'ggt', 'cr', 'c:10069339', 'tls']],
+  ['感染・全身', ['fn', 'fever', 'fat', 'sep', 'c:10003999', 'lung', 'c:10046300', 'c:10007810', 'c:10058666', 'c:10058827']],
+  ['細胞療法・移植', ['c:10052015', 'c:10083347', 'c:10018651', 'c:10081409']],
+  ['消化器', ['nau', 'vom', 'dia', 'con', 'muc', 'ano']],
+  ['神経', ['psn', 'pmn', 'c:10014625']],
+  ['皮膚・注入・アレルギー', ['rash', 'irr', 'c:10001718']],
+  ['循環・呼吸', ['htn', 'c:10021097', 'vte', 'c:10003658', 'c:10014383', 'c:10019279', 'pneu']],
+];
+const aeOptName = k => k.startsWith('c:') ? AE_EXT[k] : AE_SYM_BY[k].n + (AE_SYM_BY[k].n6 ? `（v6.0：${AE_SYM_BY[k].n6}）` : '');
 $('ae-sym').insertAdjacentHTML('beforeend',
-  `<optgroup label="まとめて見る">${AE_SETS.map(g => `<option value="g:${g.k}">${g.n}（まとめて）</option>`).join('')}</optgroup>`
-  + [...AE_LABREF.map(([g, items]) => [`検査値：${g}`, items]), ...AE_SYM].map(([g, items]) =>
-    `<optgroup label="${g}">${items.map(o => `<option value="${o.k}">${o.n}${o.n6 ? `（v6.0：${o.n6}）` : ''}</option>`).join('')}</optgroup>`).join(''));
+  `<optgroup label="まとめて見る">${AE_SETS.filter(g => !g.nolist).map(g => `<option value="g:${g.k}">${g.n}（まとめて）</option>`).join('')}</optgroup>`
+  + AE_FREQ.map(([g, keys]) => `<optgroup label="${g}">${keys.map(k => `<option value="${k}">${aeOptName(k)}</option>`).join('')}</optgroup>`).join('')
+  + '<optgroup label="検索から選んだ項目" id="ae-dyn" hidden></optgroup>');
 const AE_D = { c: '変更', p: '小児の記載を追加', n: '新設', x: '削除' };
 
 function calcAE() {
@@ -6686,7 +6702,7 @@ function aeRefTable(k, en, open) {
   const text = (ver, i) => {                                       // [表示する文, 元の式（値を当てはめたときだけ）]
     const tp = P[ver] && P[ver].t, tr = (ver === 'v5' ? o.j5 : j6)[i];
     if (!tp || tp[i] === null || tp[i] === undefined) return [tp && tp[i] === null ? null : tr, ''];
-    const filled = aeFill(tp[i], x, false), sym = aeFill(tp[i], x, true).replace(/（原文は.*?つき）/, '');
+    const filled = aeFill(tp[i], x, false), sym = aeFill(tp[i], x, true);
     return [filled, filled !== sym ? sym : ''];
   };
   const cell = (ver, i, e, badge) => {
@@ -6704,8 +6720,6 @@ function aeRefTable(k, en, open) {
     h += `<tr class="${di && di !== 'p' ? 'diff' : ''}"><td>${i + 1}</td>${cell('v5', i, E.v5[i], '')}${cell('v6', i, E.v6[i], AE_D[di] || '')}</tr>`;
   }
   h += '</table>';
-  if ((k === 'ast' || k === 'alt') && has(x.U) && has(x.B) && x.B > 5 * x.U)
-    h += '<p class="ae-hint">治療前が基準上限の 5 倍を超える。v6.0 Grade 3 の「up to 5 x ULN」を治療前の上限と読むと、Grade 3 の条件に当てはまらない（要確認）</p>';
   if (o.note) h += `<p class="ae-hint">${esc(o.note)}</p>`;
   h += aeMeta(k, en, open);
   return h;
@@ -6722,8 +6736,72 @@ function aeMeta(k, en, open) {
   return `<details class="ae-meta"${open ? ' open' : ''}><summary>定義・ナビゲーションノート・変更点</summary><dl>${b}</dl></details>`;
 }
 
+// 全項目データ（ctcae.json：NCI の Excel から作り、日本語は本アプリでの訳）。CTCAE ツールを開いたとき・探すときに読む
+let AEX = null, aexP = null;
+function aeLoad() {
+  if (AEX) return Promise.resolve(AEX);
+  if (!aexP) aexP = fetch('ctcae.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(d => {
+    const S = d.s, J = d.j, en = i => i >= 0 ? S[i] : null, ja = i => i >= 0 ? (J[i] || S[i]) : null;
+    const cur = {};                                                // 英語の用語 → 本アプリで手入れした項目（同じ用語は全項目データ側を出さない）
+    for (const [k, E] of Object.entries(AE_EN)) { cur[E.t5] = cur[E.t5] || k; cur[E.t6] = cur[E.t6] || k; }
+    const items = d.i.map(o => ({ id: o.id, key: 'c:' + o.id, e: [en(o.t[0]), en(o.t[1])], n: [ja(o.t[0]), ja(o.t[1])],
+      soc: [en(o.o[0]), en(o.o[1])], socj: [ja(o.o[0]), ja(o.o[1])],
+      g5: o.g5 && o.g5.map(i => [en(i), ja(i)]), g6: o.g6 && o.g6.map(i => [en(i), ja(i)]),
+      def: [en(o.d[0]), en(o.d[1])], defj: [ja(o.d[0]), ja(o.d[1])], nav: [en(o.n[0]), en(o.n[1])], navj: [ja(o.n[0]), ja(o.n[1])],
+      c: o.c, to: (o.to || []).map(en) }));
+    items.forEach(it => { it.cur = cur[it.e[1]] || cur[it.e[0]] || null; });
+    const byEn = {}; items.forEach(it => it.e.forEach(t => { if (t && !byEn[t]) byEn[t] = it; }));
+    AEX = { items, byId: Object.fromEntries(items.map(it => [it.key, it])), byEn, src: d.src };
+    AE_FIND.push(...items.filter(it => !it.cur).map(it => ({ v: it.key, t: aeXName(it), k: [...it.n, ...it.e, ...it.socj].filter(Boolean).join(' '), x: 1 })));
+    if ($('ae-q').value) aeFind();
+    renderAESym();
+    return AEX;
+  }).catch(() => { aexP = null; $('ae-ref').querySelectorAll('.ae-wait').forEach(e => { e.textContent = '全項目のデータを読み込めませんでした（圏外で、まだ一度も読み込んでいない場合）。電波のある所で開き直してください'; }); return null; });
+  return aexP;
+}
+const aeXName = it => it.n[1] && it.n[0] && it.n[1] !== it.n[0] ? `${it.n[1]}（v5.0：${it.n[0]}）` : (it.n[1] || it.n[0]);
+const aeXKey = it => it.cur || it.key;
+// 全項目データの項目の表（訳の文。v5.0 と v6.0 の英語が違う欄に印）
+function aeXTable(it, en, open) {
+  const nm = (j, e) => `${esc(j || '')}${e && e !== j ? `<small>${esc(e)}</small>` : ''}`;
+  let h = `<p class="ae-term">${esc(it.n[1] || it.n[0])}${it.n[0] && it.n[1] && it.n[0] !== it.n[1] ? ` ← v5.0 では「${esc(it.n[0])}」` : ''}<small>${esc(it.e[0] || '')}${it.e[0] && it.e[1] && it.e[0] !== it.e[1] ? ' → ' : ''}${esc(it.e[1] && it.e[1] !== it.e[0] ? it.e[1] : '')}</small></p>`;
+  if (!it.g5) h += '<p class="ae-br">v6.0 で新しく設けられた用語（v5.0 にはない）</p>';
+  if (!it.g6) h += `<p class="ae-br">v6.0 にはない用語${it.to.length ? `。v6.0 では ${it.to.map(t => { const x = AEX.byEn[t]; return x ? `<button type="button" class="ae-go" data-go="${aeXKey(x)}">${esc(x.n[1] || x.n[0])}</button>` : esc(t); }).join('・')} で報告する` : ''}</p>`;
+  const norm = t => (t || '').toLowerCase().replace(/[\s ]+/g, '').replace(/self-care/g, 'selfcare');
+  h += `<table class="tier ae-ref"><tr><th>Grade</th><th>v5.0</th><th>v6.0</th></tr>`;
+  for (let i = 0; i < 5; i++) {
+    const a = it.g5 && it.g5[i], b = it.g6 && it.g6[i];
+    if (!(a && a[0]) && !(b && b[0])) continue;
+    const both = it.g5 && it.g6, badge = !both ? '' : !(a && a[0]) ? '新設' : !(b && b[0]) ? '削除' : norm(a[0]) !== norm(b[0]) ? '変更' : '';
+    const cell = (x, bd) => !x || !x[0] ? `<td class="na">${bd ? `<span class="ae-d">${bd}</span>` : ''}–</td>`
+      : `<td>${bd ? `<span class="ae-d">${bd}</span>` : ''}${esc(x[1])}${en && x[1] !== x[0] ? `<small class="ae-en">${esc(x[0])}</small>` : ''}</td>`;
+    h += `<tr class="${badge ? 'diff' : ''}"><td>${i + 1}</td>${cell(a, '')}${cell(b, badge)}</tr>`;
+  }
+  h += '</table>';
+  // 定義・ナビゲーションノート・変更点（v6.0。v6.0 にない用語は v5.0）
+  const v = it.g6 ? 1 : 0, sub = t => en && t ? `<small class="ae-en">${esc(t)}</small>` : '';
+  let b = `<dt>器官別大分類</dt><dd>${esc(it.socj[1] || it.socj[0])}${it.soc[0] && it.soc[1] && it.soc[0] !== it.soc[1] ? `<small>v5.0 では ${esc(it.socj[0])}</small>` : ''}${sub(it.soc[v])}</dd>`;
+  if (it.def[v]) b += `<dt>定義（v${v ? '6' : '5'}.0）</dt><dd>${esc(it.defj[v])}${sub(it.def[v])}</dd>`;
+  if (it.nav[v]) {
+    const rel = AEX.items.filter(x => x !== it && [x.e[1], x.e[0]].some(t => t && t.length > 3 && new RegExp(`(^|[:\\s])${t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?=$|[.,;\\s)])`).test(it.nav[v]))).slice(0, 8);
+    b += `<dt>ナビゲーションノート（v${v ? '6' : '5'}.0）</dt><dd>${esc(it.navj[v])}${sub(it.nav[v])}${rel.length ? `<span class="ae-rel">関連する項目：${rel.map(x => `<button type="button" class="ae-go" data-go="${aeXKey(x)}">${esc(x.n[1] || x.n[0])}</button>`).join('・')}</span>` : ''}</dd>`;
+  }
+  if (it.g6) b += `<dt>v5.0 から v6.0 への変更点</dt><dd><ul>${aeChg(it.c).map(t => `<li>${esc(t)}</li>`).join('')}</ul>${sub(it.c)}</dd>`;
+  return h + `<details class="ae-meta"${open ? ' open' : ''}><summary>定義・ナビゲーションノート・変更点</summary><dl>${b}</dl></details>`;
+}
+// 選択欄にない項目（検索から選んだもの）は「検索から選んだ項目」に1つだけ置く
+function aeDynOpt(k) {
+  const grp = $('ae-dyn'), sel = $('ae-sym');
+  if (!k || [...sel.options].some(o => o.value === k && o.parentElement !== grp)) { grp.hidden = true; return; }
+  const it = AEX && AEX.byId[k];
+  const g = k.startsWith('g:') && AE_SETS.find(g => 'g:' + g.k === k);
+  const label = g ? g.n + '（まとめて）' : k.startsWith('c:') ? (it ? aeXName(it) : AE_EXT[k] || '（読み込み中）') : AE_SYM_BY[k] ? aeOptName(k) : k;
+  grp.innerHTML = `<option value="${k}">${esc(label)}</option>`; grp.hidden = false;
+}
 function renderAESym() {
-  const k = $('ae-sym').value, el = $('ae-ref'), en = chk('ae-en');
+  const sel = $('ae-sym'), sv = $('ae-symv');
+  if (!sel.value && sv.value) { aeDynOpt(sv.value); sel.value = sv.value; }     // 症例の呼び出し：選択欄にない項目を戻す
+  const k = sel.value, el = $('ae-ref'), en = chk('ae-en');
   const g = k.startsWith('g:') && AE_SETS.find(g => 'g:' + g.k === k);
   const keys = !k ? [] : g ? g.items : AE_SYM_BY[k] ? [k] : [];
   const rows = new Set(keys.map(k => AE_ROW_OF[k] || k).filter(r => AE_ROWS.some(R => R[0] === r)));
@@ -6733,6 +6811,12 @@ function renderAESym() {
   const hasB = [...rows].some(r => AE_ROWS.find(R => R[0] === r)[3].B);
   $('ae-basehint').textContent = hasB ? '治療前は治療開始前の直近の値。空欄なら治療前は正常として表示します。PT-INR の治療前は抗凝固療法中のときだけ使います。' : '';
   if (!k) { el.innerHTML = ''; return; }
+  if (k.startsWith('c:')) {
+    if (!AEX) { el.innerHTML = '<p class="ae-hint ae-wait">全項目のデータを読み込んでいます…</p>'; aeLoad(); return; }
+    const it = AEX.byId[k];
+    el.innerHTML = it ? aeXTable(it, en, true) : '';
+    return;
+  }
   el.innerHTML = g ? `<p class="ae-grp">${esc(g.n)}：${g.items.length} 項目（上から ${g.items.map(k => esc(AE_SYM_BY[k].n)).join('・')}）</p>` + g.items.map(k => aeRefTable(k, en, false)).join('')
     : AE_SYM_BY[k] ? aeRefTable(k, en, true) : '';
 }
@@ -6745,16 +6829,20 @@ function aeFind() {
   const q = $('ae-q').value, terms = srTerms(q), box = $('ae-qres');
   if (!terms.length) { box.innerHTML = ''; return; }
   const score = c => { const t = srNorm(c.t), k = srNorm(c.k); return terms.every(w => k.includes(w) || t.includes(w)) ? terms.reduce((a, w) => a + (t.startsWith(w) ? 3 : t.includes(w) ? 2 : 1), 0) : 0; };
-  const hits = AE_FIND.map(c => [c, score(c)]).filter(([, n]) => n > 0).sort((a, b) => b[1] - a[1]).slice(0, 10);
-  box.innerHTML = hits.length ? hits.map(([c]) => `<button type="button" data-v="${c.v}">${esc(c.t)}</button>`).join('')
-    : `<p>「${esc(q.trim())}」に一致する項目はありません（ここに載せている検査値・症状は ${AE_FIND.length - AE_SETS.length} 項目）</p>`;
+  if (!AEX) aeLoad();
+  const all = AE_FIND.map(c => [c, score(c) - (c.x ? 0.5 : 0)]).filter(([, n]) => n > 0).sort((a, b) => b[1] - a[1]), hits = all.slice(0, 12);
+  box.innerHTML = hits.length ? hits.map(([c]) => `<button type="button" data-v="${c.v}">${esc(c.t)}</button>`).join('') + (all.length > hits.length ? `<p>ほか ${all.length - hits.length} 件（語を足すと絞り込めます）</p>` : '')
+    : `<p>「${esc(q.trim())}」に一致する項目はありません${AEX ? `（全 ${AEX.items.length} 項目から探しました）` : '（全項目のデータを読み込み中）'}</p>`;
 }
 function aePick(v) {
-  const sel = $('ae-sym'); sel.value = v; sel.dispatchEvent(new Event('change', { bubbles: true }));
+  const sel = $('ae-sym'); aeDynOpt(v); sel.value = v; $('ae-symv').value = v; sel.dispatchEvent(new Event('change', { bubbles: true }));
   $('ae-q').value = ''; $('ae-qres').innerHTML = ''; $('ae-q').blur();
   setTimeout(() => $('ae-ref').scrollIntoView({ behavior: 'smooth', block: 'start' }), 60);
 }
 $('ae-q').addEventListener('input', aeFind);
+$('ae-q').addEventListener('focus', () => aeLoad(), { once: true });
+$('ae-sym').addEventListener('change', () => { $('ae-symv').value = $('ae-sym').value; aeDynOpt($('ae-sym').value); });
+$('ae').querySelector('.head').addEventListener('click', () => aeLoad());
 $('ae-ref').addEventListener('click', e => { const b = e.target.closest('button[data-go]'); if (b) aePick(b.dataset.go); });
 $('ae-q').addEventListener('keydown', e => { if (e.key === 'Enter') { const b = $('ae-qres').querySelector('button'); if (b) { e.preventDefault(); aePick(b.dataset.v); } } });
 $('ae-qres').addEventListener('click', e => { const b = e.target.closest('button[data-v]'); if (b) aePick(b.dataset.v); });
