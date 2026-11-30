@@ -609,6 +609,964 @@ const DISEASES = {
       },
     },
   },
+  /* ===================================================== MZL ===================================================== */
+  mzl: {
+    name: 'MZL',
+    full: '辺縁帯リンパ腫（MALT リンパ腫・節性・脾）',
+    src: {
+      jsh: { ver: '第3.1版（2024年版）Web 版。2025年以降の国内承認は未反映', checked: '2026-11-30' },
+      nccn: { ver: 'B-Cell Lymphomas Version 4.2026（2026年5月20日）辺縁帯リンパ腫', checked: '2026-11-30' },
+    },
+    settings: {
+      '1l': {
+        jp: [
+          {
+            sit: '胃 MALT リンパ腫・限局期（H. pylori 陽性）',
+            gn: 't(11;18)（API2-MALT1）陽性や粘膜下層より深い浸潤は除菌が効きにくい',
+            opts: [
+              { reg: 'hp-erad', label: 'H. pylori 除菌', note: '除菌の成功率は90%以上、CR は70〜80%。寛解まで数週〜1年以上かかることがある（JSH CQ1）', focus: ['hp-nakamura'] },
+              { reg: 'isrt-mzl', label: '除菌後に残存・進行 → ISRT 24〜30 Gy', note: '無症状の残存は3か月ごとの内視鏡で観察してもよい（JSH CQ3）' },
+            ],
+          },
+          {
+            sit: '胃 MALT リンパ腫・限局期（H. pylori 陰性）',
+            opts: [
+              { reg: 'isrt-mzl', label: 'ISRT 24〜30 Gy', note: '胃全体を照射野に含める。奏効は95%以上（JSH CQ2）' },
+              { reg: 'r-mono', label: 'リツキシマブ単剤', note: '放射線治療が適応とならない場合' },
+            ],
+          },
+          {
+            sit: '胃以外の限局期 EMZL・限局期 NMZL',
+            opts: [
+              { reg: 'isrt-mzl', label: 'ISRT', note: '24 Gy が標準。4 Gy は 24 Gy に対し非劣性を示せず（FoRT）', focus: ['fort'] },
+              { label: '無治療経過観察', note: '局所制御が不要、または放射線療法が適応とならない場合（JSH CQ4・5）' },
+            ],
+          },
+          {
+            sit: '進行期（EMZL・NMZL）',
+            gn: '化学療法が生存期間を改善したエビデンスはない。症状・臓器障害がなければ経過観察（JSH CQ6・7）',
+            opts: [
+              { label: '無治療経過観察', note: '症状・臓器障害・リンパ腫による血球減少・bulky・着実な進行が出るまで' },
+              { reg: 'br', label: 'BR', note: 'StiL・BRIGHT に MZL を含む。StiL の MZL サブグループでは PFS に有意差なし', focus: ['stil', 'bright'] },
+              { reg: 'r-chop', label: 'R-CHOP', focus: ['stil', 'bright'] },
+              { reg: 'r-cvp', label: 'R-CVP', focus: ['bright'] },
+              { reg: 'r-mono', label: 'リツキシマブ単剤', note: '低腫瘍量など。MALT では R 単剤の5年 EFS はクロラムブシル単剤と同程度（IELSG-19）', focus: ['ielsg19'] },
+            ],
+          },
+          {
+            sit: '脾辺縁帯リンパ腫（SMZL）',
+            gn: '症状・血球減少・脾腫による症状があれば治療。無症状なら経過観察',
+            opts: [
+              { label: 'HCV 陽性：肝臓内科と相談して抗ウイルス療法', note: 'JSH CQ9（カテゴリー2A）。無効・不適ならリツキシマブ単剤' },
+              { reg: 'r-mono', label: 'HCV 陰性：リツキシマブ単剤', note: 'JSH CQ10（カテゴリー2B）。奏効90%以上', focus: ['kalpadakis'] },
+              { label: '脾摘', note: 'リツキシマブ無効で脾腫による症状がある場合など。侵襲が大きい' },
+            ],
+          },
+          {
+            sit: '形質転換（DLBCL）',
+            opts: [
+              { label: 'DLBCL に準じた治療（R-CHOP など）', note: 'JSH CQ8（後方視的解析のみ）' },
+            ],
+          },
+          {
+            sit: '国内未承認・適応外（参考）',
+            off: true,
+            opts: [
+              { reg: 'r-clb', label: 'リツキシマブ＋クロラムブシル（MALT）', note: 'IELSG-19：EFS・PFS を改善、OS に有意差なし。クロラムブシルの国内承認は未確認', focus: ['ielsg19'] },
+            ],
+          },
+        ],
+        jsh: [
+          {
+            sit: 'H. pylori 陽性・限局期の胃 EMZL（CQ1、カテゴリー2A）',
+            opts: [
+              { reg: 'hp-erad', label: 'H. pylori 除菌療法', note: '除菌後6週以降に尿素呼気試験で判定。不成功なら二次除菌。胃切除は推奨しない', focus: ['hp-nakamura'] },
+            ],
+          },
+          {
+            sit: 'H. pylori 陰性・限局期の胃 EMZL（CQ2、カテゴリー2A）',
+            opts: [
+              { reg: 'isrt-mzl', label: '局所放射線治療（ISRT 24〜30 Gy）', note: '放射線治療が適応とならない例ではリツキシマブ単剤' },
+            ],
+          },
+          {
+            sit: '除菌後にリンパ腫が残存・進行（CQ3、カテゴリー2A）',
+            opts: [
+              { reg: 'isrt-mzl', label: 'ISRT 24〜30 Gy', note: '無症状の残存は3か月ごとの内視鏡で観察可。放射線不適ならリツキシマブ単剤、または進行期に準じた免疫化学療法' },
+            ],
+          },
+          {
+            sit: '胃以外の限局期 EMZL・限局期 NMZL（CQ4・5、カテゴリー2A）',
+            opts: [
+              { reg: 'isrt-mzl', label: '局所制御として放射線療法', note: '4 Gy は 24 Gy に対し非劣性を示せず（FoRT）', focus: ['fort'] },
+              { label: '局所制御が不要・放射線不適なら、症状や臓器障害が出るまで経過観察も妥当' },
+            ],
+          },
+          {
+            sit: '進行期 EMZL・NMZL（CQ6・7、カテゴリー2A）',
+            gn: '症状・臓器障害等が出現するまでの無治療経過観察を推奨。化学療法による生存期間の改善は示されていない',
+            opts: [
+              { label: '無治療経過観察' },
+              { reg: 'r-clb', label: '解説で引用：IELSG-19（クロラムブシル・R・併用）', note: 'EFS・PFS は併用で良好、5年 OS は各群約90%。限局期を多く含む', focus: ['ielsg19'] },
+              { reg: 'br', label: '解説で引用：BR（StiL・BRIGHT）、R-CVP vs R-CHOP', note: 'StiL の MZL サブグループで PFS に有意差なし。BRIGHT は MZL のサブグループ解析の提示なし', focus: ['stil', 'bright'] },
+            ],
+          },
+          {
+            sit: '形質転換（CQ8、カテゴリー2A）',
+            opts: [
+              { label: 'DLBCL に準じた治療' },
+            ],
+          },
+          {
+            sit: '症状のある HCV 陽性 SMZL（CQ9、カテゴリー2A）',
+            opts: [
+              { label: '肝臓内科に相談のうえ抗ウイルス療法', note: '適応とならない・無効ならリツキシマブ単剤' },
+            ],
+          },
+          {
+            sit: '症状のある未治療 HCV 陰性 SMZL（CQ10、カテゴリー2B）',
+            opts: [
+              { reg: 'r-mono', label: 'リツキシマブ単剤', note: '脾摘も選択肢だが侵襲が大きく、近年はリツキシマブを推奨する報告が多い', focus: ['kalpadakis'] },
+            ],
+          },
+        ],
+        nccn: [
+          {
+            sit: '胃 EMZL・Lugano I1/I2/II1（IE・IIE〔N0–1〕）',
+            opts: [
+              { reg: 'hp-erad', label: 'H. pylori 陽性・t(11;18) 陰性または不明：除菌療法', note: '除菌後3か月で内視鏡・生検。CR まで最大18か月かかることがある（category 2B）', focus: ['hp-nakamura'] },
+              { label: 'H. pylori 陽性・t(11;18) 陽性：除菌療法＋ISRT（preferred）またはリツキシマブ', note: 't(11;18) は除菌への反応欠如（<5%）の予測因子。リツキシマブは ISRT が禁忌・不可の場合' },
+              { reg: 'isrt-mzl', label: 'H. pylori 陰性：ISRT（preferred）またはリツキシマブ' },
+            ],
+          },
+          {
+            sit: '胃 EMZL・Stage II2・IIE（T4）・IV',
+            opts: [
+              { label: '治療適応がなければ active surveillance', note: '治療適応：臨床試験候補、症状、消化管出血、臓器機能の危機、臨床的に問題となる bulky、着実・急速な進行' },
+              { label: '治療適応があれば ISRT（1照射野に収まるなら preferred）、または進行期 NMZL に準じる' },
+            ],
+          },
+          {
+            sit: '胃以外の EMZL・Stage IE または連続する IIE',
+            opts: [
+              { reg: 'isrt-mzl', label: 'ISRT（preferred）' },
+              { label: '部位により手術（肺・乳房・甲状腺・結腸/小腸）、選んだ例でリツキシマブまたは active surveillance' },
+            ],
+          },
+          {
+            sit: 'NMZL・Stage I または連続する II',
+            opts: [
+              { reg: 'isrt-mzl', label: 'ISRT（preferred）', focus: ['fort'] },
+              { label: 'ISRT＋抗 CD20 抗体 ± 化学療法、または抗 CD20 抗体 ± 化学療法（腹腔内 bulky など）', note: '全身療法は FFS を改善しうるが OS の改善は示されていない。オビヌツズマブは単剤では使わない' },
+              { label: 'Active surveillance', note: 'ISRT や全身療法の毒性が利益を上回る場合' },
+            ],
+          },
+          {
+            sit: '進行期 NMZL（Stage III・IV）、胃以外 EMZL の Stage IV',
+            opts: [
+              { label: '治療適応がなければ active surveillance（category 1）', note: '治療適応：臨床試験候補、症状、臓器機能の危機、リンパ腫による血球減少、bulky（GELF）、着実・急速な進行' },
+              { label: '治療適応があれば下の初回治療、臨床試験、または超低線量 ISRT' },
+            ],
+          },
+          {
+            sit: '初回治療（MZL-A）Preferred',
+            gn: 'アルファベット順',
+            opts: [
+              { reg: 'br', label: 'NMZL：BR', focus: ['stil', 'bright'] },
+              { reg: 'r-chop', label: 'NMZL：R-CHOP', focus: ['stil', 'bright'] },
+              { reg: 'r-cvp', label: 'NMZL：R-CVP', focus: ['bright'] },
+              { reg: 'r-mono', label: 'リツキシマブ 375 mg/m² 週1回 ×4', note: 'NMZL は低腫瘍量。SMZL では preferred', focus: ['kalpadakis'] },
+            ],
+          },
+          {
+            sit: '初回治療（MZL-A）Other recommended・高齢／虚弱・延長療法',
+            opts: [
+              { label: 'Other recommended：レナリドミド＋リツキシマブ（NMZL）、リツキシマブ週1回 ×4（多発性の EMZL）' },
+              { label: '高齢・虚弱：リツキシマブ週1回 ×4、局所病変の ISRT（preferred）。シクロホスファミド ± リツキシマブ（other）' },
+              { label: '延長療法（任意）：リツキシマブ単剤で治療した例に R 維持 375 mg/m² 8〜12週ごと最大2年' },
+            ],
+          },
+          {
+            sit: 'SMZL',
+            opts: [
+              { label: 'HCV 陽性：肝臓内科に相談し HCV の治療' },
+              { reg: 'r-mono', label: 'HCV 陰性で脾腫・血球減少・症状あり：リツキシマブ（preferred）', focus: ['kalpadakis'] },
+              { label: '脾摘（category 2B）', note: '肺炎球菌・髄膜炎菌・インフルエンザ菌・B型肝炎のワクチンを2週間以上前に' },
+            ],
+          },
+        ],
+      },
+      rr: {
+        jp: [
+          {
+            sit: '再発・難治（全身療法）',
+            gn: '治療適応がなければ経過観察。再発時は生検で形質転換を除外する',
+            opts: [
+              { reg: 'r2', label: 'R2（レナリドミド＋リツキシマブ）', note: '2020年承認（再発・難治の MZL）', focus: ['augment'] },
+              { reg: 'br', label: 'BR', note: 'ベンダムスチン未使用なら。CAR-T を予定するならアフェレーシス後に', focus: ['stil', 'bright'] },
+              { reg: 'r-chop', label: 'R-CHOP' },
+              { reg: 'r-cvp', label: 'R-CVP' },
+              { reg: 'r-mono', label: 'リツキシマブ単剤', note: '前治療の寛解期間が長かった場合など' },
+            ],
+          },
+          {
+            sit: '局所の再発',
+            opts: [
+              { reg: 'isrt-mzl', label: 'ISRT（未照射なら）' },
+            ],
+          },
+          {
+            sit: '3次治療以降',
+            opts: [
+              { reg: 'liso-cel', label: 'liso-cel（CD19 CAR-T）', note: '2026年4月に再発・難治の MZL へ承認', focus: ['transcend-mzl'] },
+              { label: '同種移植', note: '高度に選んだ例（NCCN）' },
+            ],
+          },
+          {
+            sit: '国内未承認・適応外（参考）',
+            off: true,
+            opts: [
+              { reg: 'zanubrutinib', label: 'ザヌブルチニブ', note: '国内の効能は CLL/SLL・WM/LPL。MZL は未承認', focus: ['magnolia'] },
+              { reg: 'axi-cel', label: 'axi-cel', note: '国内の効能は大細胞型B細胞リンパ腫のみ', focus: ['zuma5'] },
+              { label: 'イブルチニブ・アカラブルチニブ・ピルトブルチニブ、オビヌツズマブ併用', note: 'いずれも MZL に国内承認なし' },
+            ],
+          },
+        ],
+        jsh: [
+          {
+            sit: '再発・難治の MZL',
+            opts: [
+              { label: 'JSH 2024（Web 版）の MZL の章には再発・難治の CQ がない', note: 'アルゴリズムでは形質転換を DLBCL に準じて治療（CQ8）' },
+            ],
+          },
+        ],
+        nccn: [
+          {
+            sit: '2次治療以降（MZL-A）Preferred',
+            gn: 'アルファベット順。治療適応がなければ active surveillance。再発時は再生検で形質転換を評価',
+            opts: [
+              { reg: 'br', label: 'BR', note: 'ベンダムスチン既治療なら推奨しない。CAR-T を予定する例ではアフェレーシス後に', focus: ['stil', 'bright'] },
+              { reg: 'zanubrutinib', label: 'ザヌブルチニブ（継続）', note: '抗 CD20 抗体を含む治療を1つ以上受けた後', focus: ['magnolia'] },
+              { reg: 'r-chop', label: 'R-CHOP' },
+              { reg: 'r-cvp', label: 'R-CVP' },
+              { reg: 'r2', label: 'レナリドミド＋リツキシマブ', focus: ['augment'] },
+            ],
+          },
+          {
+            sit: '2次治療以降（MZL-A）Other recommended・高齢／虚弱',
+            opts: [
+              { label: 'Other recommended：ベンダムスチン＋オビヌツズマブ（R 不応例はオビヌツズマブ維持）、アカラブルチニブ、ピルトブルチニブ（共有結合型 BTKi 後）、レナリドミド＋オビヌツズマブ、リツキシマブ（寛解期間が長かった場合）' },
+              { label: '高齢・虚弱：ザヌブルチニブ、レナリドミド＋リツキシマブ、リツキシマブ週1回 ×4（preferred）。アカラブルチニブ、ピルトブルチニブ、シクロホスファミド ± R（other）' },
+              { label: 'イブルチニブは v4.2026 の MZL の推奨に記載なし' },
+            ],
+          },
+          {
+            sit: '3次治療以降（MZL-A）',
+            gn: '2次治療で使っていないレジメンも選択肢',
+            opts: [
+              { reg: 'liso-cel', label: 'liso-cel（preferred）', focus: ['transcend-mzl'] },
+              { reg: 'axi-cel', label: 'axi-cel（other recommended）', focus: ['zuma5'] },
+              { label: '地固め（任意）：高度に選んだ例で同種移植', note: '採取不良・骨髄浸潤の持続など' },
+            ],
+          },
+        ],
+      },
+    },
+  },
+  /* ===================================================== マントル細胞リンパ腫 ===================================================== */
+  mcl: {
+    name: 'MCL',
+    full: 'マントル細胞リンパ腫',
+    src: {
+      jsh: { ver: '第3.1版（2024年版）Web 版。2025年以降の国内承認は未反映', checked: '2026-11-24' },
+      nccn: { ver: 'B-Cell Lymphomas Version 4.2026（2026年5月20日）マントル細胞リンパ腫', checked: '2026-11-24' },
+    },
+    settings: {
+      '1l': {
+        jp: [
+          {
+            sit: '限局期（I期・II期の非巨大腫瘤）',
+            gn: '限局期はまれ。比較試験はなく、後方視的解析が根拠',
+            opts: [
+              { label: '放射線療法（ISRT）単独、または化学免疫療法との併用', note: 'JSH 2024 CQ1（カテゴリー2B）' },
+            ],
+          },
+          {
+            sit: '無症状・緩徐な経過（白血病型非節性など）',
+            opts: [
+              { label: '無治療経過観察', note: '症状・治療適応が出たら治療。診断時に緩徐な例を見分ける方法は確立していない（JSH 2024 CQ2）' },
+            ],
+          },
+          {
+            sit: '進行期・移植適応（おおむね65歳以下）',
+            gn: '大量シタラビンを含む導入 → 奏効例に自家移植 → リツキシマブ維持',
+            opts: [
+              { reg: 'hdac-asct', label: '大量シタラビンを含む導入 → 自家移植', note: 'R-CHOP/R-DHAP 交替、R-High-CHOP/CHASER（JCOG0406）など。大量シタラビンの添付文書上の効能は再発・難治例', focus: ['mcl-younger', 'nordic2', 'jcog0406'] },
+              { reg: 'r-maint-asct', label: '自家移植後のリツキシマブ維持', note: '国内の用法は8週ごと最大12回（LyMa は3年）', focus: ['lyma'] },
+            ],
+          },
+          {
+            sit: '進行期・移植非適応（高齢など）',
+            opts: [
+              { reg: 'a-br', label: 'アカラブルチニブ＋BR → R 維持', note: '2025年8月承認。BR より PFS を延長、OS に有意差なし（ECHO、65歳以上）', focus: ['echo'] },
+              { reg: 'i-br', label: 'イブルチニブ＋BR → R 維持', note: '2023年2月承認。PFS は延長したが OS は改善せず（SHINE、65歳以上）', focus: ['shine'] },
+              { reg: 'br', label: 'BR', note: 'R-CHOP より PFS が長い（StiL・BRIGHT の MCL サブグループ）。BR 後の R 維持のエビデンスは一定しない', focus: ['stil', 'bright'] },
+              { reg: 'vr-cap', label: 'VR-CAP', note: 'R-CHOP より PFS・OS を改善（LYM-3002）。VR-CAP 後の維持は未評価', focus: ['lym3002'] },
+              { reg: 'r-chop-rm', label: 'R-CHOP → リツキシマブ維持', note: 'R-CHOP 奏効例で R 維持が OS を改善（European MCL Elderly）', focus: ['mcl-elderly'] },
+            ],
+          },
+          {
+            sit: '国内未承認・適応外（参考）',
+            off: true,
+            opts: [
+              { reg: 'i-rchop-rdhap', label: 'イブルチニブ＋R-CHOP/R-DHAP（± 自家移植）→ イブルチニブ維持', note: 'TRIANGLE。イブルチニブの化学療法併用の国内承認は BR のみ', focus: ['triangle'] },
+              { reg: 'i-r', label: 'イブルチニブ＋リツキシマブ', note: '化学療法なしの初回治療（ENRICH、60歳以上）', focus: ['enrich'] },
+              { reg: 'zov', label: 'ザヌブルチニブ＋オビヌツズマブ＋ベネトクラクス（TP53 変異）', note: 'BOVen（単群 25例）。3剤とも MCL に国内承認なし', focus: ['boven'] },
+            ],
+          },
+        ],
+        jsh: [
+          {
+            sit: 'I・II期（CQ1、カテゴリー2B）',
+            opts: [
+              { label: '放射線療法単独、または combined-modality therapy', note: '「慎重に判断された限局期MCL」に推奨。比較試験はない' },
+            ],
+          },
+          {
+            sit: '緩徐な経過（CQ2、カテゴリー2B）',
+            opts: [
+              { label: '無治療経過観察', note: '緩徐な経過を呈する例では選択肢。診断時の同定は困難' },
+            ],
+          },
+          {
+            sit: '若年（65歳以下）の進行期（CQ3、カテゴリー1）',
+            gn: 'リツキシマブと大量シタラビンを含む導入 → 奏効例に自家移植併用大量化学療法 → リツキシマブ維持',
+            opts: [
+              { reg: 'hdac-asct', label: '大量シタラビンを含む導入 → 自家移植', note: 'MCL Younger、Nordic MCL2、JCOG0406（R-High-CHOP/CHASER）など。R-hyper-CVAD/MA は毒性が多い', focus: ['mcl-younger', 'nordic2', 'jcog0406'] },
+              { reg: 'r-maint-asct', label: '自家移植後のリツキシマブ維持（CQ5、カテゴリー1）', note: '最適な期間は不明。試験は3年、国内の承認は2年', focus: ['lyma'] },
+              { reg: 'i-rchop-rdhap', label: 'イブルチニブ併用（TRIANGLE）', note: '治療成績の改善が示されたが「本邦では適用外」と記載', focus: ['triangle'] },
+            ],
+          },
+          {
+            sit: '66歳以上、または強力化学療法の適応とならない進行期（CQ4、カテゴリー2A）',
+            opts: [
+              { reg: 'br', label: 'BR', focus: ['stil', 'bright'] },
+              { reg: 'r-chop-rm', label: 'R-CHOP → リツキシマブ維持（CQ5、カテゴリー1）', note: 'R-CHOP 奏効例は R 維持で OS が改善。試験の維持は増悪までで、国内の承認期間と異なる', focus: ['mcl-elderly'] },
+              { reg: 'vr-cap', label: 'VR-CAP', focus: ['lym3002'] },
+              { reg: 'i-br', label: 'I＋BR（イブルチニブ＋BR）', note: 'PFS は延長、OS に差なし。有害事象による死亡が多い', focus: ['shine'] },
+            ],
+          },
+        ],
+        nccn: [
+          {
+            sit: 'Stage I・II（非巨大腫瘤）',
+            gn: '限局期は極めてまれ',
+            opts: [
+              { label: 'ISRT、または less aggressive induction ± ISRT', note: 'Stage I・連続する II期' },
+              { label: 'less aggressive induction、または高度に選んだ例で active surveillance', note: '非連続の II期' },
+            ],
+          },
+          {
+            sit: 'Indolent（白血病型非節性 CLL 様、消化管・血液/骨髄のみ、低腫瘍量、Ki-67 <10%）',
+            opts: [
+              { label: '無症状なら active surveillance', note: '症状・治療適応が出たら再生検と TP53 シーケンスで形質転化を評価し、TP53 の状態に応じて治療' },
+            ],
+          },
+          {
+            sit: 'TP53 野生型の進行期：aggressive induction に適する例',
+            gn: 'CR で MRD 陰性（10⁻⁶ 未満）なら HDT/ASCR を行わず維持へ。MRD 陽性なら HDT/ASCR を考慮。PR なら化学免疫療法で CR を目指すか、cBTKi 未使用なら cBTKi（preferred）を増悪まで',
+            opts: [
+              { reg: 'i-rchop-rdhap', label: 'TRIANGLE レジメン（CHOP/cBTKi＋R と R-DHA＋プラチナの交替 → R＋cBTKi 維持）', note: 'Preferred。cBTKi はアカラブルチニブ・イブルチニブ・ザヌブルチニブ（TRIANGLE で評価されたのはイブルチニブ）', focus: ['triangle'] },
+              { reg: 'hdac-asct', label: 'NORDIC（maxi-CHOP＋R と大量シタラビン＋R の交替）、LyMA（R-DHA＋プラチナ ×4 → PET で CR でなければ R-CHOP）、BR → 大量シタラビン＋R', note: 'Preferred（アルファベット順）', focus: ['nordic2', 'mcl-younger'] },
+              { label: 'RBAC500（BR＋低用量シタラビン）', note: 'Other recommended' },
+              { reg: 'r-maint-asct', label: '維持：リツキシマブ 8週ごと 3年 ± cBTKi 2年', note: 'HDT/ASCR 後または aggressive induction 後。イブルチニブ維持の利益は TRIANGLE のレジメン後のみ確認', focus: ['lyma', 'triangle'] },
+            ],
+          },
+          {
+            sit: 'TP53 野生型の進行期：aggressive induction に適さない例（less aggressive）',
+            gn: 'CR ならリツキシマブ維持を考慮。PR なら化学免疫療法で CR を目指すか、cBTKi 未使用なら cBTKi（preferred）を増悪まで',
+            opts: [
+              { reg: 'a-br', label: 'アカラブルチニブ（継続）/BR → R 維持（2年）', note: 'Preferred', focus: ['echo'] },
+              { label: 'アカラブルチニブ（継続）＋リツキシマブ', note: 'Preferred' },
+              { reg: 'br', label: 'BR', note: 'Preferred。SHINE ではイブルチニブ追加で PFS は延長したが、リンパ腫以外の死亡が多く OS は改善せず', focus: ['stil', 'bright', 'shine'] },
+              { reg: 'r-chop-rm', label: 'CHOP＋R → R 維持', note: 'Other recommended。維持は8週ごと 2〜3年（CHOP＋R 後は category 1、BR ± アカラブルチニブ後も）', focus: ['mcl-elderly'] },
+              { reg: 'i-r', label: 'イブルチニブ（継続）＋R → R 維持（2年）', note: 'Other recommended', focus: ['enrich'] },
+              { label: 'レナリドミド（継続）＋リツキシマブ', note: 'Other recommended' },
+              { reg: 'vr-cap', label: 'VR-CAP', note: 'Other recommended。VR-CAP 後の R 維持は評価されていない', focus: ['lym3002'] },
+            ],
+          },
+          {
+            sit: 'TP53 変異の進行期',
+            gn: '従来治療（移植を含む）で予後不良。臨床試験を強く推奨',
+            opts: [
+              { reg: 'zov', label: 'ベネトクラクス/ザヌブルチニブ＋オビヌツズマブ', note: '全例に適する', focus: ['boven'] },
+              { reg: 'i-rchop-rdhap', label: 'TRIANGLE レジメン（固定期間）→ R＋cBTKi 維持', note: 'aggressive induction に適する例', focus: ['triangle'] },
+              { label: 'アカラブルチニブ（継続）＋リツキシマブ', note: 'aggressive induction に適さない例' },
+            ],
+          },
+        ],
+      },
+      rr: {
+        jp: [
+          {
+            sit: '再発・難治：BTK 阻害薬が未使用',
+            opts: [
+              { reg: 'acalabrutinib', label: 'アカラブルチニブ', note: '2025年8月承認', focus: ['ace-ly-004'] },
+              { reg: 'ibrutinib', label: 'イブルチニブ', note: 'テムシロリムスより PFS を延長（RAY）', focus: ['ray', 'pcyc1104'] },
+              { reg: 'i-ven', label: 'イブルチニブ＋ベネトクラクス', note: '2025年3月承認。イブルチニブ単剤より PFS を延長（SYMPATICO）', focus: ['sympatico'] },
+              { label: 'ベンダムスチン（± リツキシマブ）、多剤併用化学療法（GDP など）', note: 'JSH 2024 CQ6 の推奨。前治療と奏効期間を考えて選ぶ' },
+            ],
+          },
+          {
+            sit: 'BTK 阻害薬の治療後（抵抗性・不耐容）',
+            opts: [
+              { reg: 'pirtobrutinib', label: 'ピルトブルチニブ', note: '2024年6月承認（他の BTK 阻害剤に抵抗性又は不耐容）。PFS 中央値 7.4か月（BRUIN）', focus: ['bruin-mcl'] },
+              { reg: 'liso-cel', label: 'liso-cel（ブレヤンジ）', note: '2026年4月3日に MCL を追加。CD19 CAR-T 歴がなく、抗 CD20 抗体を含む多剤併用療法の治療歴がある例', focus: ['transcend-mcl'] },
+            ],
+          },
+          {
+            sit: '同種移植',
+            opts: [
+              { label: '同種造血幹細胞移植（選んだ例）', note: '非再発死亡は多いが持続寛解の可能性（JSH 2024 CQ7、カテゴリー2B）' },
+            ],
+          },
+          {
+            sit: '国内未承認・適応外（参考）',
+            off: true,
+            opts: [
+              { reg: 'brexu-cel', label: 'brexu-cel（テカルタス）', note: '2026年8月に国内承認申請', focus: ['zuma2'] },
+              { label: 'ザヌブルチニブ', note: '国内では CLL・WM のみ承認' },
+              { label: 'レナリドミド＋リツキシマブ', note: 'レナリドミドの国内効能に MCL なし' },
+              { label: 'グロフィタマブ、モスネツズマブ＋ポラツズマブ ベドチン、ソノロトクラクス', note: 'MCL に国内承認なし' },
+            ],
+          },
+        ],
+        jsh: [
+          {
+            sit: '再発・難治（CQ6、カテゴリー2B）',
+            gn: '標準治療は確立していない。前治療の薬剤と奏効期間を考えて選ぶ。2025年以降の承認（アカラブルチニブ、イブルチニブ＋ベネトクラクス、liso-cel）は未反映',
+            opts: [
+              { reg: 'ibrutinib', label: 'イブルチニブ', focus: ['pcyc1104', 'ray'] },
+              { reg: 'pirtobrutinib', label: 'ピルトブルチニブ', note: 'BTK 阻害薬の既治療例', focus: ['bruin-mcl'] },
+              { label: 'ベンダムスチン、ボルテゾミブ（単剤またはリツキシマブ併用）、GDP などの多剤併用' },
+              { reg: 'i-ven', label: 'ベネトクラクス併用', note: '良好な成績が報告されているが「本邦適用外」と記載（2025年3月の承認前の版）', focus: ['sympatico'] },
+            ],
+          },
+          {
+            sit: '同種移植（CQ7、カテゴリー2B）',
+            opts: [
+              { label: '同種造血幹細胞移植', note: '現時点で治療選択肢の一つ。60歳以下で考慮（アルゴリズム）。非再発死亡による早期死亡に注意' },
+            ],
+          },
+        ],
+        nccn: [
+          {
+            sit: '2次以降の治療',
+            gn: 'cBTKi 未使用または cBTKi を含む治療から 24か月を超えた再発は cBTKi を含む治療など、cBTKi 中の増悪・24か月以内の早期再発は非共有結合型 BTKi や CAR-T などへ（MANT-6A・6B）',
+            opts: [
+              { reg: 'acalabrutinib', label: 'cBTKi（継続）：アカラブルチニブ、ザヌブルチニブ', note: 'Preferred', focus: ['ace-ly-004'] },
+              { label: 'レナリドミド（継続）＋リツキシマブ', note: 'Preferred' },
+              { reg: 'ibrutinib', label: 'cBTKi（継続）：イブルチニブ ± リツキシマブ', note: 'Other recommended。他の B 細胞腫瘍の直接比較でアカラブルチニブ・ザヌブルチニブは毒性が少ない', focus: ['ray', 'pcyc1104'] },
+              { reg: 'i-ven', label: 'イブルチニブ（継続）/ベネトクラクス', note: 'Useful in certain circumstances', focus: ['sympatico'] },
+              { label: 'BR、ボルテゾミブ ± R、DHA＋プラチナ＋R、GEMOX＋R、RBAC500、ベネトクラクス ± R', note: 'Useful in certain circumstances（ベンダムスチン既治療なら BR・RBAC500 は勧めない）' },
+            ],
+          },
+          {
+            sit: 'cBTKi 後の増悪',
+            opts: [
+              { reg: 'pirtobrutinib', label: '非共有結合型 BTKi：ピルトブルチニブ', note: 'Useful in certain circumstances。cBTKi を含む導入・維持中の増悪にも', focus: ['bruin-mcl'] },
+              { reg: 'brexu-cel', label: 'CAR-T：brexu-cel', note: 'Useful in certain circumstances', focus: ['zuma2'] },
+              { reg: 'liso-cel', label: 'CAR-T：liso-cel', note: 'Useful in certain circumstances', focus: ['transcend-mcl'] },
+              { label: '二重特異性抗体：グロフィタマブ、モスネツズマブ＋ポラツズマブ ベドチン', note: 'Useful in certain circumstances。MCL では CRS が DLBCL より多い。CD20 陰性例では効果が乏しい' },
+            ],
+          },
+          {
+            sit: '2次治療に奏効した後の地固め',
+            opts: [
+              { label: '同種移植 ± ISRT（採取不良・骨髄浸潤の持続など選んだ例）、HDT/ASCR（未施行で選んだ例）、経過観察', note: '固定期間レジメンで CR の場合など（MANT-6A・6B）' },
+            ],
+          },
+          {
+            sit: '3次以降',
+            opts: [
+              { label: 'ソノロトクラクス', note: 'BTKi を含む2ライン以上の全身療法の後' },
+            ],
+          },
+        ],
+      },
+    },
+  },
+  /* ===================================================== BL ===================================================== */
+  bl: {
+    name: 'BL',
+    full: 'バーキットリンパ腫',
+    src: {
+      jsh: { ver: '第3.1版（2024年版）Web 版。2025年以降の国内承認は未反映', checked: '2026-11-30' },
+      nccn: { ver: 'B-Cell Lymphomas Version 4.2026（2026年5月20日）バーキットリンパ腫', checked: '2026-11-30' },
+    },
+    settings: {
+      '1l': {
+        jp: [
+          {
+            sit: '初回治療（強力化学療法）',
+            gn: 'R-CHOP（CHOP）では不十分。腫瘍崩壊症候群の予防（大量補液＋ラスブリカーゼ）と、髄液フローサイトメトリーを含む CNS 浸潤の評価が必須',
+            opts: [
+              { reg: 'da-epoch-r-bl', label: 'DA-EPOCH-R', note: '高齢・HIV 陽性でも有力。初発時に CNS 浸潤がある例は成績が劣り、大量 MTX を含むレジメンを優先（JSH CQ1・3）', focus: ['ctep9177', 'dunleavy-bl', 'hovon127'] },
+              { reg: 'codox-ivac', label: 'R-CODOX-M/R-IVAC（modified）', note: '大量 MTX・大量シタラビンを含む。国内の後方視的報告あり', focus: ['ly10', 'maruyama-codox', 'hovon127'] },
+              { reg: 'r-hcvad', label: 'R-hyper-CVAD/MA', focus: ['thomas-hcvad'] },
+              { reg: 'r-lmb', label: 'R＋LMB', note: 'リツキシマブの上乗せで EFS・OS が改善（LMBA02、ランダム化比較）', focus: ['lmba02'] },
+            ],
+          },
+          {
+            sit: '診断の確定前に治療を急ぐ場合',
+            opts: [
+              { label: 'CHOP で開始し、診断確定後に強力レジメンへ変更してよい', note: 'CHOP の完遂では予後不良（JSH CQ1）' },
+            ],
+          },
+          {
+            sit: '治療後の経過観察',
+            opts: [
+              { label: 'CR 後2年以降の定期画像検査は推奨されない', note: '再発の約9割は診断後1年以内。二次がんに注意（JSH CQ4）' },
+            ],
+          },
+        ],
+        jsh: [
+          {
+            sit: '未治療 BL の初回治療（CQ1、カテゴリー2A）',
+            gn: '治療強度を高めたレジメンのいずれか。レジメン間の第3相比較は Web 版の時点で未報告。CHOP 類似療法は不適',
+            opts: [
+              { reg: 'da-epoch-r-bl', label: 'DA-EPOCH-R', note: '初診時に CNS 病変がある例は大量 MTX を含む他のレジメンを優先', focus: ['ctep9177', 'dunleavy-bl'] },
+              { reg: 'codox-ivac', label: 'modified CODOX-M/IVAC＋R', focus: ['ly10', 'maruyama-codox'] },
+              { reg: 'r-hcvad', label: 'R-hyper-CVAD/MA', focus: ['thomas-hcvad'] },
+              { reg: 'r-lmb', label: 'リツキシマブ併用の根拠：LMB のランダム化試験', note: '3年 EFS 75% vs 62%、3年 OS 83% vs 70%', focus: ['lmba02'] },
+            ],
+          },
+          {
+            sit: '腫瘍崩壊症候群（CQ2、カテゴリー2A）',
+            opts: [
+              { label: '限局期かつ LDH 正常上限の2倍未満を除き高リスク → 大量補液とラスブリカーゼ' },
+            ],
+          },
+          {
+            sit: '中枢神経系浸潤（CQ3、カテゴリー2B）',
+            opts: [
+              { label: 'CNS 浸潤例は大量 MTX を含むレジメン。CNS 浸潤のない例に DA-EPOCH-R を行うなら MTX 髄注（計8回）', note: '3年 CNS 再発：CODOX-M/IVAC 4%、hyper-CVAD/MA 3%、DA-EPOCH-R 13%（米国の後方視的解析）' },
+            ],
+          },
+          {
+            sit: '治療後のフォローアップ（CQ4、カテゴリー2B）',
+            opts: [
+              { label: 'CR 獲得後2年以降の定期画像検査は推奨しない。二次がんなどの合併症に注意' },
+            ],
+          },
+        ],
+        nccn: [
+          {
+            sit: '60歳未満・低リスク',
+            gn: '低リスク＝LDH 正常 かつ Stage I（腹部外の単一腫瘤 <10 cm）または完全切除された腹部病変。全レジメンに CNS 予防を含む。CHOP は十分な治療ではない',
+            opts: [
+              { reg: 'codox-ivac', label: 'CODOX-M（原法または modified）＋R 3コース（IVAC なし）', focus: ['ly10'] },
+              { reg: 'da-epoch-r-bl', label: 'DA-EPOCH＋RR ×2 → PET', note: 'PET 陰性なら DA-EPOCH-RR を1コース追加（計3）、陽性なら DA-EPOCH-R ×4（計6）＋MTX 髄注', focus: ['ctep9177'] },
+              { reg: 'r-hcvad', label: 'HyperCVAD/MA＋R', focus: ['thomas-hcvad'] },
+            ],
+          },
+          {
+            sit: '60歳未満・高リスク',
+            gn: '高リスク＝Stage I で腹部腫瘤または腹部外腫瘤 >10 cm、または Stage II–IV。症候性 CNS 病変は CNS 移行性の薬剤を含む部分から開始',
+            opts: [
+              { reg: 'codox-ivac', label: 'CODOX-M と IVAC の交替＋MTX 髄注＋R', focus: ['ly10', 'hovon127'] },
+              { reg: 'r-hcvad', label: 'HyperCVAD/MA＋R', focus: ['thomas-hcvad'] },
+              { reg: 'da-epoch-r-bl', label: 'DA-EPOCH-R 6コース＋MTX 髄注', note: '強力な治療に耐えられない場合', focus: ['ctep9177', 'hovon127'] },
+            ],
+          },
+          {
+            sit: '60歳以上',
+            opts: [
+              { reg: 'da-epoch-r-bl', label: '低リスク：DA-EPOCH＋RR ×2 → PET（上と同じ）', focus: ['ctep9177'] },
+              { reg: 'da-epoch-r-bl', label: '高リスク：DA-EPOCH-R 6コース＋強化 MTX 髄注', note: '症候性 CNS 病変がある場合。試験は軟膜病変を含み、脳実質病変は除外', focus: ['ctep9177'] },
+            ],
+          },
+          {
+            sit: '治療後',
+            opts: [
+              { label: 'CR：治療終了後1年まで CT は6か月ごとまで、以後は臨床的に必要なときのみ（1年以降の再発はまれ）。高リスクは臨床試験での地固めも' },
+              { label: 'CR に至らない：臨床試験、または緩和 ISRT' },
+            ],
+          },
+        ],
+      },
+      rr: {
+        jp: [
+          {
+            sit: '再発・難治',
+            gn: '予後不良。初回治療抵抗性・6か月未満の早期再発は救援療法が効きにくい',
+            opts: [
+              { label: '救援化学療法 → 奏効例に自家移植', note: 'R-ICE、R-IVAC、R-hyper-CVAD/MA、DA-EPOCH-R、R-ESHAP など。レジメン間の優劣は不明。CR で自家移植（JSH CQ5）' },
+              { label: '同種移植', note: '難治例で条件が許せば検討' },
+              { label: '残存病変が限局していれば放射線治療の追加' },
+            ],
+          },
+          {
+            sit: '国内未承認・適応外（参考）',
+            off: true,
+            opts: [
+              { label: 'グロフィタマブ＋ポラツズマブ ベドチン（同種移植への橋渡し）', note: 'NCCN の2次治療の一つ。国内の効能は大細胞型B細胞リンパ腫のみ' },
+            ],
+          },
+        ],
+        jsh: [
+          {
+            sit: '治療抵抗性・再発（CQ5、カテゴリー2A）',
+            opts: [
+              { label: '救援化学療法後、奏効が得られれば移植治療', note: 'R＋ICE、hyper-CVAD/MA、DA-EPOCH、IVAC、ESHAP など。CR で自家移植（CIBMTR：5年 PFS 44%、OS 53%）。同種移植も難治例で検討' },
+            ],
+          },
+        ],
+        nccn: [
+          {
+            sit: '再発（適切な初回治療から6〜18か月超）',
+            gn: '確立した2次治療はない。臨床試験、2次治療、または BSC',
+            opts: [
+              { label: 'Other recommended：DA-EPOCH-R 6コース（未使用なら）＋強化 MTX 髄注、R-ICE、R-IVAC（未使用なら MTX 髄注）' },
+              { label: 'Useful in certain circumstances：大量シタラビン＋R、R-GDP、グロフィタマブ＋ポラツズマブ ベドチン（同種移植の候補への橋渡し）' },
+              { label: 'CR なら HDT/ASCR ± ISRT、または選んだ例で同種移植 ± ISRT。PR なら追加の2次治療または HDT/ASCR・同種移植' },
+            ],
+          },
+          {
+            sit: '6か月未満の再発・治療抵抗性',
+            opts: [
+              { label: '臨床試験、または BSC（緩和 ISRT を含む）' },
+            ],
+          },
+        ],
+      },
+    },
+  },
+  /* ===================================================== WM/LPL ===================================================== */
+  wm: {
+    name: 'WM/LPL',
+    full: '原発性マクログロブリン血症／リンパ形質細胞リンパ腫',
+    src: {
+      jsh: { ver: '第3.1版（2024年版）Web 版。2025年以降の国内承認は未反映（ザヌブルチニブの承認前）', checked: '2026-11-30' },
+      nccn: { ver: 'Waldenström Macroglobulinemia/Lymphoplasmacytic Lymphoma（B-Cell Lymphomas とは別冊）：PDF 未入手のため未掲載' },
+    },
+    settings: {
+      '1l': {
+        jp: [
+          {
+            sit: '無症状',
+            opts: [
+              { label: '無治療経過観察', note: 'IgM 値だけで治療を始めない。症状・合併症（Hb 10 g/dL 以下、血小板 10万/μL 未満、過粘稠度症候群、寒冷凝集素症、症候性末梢神経障害、アミロイドーシス、腎障害、症候性クリオグロブリン血症、B症状、症候性のリンパ節腫大・肝脾腫）で治療開始（JSH CQ1）' },
+            ],
+          },
+          {
+            sit: '過粘稠度症候群・IgM 4,000 mg/dL 以上',
+            opts: [
+              { label: '血漿交換 → 速やかに化学療法', note: 'JSH CQ2（カテゴリー1）。リツキシマブを含む治療では IgM flare を避けるため、1コース目（状況により2コース目も）のリツキシマブを控えることも考慮' },
+            ],
+          },
+          {
+            sit: '症候性 WM の初回治療',
+            gn: 'どのレジメンが優れるかのコンセンサスはない。固定期間の化学免疫療法か、BTK 阻害薬の継続投与かも結論は出ていない（JSH CQ3）。末梢神経障害ではボルテゾミブ・ビンクリスチンを避ける',
+            opts: [
+              { reg: 'br', label: 'BR', note: 'StiL の WM サブグループ（少数例）で R-CHOP より PFS が長い', focus: ['stil'] },
+              { reg: 'drc', label: 'DRC', focus: ['drc', 'ecwm1'] },
+              { reg: 'ibr-r-wm', label: 'イブルチニブ＋リツキシマブ', note: '2022年12月承認。PFS を延長（iNNOVATE）', focus: ['innovate', 'wal2002'] },
+              { reg: 'zanubrutinib', label: 'ザヌブルチニブ', note: '2024年12月承認。イブルチニブとの比較で VGPR 以上の差は有意でなく、心房細動などは少ない（ASPEN）', focus: ['aspen'] },
+              { reg: 'tirabrutinib', label: 'チラブルチニブ', note: '2020年8月承認（国内第2相）', focus: ['ono4059'] },
+              { reg: 'bdr', label: 'BDR（ボルテゾミブ併用）', note: '2018年3月承認。末梢神経障害に注意', focus: ['treon-bdr', 'ecwm1'] },
+              { reg: 'r-chop', label: 'R-CHOP' },
+              { reg: 'r-mono', label: 'リツキシマブ単剤', note: 'IgM flare に注意' },
+            ],
+          },
+        ],
+        jsh: [
+          {
+            sit: '治療開始の時期（CQ1、カテゴリー2A）',
+            opts: [
+              { label: 'WM に関連した臨床症状・合併症が出現した時点で治療を開始', note: '血清 IgM 値のみで治療介入を決めない' },
+            ],
+          },
+          {
+            sit: '血漿交換（CQ2、カテゴリー1）',
+            opts: [
+              { label: '症候性の過粘稠度症候群、またはリツキシマブを含む治療前の IgM 4,000 mg/dL 以上で血漿交換 → 速やかに化学療法' },
+            ],
+          },
+          {
+            sit: '未治療症候性 WM（CQ3、カテゴリー2A）',
+            gn: 'アルキル化薬・プロテアソーム阻害薬・抗体薬（リツキシマブ）の単剤または併用、BTK 阻害薬。どれが優れるかのコンセンサスはない。R 維持の意義は未確定',
+            opts: [
+              { reg: 'r-mono', label: '単剤：リツキシマブ' },
+              { reg: 'tirabrutinib', label: '単剤：チラブルチニブ', focus: ['ono4059'] },
+              { reg: 'drc', label: '併用：DRC', focus: ['drc'] },
+              { reg: 'r-chop', label: '併用：R-CHOP' },
+              { reg: 'br', label: '併用：BR', focus: ['stil'] },
+              { reg: 'bdr', label: '併用：BDR', focus: ['treon-bdr'] },
+              { reg: 'ibr-r-wm', label: '併用：R＋イブルチニブ', focus: ['innovate'] },
+              { reg: 'zanubrutinib', label: 'ランダム化試験として ASPEN を引用', note: 'Web 版はザヌブルチニブの国内承認（2024年12月）前の記載', focus: ['aspen'] },
+            ],
+          },
+        ],
+        nccn: [
+          {
+            sit: 'NCCN（未掲載）',
+            opts: [
+              { label: 'WM/LPL の NCCN ガイドラインは B-Cell Lymphomas とは別冊で、PDF を入手していないため載せていない' },
+            ],
+          },
+        ],
+      },
+      rr: {
+        jp: [
+          {
+            sit: '再燃・再発',
+            gn: '無治療期間が長ければ初回と同じ治療の再実施を考慮。奏効期間が短い・抵抗性なら初回と異なる薬剤（JSH CQ4）',
+            opts: [
+              { reg: 'ibrutinib', label: 'イブルチニブ単剤', focus: ['treon-ibr'] },
+              { reg: 'ibr-r-wm', label: 'イブルチニブ＋リツキシマブ', focus: ['innovate', 'wal2002'] },
+              { reg: 'zanubrutinib', label: 'ザヌブルチニブ', focus: ['aspen'] },
+              { reg: 'tirabrutinib', label: 'チラブルチニブ', focus: ['ono4059'] },
+              { reg: 'br', label: 'BR' },
+              { reg: 'drc', label: 'DRC' },
+              { reg: 'bdr', label: 'BDR（ボルテゾミブ併用）', focus: ['treon-bdr'] },
+              { reg: 'r-mono', label: 'リツキシマブ単剤' },
+            ],
+          },
+          {
+            sit: '移植',
+            opts: [
+              { label: '自家移植・同種移植は一部の選ばれた例で選択肢になりうる', note: '適応・時期は未確立で、臨床試験として行うのが望ましい。自家移植を考える場合はフルダラビンを避ける（JSH CQ4）' },
+            ],
+          },
+          {
+            sit: '国内未承認・適応外（参考）',
+            off: true,
+            opts: [
+              { label: 'アカラブルチニブ、ピルトブルチニブ', note: 'WM/LPL に国内承認なし' },
+            ],
+          },
+        ],
+        jsh: [
+          {
+            sit: '再燃・再発時の救援療法（CQ4、カテゴリー2A）',
+            gn: 'リツキシマブ単剤、アルキル化薬・プロテアソーム阻害薬・BTK 阻害薬・プリンアナログ、およびこれらと抗体薬の併用。ランダム化比較試験はなく、臨床試験も選択肢',
+            opts: [
+              { reg: 'ibrutinib', label: 'BTK 阻害薬', focus: ['treon-ibr'] },
+              { reg: 'tirabrutinib', label: 'BTK 阻害薬（チラブルチニブ）', focus: ['ono4059'] },
+              { reg: 'r-mono', label: 'リツキシマブ単剤' },
+              { label: '奏効期間が長ければ初回と同じ治療、短い・抵抗性なら異なる薬剤。移植は選んだ例で臨床試験として' },
+            ],
+          },
+        ],
+        nccn: [
+          {
+            sit: 'NCCN（未掲載）',
+            opts: [
+              { label: 'WM/LPL の NCCN ガイドラインは B-Cell Lymphomas とは別冊で、PDF を入手していないため載せていない' },
+            ],
+          },
+        ],
+      },
+    },
+  },
+  /* ===================================================== HL ===================================================== */
+  hl: {
+    name: 'HL',
+    full: 'ホジキンリンパ腫',
+    src: {
+      jsh: { ver: '第3.1版（2024年版）Web 版。2025年以降の国内承認は未反映', checked: '2026-11-30' },
+      nccn: { ver: 'Hodgkin Lymphoma（B-Cell Lymphomas とは別冊）：PDF 未入手のため未掲載' },
+    },
+    settings: {
+      '1l': {
+        jp: [
+          {
+            sit: '限局期・予後良好（古典的 HL）',
+            gn: '限局期・進行期とも放射線単独は推奨しない。照射は ISRT（JSH）',
+            opts: [
+              { reg: 'abvd2-rt', label: 'ABVD ×2 → ISRT 20 Gy', note: '中間 PET 陰性でも、放射線を省くと PFS が低く非劣性を示せなかった（H10）', focus: ['hd10', 'h10'] },
+              { label: 'ABVD ×6（放射線なし）', note: 'bulky 病変がない場合の選択肢（JSH CQ2、カテゴリー2B）。放射線の晩期毒性を避けたい若年者など' },
+            ],
+          },
+          {
+            sit: '限局期・予後不良（古典的 HL）',
+            opts: [
+              { reg: 'abvd4-rt', label: 'ABVD ×4 → ISRT 30 Gy', focus: ['hd11', 'h10'] },
+              { label: '中間 PET による層別化', note: 'JSH CQ4・CQ8（カテゴリー2B／2A）' },
+            ],
+          },
+          {
+            sit: '進行期（古典的 HL）',
+            gn: 'JSH CQ6（カテゴリー1）：中間 PET による層別化、または A＋AVD',
+            opts: [
+              { reg: 'a-avd', label: 'A＋AVD（BV＋AVD）', note: '2018年承認。修正 PFS・OS を改善（ECHELON-1）。G-CSF の一次予防を行う', focus: ['echelon1'] },
+              { reg: 'pet-abvd', label: '中間 PET による層別化（ABVD → AVD／増量 BEACOPP）', note: 'PET-2 陰性なら ブレオマイシンを省いて AVD も可（RATHL）。陽性は増量 BEACOPP（JCOG1305 は60歳以下）', focus: ['rathl', 'jcog1305'] },
+              { reg: 'abvd', label: 'ABVD（ABVd）6〜8コース', note: '中間 PET による層別化を行わない場合（60歳超など）。国内ではダカルバジン減量の ABVd も（JCOG9305）', focus: ['jcog9305'] },
+            ],
+          },
+          {
+            sit: '高齢者（60歳以上）の進行期',
+            gn: '併存疾患を考慮し、有害事象に注意（JSH CQ7、カテゴリー2B）',
+            opts: [
+              { reg: 'abvd', label: 'A(B)VD', note: 'ブレオマイシン肺毒性に注意（PET-2 陰性なら AVD）', focus: ['rathl'] },
+              { reg: 'a-avd', label: 'A＋AVD', note: 'ECHELON-1 の60歳以上では修正 PFS に有意差なし。発熱性好中球減少・末梢神経障害が多い', focus: ['echelon1'] },
+            ],
+          },
+          {
+            sit: '結節性リンパ球優位型（NLPHL）の限局期',
+            opts: [
+              { label: 'ISRT', note: 'JSH CQ5（カテゴリー2A）' },
+            ],
+          },
+          {
+            sit: '国内未承認・適応外（参考）',
+            off: true,
+            opts: [
+              { reg: 'n-avd', label: 'N＋AVD（ニボルマブ＋AVD）', note: 'BV＋AVD より PFS を改善（S1826、12歳以上の III・IV期）。国内では未承認', focus: ['s1826'] },
+              { reg: 'brecadd', label: 'BrECADD（PET で層別化）', note: '増量 BEACOPP と比べて PFS は非劣性で毒性が少ない（HD21、60歳以下）。BV の国内の用法は AVD 併用のみ', focus: ['hd21'] },
+            ],
+          },
+        ],
+        jsh: [
+          {
+            sit: '限局期 CHL の標準治療（CQ1、カテゴリー1）',
+            opts: [
+              { label: '予後良好群・予後不良群とも化学療法と放射線療法の併用（CMT）' },
+            ],
+          },
+          {
+            sit: 'bulky のない限局期 CHL（CQ2、カテゴリー2B）',
+            opts: [
+              { label: '放射線療法を省いた ABVD 6コースも選択肢の一つ' },
+            ],
+          },
+          {
+            sit: '限局期・予後良好群（CQ3、カテゴリー2A）',
+            opts: [
+              { reg: 'abvd2-rt', label: 'ABVD 2コース後の ISRT', note: 'HD10（ABVD ×2＋IFRT 20 Gy）。ABVD の薬剤を減らすと劣る（HD13）。中間 PET 陰性でも RT は省略できない（H10F）', focus: ['hd10', 'h10'] },
+            ],
+          },
+          {
+            sit: '限局期・予後不良群（CQ4）',
+            opts: [
+              { reg: 'abvd4-rt', label: 'ABVD 4コース＋ISRT（カテゴリー2A）', note: 'HD11（ABVD ×4＋IFRT 30 Gy）', focus: ['hd11'] },
+              { label: '中間 PET による層別化（カテゴリー2B）', note: 'CQ8' },
+            ],
+          },
+          {
+            sit: '限局期 NLPHL（CQ5、カテゴリー2A）',
+            opts: [
+              { label: 'ISRT' },
+            ],
+          },
+          {
+            sit: '初発進行期 CHL（CQ6、カテゴリー1）',
+            opts: [
+              { reg: 'pet-abvd', label: '中間 PET による層別化（ABVD または ABVD/増量 BEACOPP）', note: 'JCOG1305：2年 PFS 84.8%（全適格）、84.2%（PET-2 陽性）。RATHL：PET-2 陰性で AVD への切り替えも選択肢', focus: ['jcog1305', 'rathl'] },
+              { reg: 'a-avd', label: 'ブレンツキシマブ ベドチン併用 AVD', note: '修正 PFS・OS の改善。二次がん・BLM 肺毒性の懸念も。G-CSF の一次予防を推奨', focus: ['echelon1'] },
+              { reg: 'abvd', label: '60歳超で層別化を行わない場合は ABVD（6〜8コース）も選択肢', note: 'ABVd（JCOG9305）は CR 81%、5年 PFS 78.4%', focus: ['jcog9305'] },
+            ],
+          },
+          {
+            sit: '高齢者（60歳以上）の進行期 CHL（CQ7、カテゴリー2B）',
+            opts: [
+              { reg: 'abvd', label: 'A(B)VD' },
+              { reg: 'a-avd', label: 'ブレンツキシマブ ベドチン併用 AVD', note: 'ECHELON-1 の60歳以上で修正 PFS に有意差なし', focus: ['echelon1'] },
+            ],
+          },
+          {
+            sit: '中間 PET による層別化（CQ8、カテゴリー2A）',
+            opts: [
+              { reg: 'pet-abvd', label: '限局期予後不良群・進行期で推奨される選択肢', note: '限局期予後良好群で PET 陰性例の RT 省略は非劣性を示せず。RATHL で BLM 省略の非劣性', focus: ['rathl', 'h10'] },
+            ],
+          },
+          {
+            sit: '進行期の地固め ISRT（CQ9、カテゴリー4）',
+            opts: [
+              { label: '化学療法後の PET で CMR が得られた例への ISRT は推奨しない' },
+            ],
+          },
+        ],
+        nccn: [
+          {
+            sit: 'NCCN（未掲載）',
+            opts: [
+              { label: 'Hodgkin Lymphoma の NCCN ガイドラインは B-Cell Lymphomas とは別冊で、PDF を入手していないため載せていない' },
+            ],
+          },
+        ],
+      },
+      rr: {
+        jp: [
+          {
+            sit: '移植適応（おおむね65〜70歳まで）',
+            opts: [
+              { reg: 'salvage-asct-hl', label: '救援化学療法 → 自家移植', note: '初回治療奏効例は ICE・GDP・DHAP・ESHAP・CHASE など。化学療法感受性例で自家移植が FFTF を改善、OS に有意差なし（HD-R1）', focus: ['hd-r1'] },
+              { reg: 'bv-consol', label: '高リスク例の移植後 BV 地固め', note: 'PFS を改善、OS に有意差なし（AETHERA）', focus: ['aethera'] },
+            ],
+          },
+          {
+            sit: '初回治療抵抗・救援化学療法が効かない、移植非適応、自家移植後の再発',
+            opts: [
+              { reg: 'bv', label: 'ブレンツキシマブ ベドチン単剤', focus: ['sg035'] },
+              { reg: 'pembrolizumab', label: 'ペムブロリズマブ', note: 'BV より PFS を延長（KEYNOTE-204）', focus: ['keynote204'] },
+              { reg: 'nivolumab', label: 'ニボルマブ', focus: ['checkmate205'] },
+              { label: '同種移植', note: '自家移植後の再発で救援が奏効した例。PD-1 抗体の前後投与は GVHD などのリスク上昇（JSH CQ13）' },
+            ],
+          },
+          {
+            sit: '国内未承認・適応外（参考）',
+            off: true,
+            opts: [
+              { label: 'BV を同時併用する救援（BV＋ICE・ESHAP・ベンダムスチン・ゲムシタビン、BV＋ニボルマブ）', note: 'JSH 2024 CQ12：保険適用外かつ日本人のエビデンスはなく、日常診療では行わない' },
+            ],
+          },
+        ],
+        jsh: [
+          {
+            sit: '再発・難治 CHL（CQ10、カテゴリー2B）',
+            gn: '自家移植の適応（年齢を含む）、前治療の奏効期間・有害事象を考慮して選ぶ',
+            opts: [
+              { reg: 'salvage-asct-hl', label: '従来の救援化学療法（ICE、GDP、DHAP、CHASE、ゲムシタビン単独など）' },
+              { reg: 'bv', label: 'ブレンツキシマブ ベドチン', note: '自家移植後の第2相：ORR 75%、CR 34%', focus: ['sg035'] },
+              { reg: 'nivolumab', label: 'ニボルマブ', note: '自家移植後の第2相：ORR 69%', focus: ['checkmate205'] },
+              { reg: 'pembrolizumab', label: 'ペムブロリズマブ', focus: ['keynote204'] },
+            ],
+          },
+          {
+            sit: '60歳未満の初回再発（CQ11、カテゴリー2A）',
+            opts: [
+              { reg: 'salvage-asct-hl', label: '救援化学療法が奏効すれば自家移植', note: 'HD-R1：化学療法感受性例で FFTF 改善、OS に有意差なし', focus: ['hd-r1'] },
+              { reg: 'bv-consol', label: '移植後再発の高リスク例に BV 地固め', note: 'PFS 改善、OS に有意差なし', focus: ['aethera'] },
+            ],
+          },
+          {
+            sit: '自家移植前の救援療法（CQ12、カテゴリー2B）',
+            opts: [
+              { reg: 'salvage-asct-hl', label: '初回治療奏効例：ICE、GDP、DHAP、ESHAP、CHASE など' },
+              { reg: 'bv', label: '初回治療抵抗・救援化学療法が効かない例：BV、ニボルマブ、ペムブロリズマブ', focus: ['sg035'] },
+              { label: 'BV 同時併用レジメンは保険適用外で、日常診療として実施すべきではない' },
+            ],
+          },
+          {
+            sit: '自家移植後の再発（CQ13、カテゴリー2B）',
+            opts: [
+              { label: '救援化学療法が奏効すれば同種移植が選択肢（適応に十分な注意）' },
+            ],
+          },
+        ],
+        nccn: [
+          {
+            sit: 'NCCN（未掲載）',
+            opts: [
+              { label: 'Hodgkin Lymphoma の NCCN ガイドラインは B-Cell Lymphomas とは別冊で、PDF を入手していないため載せていない' },
+            ],
+          },
+        ],
+      },
+    },
+  },
   /* ===================================================== 多発性骨髄腫 ===================================================== */
   mm: {
     name: 'MM',
@@ -947,229 +1905,6 @@ const DISEASES = {
       },
     },
   },
-  /* ===================================================== マントル細胞リンパ腫 ===================================================== */
-  mcl: {
-    name: 'MCL',
-    full: 'マントル細胞リンパ腫',
-    src: {
-      jsh: { ver: '第3.1版（2024年版）Web 版。2025年以降の国内承認は未反映', checked: '2026-11-24' },
-      nccn: { ver: 'B-Cell Lymphomas Version 4.2026（2026年5月20日）マントル細胞リンパ腫', checked: '2026-11-24' },
-    },
-    settings: {
-      '1l': {
-        jp: [
-          {
-            sit: '限局期（I期・II期の非巨大腫瘤）',
-            gn: '限局期はまれ。比較試験はなく、後方視的解析が根拠',
-            opts: [
-              { label: '放射線療法（ISRT）単独、または化学免疫療法との併用', note: 'JSH 2024 CQ1（カテゴリー2B）' },
-            ],
-          },
-          {
-            sit: '無症状・緩徐な経過（白血病型非節性など）',
-            opts: [
-              { label: '無治療経過観察', note: '症状・治療適応が出たら治療。診断時に緩徐な例を見分ける方法は確立していない（JSH 2024 CQ2）' },
-            ],
-          },
-          {
-            sit: '進行期・移植適応（おおむね65歳以下）',
-            gn: '大量シタラビンを含む導入 → 奏効例に自家移植 → リツキシマブ維持',
-            opts: [
-              { reg: 'hdac-asct', label: '大量シタラビンを含む導入 → 自家移植', note: 'R-CHOP/R-DHAP 交替、R-High-CHOP/CHASER（JCOG0406）など。大量シタラビンの添付文書上の効能は再発・難治例', focus: ['mcl-younger', 'nordic2', 'jcog0406'] },
-              { reg: 'r-maint-asct', label: '自家移植後のリツキシマブ維持', note: '国内の用法は8週ごと最大12回（LyMa は3年）', focus: ['lyma'] },
-            ],
-          },
-          {
-            sit: '進行期・移植非適応（高齢など）',
-            opts: [
-              { reg: 'a-br', label: 'アカラブルチニブ＋BR → R 維持', note: '2025年8月承認。BR より PFS を延長、OS は差なし（ECHO、65歳以上）', focus: ['echo'] },
-              { reg: 'i-br', label: 'イブルチニブ＋BR → R 維持', note: '2023年2月承認。PFS は延長したが OS は改善せず（SHINE、65歳以上）', focus: ['shine'] },
-              { reg: 'br', label: 'BR', note: 'R-CHOP より PFS が長い（StiL・BRIGHT の MCL サブグループ）。BR 後の R 維持のエビデンスは一定しない', focus: ['stil', 'bright'] },
-              { reg: 'vr-cap', label: 'VR-CAP', note: 'R-CHOP より PFS・OS を改善（LYM-3002）。VR-CAP 後の維持は未評価', focus: ['lym3002'] },
-              { reg: 'r-chop-rm', label: 'R-CHOP → リツキシマブ維持', note: 'R-CHOP 奏効例で R 維持が OS を改善（European MCL Elderly）', focus: ['mcl-elderly'] },
-            ],
-          },
-          {
-            sit: '国内未承認・適応外（参考）',
-            off: true,
-            opts: [
-              { reg: 'i-rchop-rdhap', label: 'イブルチニブ＋R-CHOP/R-DHAP（± 自家移植）→ イブルチニブ維持', note: 'TRIANGLE。イブルチニブの化学療法併用の国内承認は BR のみ', focus: ['triangle'] },
-              { reg: 'i-r', label: 'イブルチニブ＋リツキシマブ', note: '化学療法なしの初回治療（ENRICH、60歳以上）', focus: ['enrich'] },
-              { reg: 'zov', label: 'ザヌブルチニブ＋オビヌツズマブ＋ベネトクラクス（TP53 変異）', note: 'BOVen（単群 25例）。3剤とも MCL に国内承認なし', focus: ['boven'] },
-            ],
-          },
-        ],
-        jsh: [
-          {
-            sit: 'I・II期（CQ1、カテゴリー2B）',
-            opts: [
-              { label: '放射線療法単独、または combined-modality therapy', note: '「慎重に判断された限局期MCL」に推奨。比較試験はない' },
-            ],
-          },
-          {
-            sit: '緩徐な経過（CQ2、カテゴリー2B）',
-            opts: [
-              { label: '無治療経過観察', note: '緩徐な経過を呈する例では選択肢。診断時の同定は困難' },
-            ],
-          },
-          {
-            sit: '若年（65歳以下）の進行期（CQ3、カテゴリー1）',
-            gn: 'リツキシマブと大量シタラビンを含む導入 → 奏効例に自家移植併用大量化学療法 → リツキシマブ維持',
-            opts: [
-              { reg: 'hdac-asct', label: '大量シタラビンを含む導入 → 自家移植', note: 'MCL Younger、Nordic MCL2、JCOG0406（R-High-CHOP/CHASER）など。R-hyper-CVAD/MA は毒性が多い', focus: ['mcl-younger', 'nordic2', 'jcog0406'] },
-              { reg: 'r-maint-asct', label: '自家移植後のリツキシマブ維持（CQ5、カテゴリー1）', note: '最適な期間は不明。試験は3年、国内の承認は2年', focus: ['lyma'] },
-              { reg: 'i-rchop-rdhap', label: 'イブルチニブ併用（TRIANGLE）', note: '治療成績の改善が示されたが「本邦では適用外」と記載', focus: ['triangle'] },
-            ],
-          },
-          {
-            sit: '66歳以上、または強力化学療法の適応とならない進行期（CQ4、カテゴリー2A）',
-            opts: [
-              { reg: 'br', label: 'BR', focus: ['stil', 'bright'] },
-              { reg: 'r-chop-rm', label: 'R-CHOP → リツキシマブ維持（CQ5、カテゴリー1）', note: 'R-CHOP 奏効例は R 維持で OS が改善。試験の維持は増悪までで、国内の承認期間と異なる', focus: ['mcl-elderly'] },
-              { reg: 'vr-cap', label: 'VR-CAP', focus: ['lym3002'] },
-              { reg: 'i-br', label: 'I＋BR（イブルチニブ＋BR）', note: 'PFS は延長、OS に差なし。有害事象による死亡が多い', focus: ['shine'] },
-            ],
-          },
-        ],
-        nccn: [
-          {
-            sit: 'Stage I・II（非巨大腫瘤）',
-            gn: '限局期は極めてまれ',
-            opts: [
-              { label: 'ISRT、または less aggressive induction ± ISRT', note: 'Stage I・連続する II期' },
-              { label: 'less aggressive induction、または高度に選んだ例で active surveillance', note: '非連続の II期' },
-            ],
-          },
-          {
-            sit: 'Indolent（白血病型非節性 CLL 様、消化管・血液/骨髄のみ、低腫瘍量、Ki-67 <10%）',
-            opts: [
-              { label: '無症状なら active surveillance', note: '症状・治療適応が出たら再生検と TP53 シーケンスで形質転化を評価し、TP53 の状態に応じて治療' },
-            ],
-          },
-          {
-            sit: 'TP53 野生型の進行期：aggressive induction に適する例',
-            gn: 'CR で MRD 陰性（10⁻⁶ 未満）なら HDT/ASCR を行わず維持へ。MRD 陽性なら HDT/ASCR を考慮。PR なら化学免疫療法で CR を目指すか、cBTKi 未使用なら cBTKi（preferred）を増悪まで',
-            opts: [
-              { reg: 'i-rchop-rdhap', label: 'TRIANGLE レジメン（CHOP/cBTKi＋R と R-DHA＋プラチナの交替 → R＋cBTKi 維持）', note: 'Preferred。cBTKi はアカラブルチニブ・イブルチニブ・ザヌブルチニブ（TRIANGLE で評価されたのはイブルチニブ）', focus: ['triangle'] },
-              { reg: 'hdac-asct', label: 'NORDIC（maxi-CHOP＋R と大量シタラビン＋R の交替）、LyMA（R-DHA＋プラチナ ×4 → PET で CR でなければ R-CHOP）、BR → 大量シタラビン＋R', note: 'Preferred（アルファベット順）', focus: ['nordic2', 'mcl-younger'] },
-              { label: 'RBAC500（BR＋低用量シタラビン）', note: 'Other recommended' },
-              { reg: 'r-maint-asct', label: '維持：リツキシマブ 8週ごと 3年 ± cBTKi 2年', note: 'HDT/ASCR 後または aggressive induction 後。イブルチニブ維持の利益は TRIANGLE のレジメン後のみ確認', focus: ['lyma', 'triangle'] },
-            ],
-          },
-          {
-            sit: 'TP53 野生型の進行期：aggressive induction に適さない例（less aggressive）',
-            gn: 'CR ならリツキシマブ維持を考慮。PR なら化学免疫療法で CR を目指すか、cBTKi 未使用なら cBTKi（preferred）を増悪まで',
-            opts: [
-              { reg: 'a-br', label: 'アカラブルチニブ（継続）/BR → R 維持（2年）', note: 'Preferred', focus: ['echo'] },
-              { label: 'アカラブルチニブ（継続）＋リツキシマブ', note: 'Preferred' },
-              { reg: 'br', label: 'BR', note: 'Preferred。SHINE ではイブルチニブ追加で PFS は延長したが、リンパ腫以外の死亡が多く OS は改善せず', focus: ['stil', 'bright', 'shine'] },
-              { reg: 'r-chop-rm', label: 'CHOP＋R → R 維持', note: 'Other recommended。維持は8週ごと 2〜3年（CHOP＋R 後は category 1、BR ± アカラブルチニブ後も）', focus: ['mcl-elderly'] },
-              { reg: 'i-r', label: 'イブルチニブ（継続）＋R → R 維持（2年）', note: 'Other recommended', focus: ['enrich'] },
-              { label: 'レナリドミド（継続）＋リツキシマブ', note: 'Other recommended' },
-              { reg: 'vr-cap', label: 'VR-CAP', note: 'Other recommended。VR-CAP 後の R 維持は評価されていない', focus: ['lym3002'] },
-            ],
-          },
-          {
-            sit: 'TP53 変異の進行期',
-            gn: '従来治療（移植を含む）で予後不良。臨床試験を強く推奨',
-            opts: [
-              { reg: 'zov', label: 'ベネトクラクス/ザヌブルチニブ＋オビヌツズマブ', note: '全例に適する', focus: ['boven'] },
-              { reg: 'i-rchop-rdhap', label: 'TRIANGLE レジメン（固定期間）→ R＋cBTKi 維持', note: 'aggressive induction に適する例', focus: ['triangle'] },
-              { label: 'アカラブルチニブ（継続）＋リツキシマブ', note: 'aggressive induction に適さない例' },
-            ],
-          },
-        ],
-      },
-      rr: {
-        jp: [
-          {
-            sit: '再発・難治：BTK 阻害薬が未使用',
-            opts: [
-              { reg: 'acalabrutinib', label: 'アカラブルチニブ', note: '2025年8月承認', focus: ['ace-ly-004'] },
-              { reg: 'ibrutinib', label: 'イブルチニブ', note: 'テムシロリムスより PFS を延長（RAY）', focus: ['ray', 'pcyc1104'] },
-              { reg: 'i-ven', label: 'イブルチニブ＋ベネトクラクス', note: '2025年3月承認。イブルチニブ単剤より PFS を延長（SYMPATICO）', focus: ['sympatico'] },
-              { label: 'ベンダムスチン（± リツキシマブ）、多剤併用化学療法（GDP など）', note: 'JSH 2024 CQ6 の推奨。前治療と奏効期間を考えて選ぶ' },
-            ],
-          },
-          {
-            sit: 'BTK 阻害薬の治療後（抵抗性・不耐容）',
-            opts: [
-              { reg: 'pirtobrutinib', label: 'ピルトブルチニブ', note: '2024年6月承認（他の BTK 阻害剤に抵抗性又は不耐容）。PFS 中央値 7.4か月（BRUIN）', focus: ['bruin-mcl'] },
-              { reg: 'liso-cel', label: 'liso-cel（ブレヤンジ）', note: '2026年4月3日に MCL を追加。CD19 CAR-T 歴がなく、抗 CD20 抗体を含む多剤併用療法の治療歴がある例', focus: ['transcend-mcl'] },
-            ],
-          },
-          {
-            sit: '同種移植',
-            opts: [
-              { label: '同種造血幹細胞移植（選んだ例）', note: '非再発死亡は多いが持続寛解の可能性（JSH 2024 CQ7、カテゴリー2B）' },
-            ],
-          },
-          {
-            sit: '国内未承認・適応外（参考）',
-            off: true,
-            opts: [
-              { reg: 'brexu-cel', label: 'brexu-cel（テカルタス）', note: '2026年8月に国内承認申請', focus: ['zuma2'] },
-              { label: 'ザヌブルチニブ', note: '国内では CLL・WM のみ承認' },
-              { label: 'レナリドミド＋リツキシマブ', note: 'レナリドミドの国内効能に MCL なし' },
-              { label: 'グロフィタマブ、モスネツズマブ＋ポラツズマブ ベドチン、ソノロトクラクス', note: 'MCL に国内承認なし' },
-            ],
-          },
-        ],
-        jsh: [
-          {
-            sit: '再発・難治（CQ6、カテゴリー2B）',
-            gn: '標準治療は確立していない。前治療の薬剤と奏効期間を考えて選ぶ。2025年以降の承認（アカラブルチニブ、イブルチニブ＋ベネトクラクス、liso-cel）は未反映',
-            opts: [
-              { reg: 'ibrutinib', label: 'イブルチニブ', focus: ['pcyc1104', 'ray'] },
-              { reg: 'pirtobrutinib', label: 'ピルトブルチニブ', note: 'BTK 阻害薬の既治療例', focus: ['bruin-mcl'] },
-              { label: 'ベンダムスチン、ボルテゾミブ（単剤またはリツキシマブ併用）、GDP などの多剤併用' },
-              { reg: 'i-ven', label: 'ベネトクラクス併用', note: '良好な成績が報告されているが「本邦適用外」と記載（2025年3月の承認前の版）', focus: ['sympatico'] },
-            ],
-          },
-          {
-            sit: '同種移植（CQ7、カテゴリー2B）',
-            opts: [
-              { label: '同種造血幹細胞移植', note: '現時点で治療選択肢の一つ。60歳以下で考慮（アルゴリズム）。非再発死亡による早期死亡に注意' },
-            ],
-          },
-        ],
-        nccn: [
-          {
-            sit: '2次以降の治療',
-            gn: 'cBTKi 未使用または cBTKi を含む治療から 24か月を超えた再発は cBTKi を含む治療など、cBTKi 中の増悪・24か月以内の早期再発は非共有結合型 BTKi や CAR-T などへ（MANT-6A・6B）',
-            opts: [
-              { reg: 'acalabrutinib', label: 'cBTKi（継続）：アカラブルチニブ、ザヌブルチニブ', note: 'Preferred', focus: ['ace-ly-004'] },
-              { label: 'レナリドミド（継続）＋リツキシマブ', note: 'Preferred' },
-              { reg: 'ibrutinib', label: 'cBTKi（継続）：イブルチニブ ± リツキシマブ', note: 'Other recommended。他の B 細胞腫瘍の直接比較でアカラブルチニブ・ザヌブルチニブは毒性が少ない', focus: ['ray', 'pcyc1104'] },
-              { reg: 'i-ven', label: 'イブルチニブ（継続）/ベネトクラクス', note: 'Useful in certain circumstances', focus: ['sympatico'] },
-              { label: 'BR、ボルテゾミブ ± R、DHA＋プラチナ＋R、GEMOX＋R、RBAC500、ベネトクラクス ± R', note: 'Useful in certain circumstances（ベンダムスチン既治療なら BR・RBAC500 は勧めない）' },
-            ],
-          },
-          {
-            sit: 'cBTKi 後の増悪',
-            opts: [
-              { reg: 'pirtobrutinib', label: '非共有結合型 BTKi：ピルトブルチニブ', note: 'Useful in certain circumstances。cBTKi を含む導入・維持中の増悪にも', focus: ['bruin-mcl'] },
-              { reg: 'brexu-cel', label: 'CAR-T：brexu-cel', note: 'Useful in certain circumstances', focus: ['zuma2'] },
-              { reg: 'liso-cel', label: 'CAR-T：liso-cel', note: 'Useful in certain circumstances', focus: ['transcend-mcl'] },
-              { label: '二重特異性抗体：グロフィタマブ、モスネツズマブ＋ポラツズマブ ベドチン', note: 'Useful in certain circumstances。MCL では CRS が DLBCL より多い。CD20 陰性例では効果が乏しい' },
-            ],
-          },
-          {
-            sit: '2次治療に奏効した後の地固め',
-            opts: [
-              { label: '同種移植 ± ISRT（採取不良・骨髄浸潤の持続など選んだ例）、HDT/ASCR（未施行で選んだ例）、経過観察', note: '固定期間レジメンで CR の場合など（MANT-6A・6B）' },
-            ],
-          },
-          {
-            sit: '3次以降',
-            opts: [
-              { label: 'ソノロトクラクス', note: 'BTKi を含む2ライン以上の全身療法の後' },
-            ],
-          },
-        ],
-      },
-    },
-  },
 };
 
 /* ===================================================== 治療法 ===================================================== */
@@ -1237,21 +1972,20 @@ const REGIMENS = {
     dose: ['エトポシド・ビンクリスチン・ドキソルビシンを96時間持続点滴。好中球・血小板の最低値でコースごとに用量を調整。21日ごと'],
     trials: ['calgb50303'],
   },
-
   /* ---------- DLBCL 再発・難治 ---------- */
   'axi-cel': {
     name: 'axi-cel',
     full: 'アキシカブタゲン シロルユーセル（CD19 CAR-T、CD28 共刺激）',
-    jp: '国内承認：2021年1月（再発・難治の大細胞型B細胞リンパ腫）、2022年12月に2次治療へ拡大。国内では濾胞性リンパ腫（形質転換を除く）への承認なし',
+    jp: '国内承認：2021年1月（再発・難治の大細胞型B細胞リンパ腫）、2022年12月に2次治療へ拡大。国内では濾胞性リンパ腫（形質転換を除く）・辺縁帯リンパ腫への承認なし',
     dose: ['白血球アフェレーシス → 製造中にブリッジング治療 → リンパ球除去化学療法（フルダラビン＋シクロホスファミド）→ 単回静注'],
     trials: ['zuma7', 'zuma1', 'zuma5'],
   },
   'liso-cel': {
     name: 'liso-cel',
     full: 'リソカブタゲン マラルユーセル（CD19 CAR-T、4-1BB 共刺激、CD4:CD8 = 1:1）',
-    jp: '国内承認：再発・難治の大細胞型B細胞リンパ腫（2次治療［初回抵抗性・早期再発］にも適応拡大。条件の詳細は添付文書・最適使用推進ガイドラインで確認）、2024年8月に再発・難治の濾胞性リンパ腫（grade 1・2・3A）を追加、2026年4月3日に再発・難治のマントル細胞リンパ腫を追加（抗 CD20 抗体を含む多剤併用療法の治療歴が必要）。CD19 標的 CAR-T の治療歴がない患者に限る',
+    jp: '国内承認：再発・難治の大細胞型B細胞リンパ腫（2次治療［初回抵抗性・早期再発］にも適応拡大。条件の詳細は添付文書・最適使用推進ガイドラインで確認）、2024年8月に再発・難治の濾胞性リンパ腫（grade 1・2・3A）を追加、2026年4月3日に再発・難治のマントル細胞リンパ腫（抗 CD20 抗体を含む多剤併用療法の治療歴が必要）と再発・難治の辺縁帯リンパ腫を追加。CD19 標的 CAR-T の治療歴がない患者に限る',
     dose: ['白血球アフェレーシス → ブリッジング治療 → リンパ球除去化学療法（フルダラビン＋シクロホスファミド）→ 単回静注'],
-    trials: ['transform', 'pilot', 'transcend', 'transcend-fl', 'transcend-mcl'],
+    trials: ['transform', 'pilot', 'transcend', 'transcend-fl', 'transcend-mcl', 'transcend-mzl'],
   },
   'tisa-cel': {
     name: 'tisa-cel',
@@ -1332,7 +2066,6 @@ const REGIMENS = {
     dose: ['0.15 mg/kg を21日ごと 2回 → 0.075 mg/kg を21日ごと'],
     trials: ['lotis2'],
   },
-
   /* ---------- FL ---------- */
   isrt: {
     name: '放射線療法（ISRT）',
@@ -1353,7 +2086,7 @@ const REGIMENS = {
     full: 'リツキシマブ 375 mg/m² 週1回 ×4（± 維持）',
     jp: 'リツキシマブは CD20 陽性の B細胞性非ホジキンリンパ腫に国内承認あり',
     dose: ['375 mg/m² を週1回 4回。英国試験では以後2か月ごとの維持（2年）も検討'],
-    trials: ['ardeshna'],
+    trials: ['ardeshna', 'kalpadakis', 'ielsg19'],
   },
   'g-chemo': {
     name: 'G-化学療法',
@@ -2023,9 +2756,9 @@ const REGIMENS = {
   ibrutinib: {
     name: 'イブルチニブ単剤',
     full: '共有結合型 BTK 阻害薬（第1世代）',
-    jp: '国内：再発・難治 MCL に承認（2016年）',
-    dose: ['560 mg 1日1回経口、増悪または許容できない毒性まで'],
-    trials: ['ray', 'pcyc1104'],
+    jp: '国内：再発・難治 MCL（2016年）、原発性マクログロブリン血症・リンパ形質細胞リンパ腫（2022年12月）に承認',
+    dose: ['MCL：560 mg 1日1回経口、増悪または許容できない毒性まで', 'WM（Treon 2015）：420 mg 1日1回経口、増悪または許容できない毒性まで'],
+    trials: ['ray', 'pcyc1104', 'treon-ibr'],
   },
   acalabrutinib: {
     name: 'アカラブルチニブ単剤',
@@ -2054,6 +2787,174 @@ const REGIMENS = {
     jp: '国内未承認（2026年8月に再発・難治 MCL で承認申請）',
     dose: ['白血球アフェレーシス → ブリッジング（任意。ステロイド、イブルチニブ、アカラブルチニブ）→ リンパ球除去化学療法（フルダラビン 30 mg/m²＋シクロホスファミド 500 mg/m²、day −5〜−3）→ CAR-T 細胞 2×10⁶/kg を day 0 に単回静注（ZUMA-2）'],
     trials: ['zuma2'],
+  },
+  abvd: {
+    name: 'ABVD',
+    full: 'ドキソルビシン + ブレオマイシン + ビンブラスチン + ダカルバジン',
+    jp: '各薬剤とも国内承認あり（ホジキンリンパ腫の標準化学療法）。国内ではダカルバジンを減量した ABVd も使われる（JCOG9305）',
+    dose: ['JCOG9305（ダカルバジン減量型 ABVd）：ドキソルビシン 25 mg/m²、ブレオマイシン 9 mg/m²（上限15 mg）、ビンブラスチン 6 mg/m²（上限10 mg）、ダカルバジン 250 mg/m² を day 1・15 に静注。4週ごとに6〜8コース。', 'JCOG9305：第7・8コースはブレオマイシン省略。60歳以上または縦隔照射予定例では第5コース以降省略。初診時最大径10 cm以上の腫瘤には化学療法終了後に30〜40 Gy。', 'ECHELON-1：対照群は ABVD 最大6コース（続報抄録）。RATHL は ABVD 2コース後に PET2 を評価。HD10 は ABVD 2または4コース、HD11 は4コース後に IFRT。H10 は ABVD 2コース後に早期 PET を評価。これらの抄録に ABVD 各薬剤の詳細な用量は記載なし。'],
+    trials: ['echelon1', 'rathl', 'jcog9305', 'hd10', 'hd11', 'h10'],
+  },
+  'abvd2-rt': {
+    name: 'ABVD ×2 → ISRT 20 Gy',
+    full: '限局期・予後良好の古典的ホジキンリンパ腫に対する化学療法と放射線の併用（CMT）',
+    jp: '保険診療で実施可能（JSH 2024 CQ3、カテゴリー2A）',
+    dose: ['HD10：ABVD 2コース後に IFRT 20 Gy（試験は IFRT 30 Gy 群も設定）。ABVD 各薬剤の用量・放射線の分割数は抄録に記載なし。', 'H10：ABVD 2コース後に早期 PET を評価。標準群は ABVD 後に INRT。ABVD の総コース数・INRT の線量は抄録に記載なし。'],
+    trials: ['hd10', 'h10'],
+  },
+  'abvd4-rt': {
+    name: 'ABVD ×4 → ISRT 30 Gy',
+    full: '限局期・予後不良の古典的ホジキンリンパ腫に対する化学療法と放射線の併用（CMT）',
+    jp: '保険診療で実施可能（JSH 2024 CQ4、カテゴリー2A）',
+    dose: ['HD11：ABVD 4コース後に IFRT 30 Gy（試験は IFRT 20 Gy 群も設定）。ABVD 各薬剤の用量・放射線の分割数は抄録に記載なし。', 'H10：標準群は ABVD 後に INRT。ABVD の総コース数・INRT の線量は抄録に記載なし。'],
+    trials: ['hd11', 'h10'],
+  },
+  'pet-abvd': {
+    name: '中間 PET による層別化（ABVD → AVD／増量 BEACOPP）',
+    full: 'ABVD 2コース後の PET（PET-2）で、陰性なら ABVD または AVD を継続、陽性なら増量 BEACOPP に変更',
+    jp: 'JSH 2024 CQ6（カテゴリー1）・CQ8 で推奨。国内では JCOG1305（60歳以下）で PET-2 陽性例に増量 BEACOPP を実施',
+    dose: ['RATHL：ABVD 2コース後に PET2。陰性例は第3〜6コースを ABVD または AVD、陽性例は BEACOPP。陰性例への放射線治療は推奨されなかった。', 'JCOG1305：ABVD 2コース後に PET2。陰性例は ABVD を追加4コース、陽性例は eBEACOPP 6コース。', '詳細な用量は根拠の試験の抄録に記載なし（原著未入手）'],
+    trials: ['rathl', 'jcog1305', 'h10'],
+  },
+  'a-avd': {
+    name: 'A＋AVD（BV＋AVD）',
+    full: 'ブレンツキシマブ ベドチン + ドキソルビシン + ビンブラスチン + ダカルバジン',
+    jp: '2018年9月 国内承認（未治療の CD30 陽性ホジキンリンパ腫に AVD 併用、最大12回）。JSH は G-CSF の一次予防を推奨',
+    dose: ['ECHELON-1：A＋AVD を最大6コース（続報抄録）。S1826 では BV＋AVD を対照群に使用。', '詳細な用量は根拠の試験の抄録に記載なし（原著未入手）'],
+    trials: ['echelon1', 's1826'],
+  },
+  'n-avd': {
+    name: 'N＋AVD（ニボルマブ＋AVD）',
+    full: 'ニボルマブ + ドキソルビシン + ビンブラスチン + ダカルバジン',
+    jp: '国内未承認（ニボルマブの国内効能は再発・難治の古典的ホジキンリンパ腫。未治療は米国・欧州で承認、国内の申請は確認できない：2026年11月）',
+    dose: ['詳細な用量は根拠の試験の抄録に記載なし（原著未入手）'],
+    trials: ['s1826'],
+  },
+  brecadd: {
+    name: 'BrECADD',
+    full: 'ブレンツキシマブ ベドチン + エトポシド + シクロホスファミド + ドキソルビシン + ダカルバジン + デキサメタゾン',
+    jp: '適応外（ブレンツキシマブ ベドチンの未治療 HL への国内の用法は AVD 併用のみ）',
+    dose: ['HD21：PET2 の結果に応じて、BrECADD を21日ごとに4または6コース。', '詳細な用量は根拠の試験の抄録に記載なし（原著未入手）'],
+    trials: ['hd21'],
+  },
+  'salvage-asct-hl': {
+    name: '救援化学療法 → 大量化学療法＋自家移植',
+    full: '救援化学療法（ICE・GDP・DHAP・ESHAP・CHASE など）に奏効した例に大量化学療法＋自家造血幹細胞移植',
+    jp: '救援化学療法の各薬剤は悪性リンパ腫に国内承認あり。大量化学療法＋自家移植は保険診療で実施可能。ブレンツキシマブ ベドチンを同時併用する救援は保険適用外（JSH 2024 CQ12）',
+    dose: ['HD-R1：Dexa-BEAM 2コースで CR または PR を得た例に、大量 BEAM と自家造血幹細胞移植。対照群は Dexa-BEAM をさらに2コース。', '詳細な用量は根拠の試験の抄録に記載なし（原著未入手）'],
+    trials: ['hd-r1', 'aethera'],
+  },
+  'bv-consol': {
+    name: '自家移植後の BV 地固め',
+    full: '再発リスクの高い例に、自家移植後にブレンツキシマブ ベドチンを最大16回',
+    jp: 'ブレンツキシマブ ベドチンは再発・難治の CD30 陽性ホジキンリンパ腫に国内承認（2014年1月）。自家移植後の地固めが国内の用法に含まれるかは未確認',
+    dose: ['AETHERA：自家造血幹細胞移植30〜45日後から、ブレンツキシマブ ベドチン 1.8 mg/kg を3週ごとに静注、16コース。'],
+    trials: ['aethera'],
+  },
+  bv: {
+    name: 'ブレンツキシマブ ベドチン単剤',
+    full: '抗 CD30 抗体薬物複合体',
+    jp: '2014年1月 国内承認（再発・難治の CD30 陽性ホジキンリンパ腫）',
+    dose: ['SG035-0003：ブレンツキシマブ ベドチン 1.8 mg/kg を3週ごとに静注。増悪または継続を妨げる毒性がなければ最大16コース。', 'KEYNOTE-204：対照群のブレンツキシマブ ベドチンは 1.8 mg/kg を3週ごとに静注。'],
+    trials: ['sg035', 'keynote204'],
+  },
+  nivolumab: {
+    name: 'ニボルマブ',
+    full: '抗 PD-1 抗体',
+    jp: '2016年12月 国内承認（再発・難治の古典的ホジキンリンパ腫。成人は 240 mg 2週ごと。2021年9月に小児も）',
+    dose: ['CheckMate 205：ニボルマブ 3 mg/kg を2週ごとに静注し、増悪または許容不能な毒性まで継続。', 'CheckMate 205：コホート C は CR が1年持続した時点で中止し、最終投与2年以内の再発時に再開可。'],
+    trials: ['checkmate205'],
+  },
+  pembrolizumab: {
+    name: 'ペムブロリズマブ',
+    full: '抗 PD-1 抗体',
+    jp: '2017年11月 国内承認（再発・難治の古典的ホジキンリンパ腫。200 mg 3週ごと または 400 mg 6週ごと）',
+    dose: ['KEYNOTE-204：ペムブロリズマブ 200 mg を3週ごとに静注。'],
+    trials: ['keynote204'],
+  },
+  'ibr-r-wm': {
+    name: 'イブルチニブ＋リツキシマブ',
+    full: 'イブルチニブ（増悪まで）+ リツキシマブ',
+    jp: '2022年12月 国内承認（原発性マクログロブリン血症・リンパ形質細胞リンパ腫。iNNOVATE と国内第2相 WAL2002 などに基づく）',
+    dose: ['iNNOVATE（続報本文の試験方法）：イブルチニブ 420 mg を1日1回経口投与し、増悪または許容不能な毒性まで。リツキシマブ 375 mg/m² を第1〜4週と第17〜20週の各 day 1 に静注。', 'WAL2002：イブルチニブ 420 mg を1日1回経口投与し、確認された増悪や許容不能な毒性などの中止基準まで。リツキシマブ 375 mg/m² を連続4週、週1回静注。12週の間隔後に同じ4週投与を反復し、計8回。'],
+    trials: ['innovate', 'wal2002'],
+  },
+  zanubrutinib: {
+    name: 'ザヌブルチニブ',
+    full: '共有結合型 BTK 阻害薬（第2世代）',
+    jp: '2024年12月 国内承認（CLL/SLL、原発性マクログロブリン血症・リンパ形質細胞リンパ腫）。辺縁帯リンパ腫は国内未承認',
+    dose: ['ASPEN（WM、続報本文の試験方法）：ザヌブルチニブ 160 mg を1日2回。', 'MAGNOLIA（MZL）：ザヌブルチニブ 160 mg を1日2回経口投与し、増悪、許容不能な毒性または患者の離脱まで。'],
+    trials: ['aspen', 'magnolia'],
+  },
+  tirabrutinib: {
+    name: 'チラブルチニブ',
+    full: '共有結合型 BTK 阻害薬（国内開発）',
+    jp: '2020年8月 国内承認（原発性マクログロブリン血症・リンパ形質細胞リンパ腫。480 mg 1日1回空腹時）',
+    dose: ['ONO/GS-4059 国内第II相：チラブルチニブ 480 mg を1日1回。投与経路・継続期間は抄録に記載なし。'],
+    trials: ['ono4059'],
+  },
+  drc: {
+    name: 'DRC',
+    full: 'デキサメタゾン + リツキシマブ + シクロホスファミド',
+    jp: '各薬剤とも国内で使用可能（リツキシマブは CD20 陽性の B細胞性非ホジキンリンパ腫）',
+    dose: ['DRC（Dimopoulos ら）：day 1 にデキサメタゾン 20 mg を静注後、リツキシマブ 375 mg/m² を静注。シクロホスファミド 100 mg/m² を day 1〜5 に1日2回経口投与（コース総量1000 mg/m²）。21日ごとに6か月間反復。', 'ECWM-1：対照群では DRC を6コース。各薬剤の用量は抄録に記載なし。'],
+    trials: ['drc', 'ecwm1'],
+  },
+  bdr: {
+    name: 'BDR',
+    full: 'ボルテゾミブ + デキサメタゾン + リツキシマブ',
+    jp: 'ボルテゾミブは2018年3月に原発性マクログロブリン血症・リンパ形質細胞リンパ腫へ国内承認（1.3 mg/m² を day 1・4・8・11、3週ごと）。試験の用法（週1回など）と異なることがある',
+    dose: ['WMCTG 05-180：ボルテゾミブ 1.3 mg/m² 静注、デキサメタゾン 40 mg を day 1・4・8・11、リツキシマブ 375 mg/m² を day 11。ボルテゾミブの投与日は抄録に明記なし。', 'WMCTG 05-180：導入4連続コース後、3か月間隔で維持4コース。導入コース間隔は抄録に記載なし。', 'ECWM-1：試験群はボルテゾミブ＋DRC（B-DRC）6コース。各薬剤の用量は抄録に記載なし。'],
+    trials: ['treon-bdr', 'ecwm1'],
+  },
+  'hp-erad': {
+    name: 'H. pylori 除菌療法',
+    full: 'プロトンポンプ阻害薬 + クラリスロマイシン + アモキシシリン（またはメトロニダゾール）。不成功なら二次除菌（JSH 2024 CQ1 の記載）',
+    jp: '胃 MALT リンパ腫に対する除菌は保険診療で実施可能',
+    dose: ['JSH 2024 CQ1：初回除菌の6週以降に尿素呼気試験で判定し、不成功なら二次除菌。除菌後も寛解まで数週〜1年以上かかることがある', '各薬剤の用量は JSH の本文・根拠の試験の抄録に記載なし'],
+    trials: ['hp-nakamura'],
+  },
+  'isrt-mzl': {
+    name: '放射線療法（ISRT 24〜30 Gy）',
+    full: '限局期 MZL の領域照射（胃は胃全体を照射野に含める）',
+    jp: '保険診療で実施可能',
+    dose: ['JSH 2024 CQ2・3：24〜30 Gy（胃は胃全体を照射野に含める）', 'FoRT：24 Gy／12回（2 Gy/回）と 4 Gy／2回を比較し、4 Gy は局所無増悪期間で非劣性を示せなかった（FL・MZL）'],
+    trials: ['fort'],
+  },
+  'r-clb': {
+    name: 'リツキシマブ＋クロラムブシル',
+    full: 'MALT リンパ腫に対するクロラムブシル + リツキシマブ（IELSG-19）',
+    jp: 'クロラムブシルの国内承認は未確認（国内の標準治療ではない）',
+    dose: ['IELSG-19：クロラムブシル 6 mg/m²/日を第1〜6、9〜10、13〜14、17〜18、21〜22週に経口投与。', 'IELSG-19：リツキシマブ 375 mg/m² を第1・2・3・4・9・13・17・21週の day 1 に静注。'],
+    trials: ['ielsg19'],
+  },
+  'da-epoch-r-bl': {
+    name: 'DA-EPOCH-R（BL）',
+    full: 'リスクに応じた用量調整 EPOCH-R（エトポシド・ビンクリスチン・ドキソルビシンの持続点滴 + シクロホスファミド + プレドニゾン + リツキシマブ）＋ MTX 髄注',
+    jp: 'JSH 2024 CQ1（カテゴリー2A）の推奨レジメン。各薬剤は悪性リンパ腫に国内承認あり。初発時に CNS 浸潤があれば大量 MTX を含むレジメンを優先（JSH CQ1・CQ3）',
+    dose: ['HOVON-127/SAKK：DA-EPOCH-R 6コース。day 1〜4 はエトポシド 50〜124 mg/m²、ドキソルビシン 10〜24.8 mg/m²、ビンクリスチン 0.4 mg/m² を静注。day 5 にシクロホスファミド 480〜1866 mg/m² を静注。エトポシド、ドキソルビシン、シクロホスファミドは用量調整範囲。', 'HOVON-127/SAKK：プレドニゾロン 120 mg/m² を day 1〜5 に経口、リツキシマブ 375 mg/m² を day 1・5 に静注。シタラビン 70 mg とメトトレキサート 15 mg をそれぞれ4回髄注。', 'CTEP 9177：低リスクは3コース（中枢神経予防なし）、高リスクは6コース（髄注予防、髄膜浸潤例は髄注治療を延長）。薬剤用量は抄録に記載なし。', 'Dunleavy ら：HIV 陰性例に DA-EPOCH-R。HIV 陽性例には別の短期レジメン SC-EPOCH-RR。各薬剤の用量は抄録に記載なし。'],
+    trials: ['dunleavy-bl', 'ctep9177', 'hovon127'],
+  },
+  'codox-ivac': {
+    name: 'R-CODOX-M/R-IVAC',
+    full: 'リツキシマブ + CODOX-M（シクロホスファミド・ビンクリスチン・ドキソルビシン・大量 MTX）と IVAC（イホスファミド・エトポシド・大量シタラビン）の交替 + 髄注',
+    jp: 'JSH 2024 CQ1 の推奨レジメン（modified CODOX-M/IVAC＋R。国内の後方視的報告あり）。大量シタラビンの添付文書上の効能は再発・難治例。大量 MTX の効能は「悪性リンパ腫の中枢神経系への浸潤に対する寛解」で、CNS 浸潤のない例の予防的投与が文言に含まれるかは未確認（国内の報告 Maruyama 2010 は、保険診療に合わせて MTX を 3,000 mg/m² に減量したと記載）',
+    dose: ['HOVON-127/SAKK：R-CODOX-M/R-IVAC を2コース。R-CODOX-M はリツキシマブ 375 mg/m² day 1・9、シクロホスファミド 800 mg/m² day 1 と 200 mg/m² day 2〜5、ビンクリスチン 1.5 mg/m² day 1・8、ドキソルビシン 40 mg/m² day 1、メトトレキサート 3000 mg/m² day 10。いずれも静注。', 'HOVON-127/SAKK：R-IVAC はリツキシマブ 375 mg/m² day 3・7、イホスファミド 1500 mg/m² day 1〜5、エトポシド 60 mg/m² day 1〜5（抄録の記載）、シタラビン 2000 mg/m² day 1・2。いずれも静注。65歳超では用量を変更した。', 'HOVON-127/SAKK：シタラビン 70 mg とメトトレキサート 15 mg をそれぞれ4回髄注。', 'LY10：用量修正 CODOX-M のメトトレキサートは 3 g/m²。他薬剤の詳細な用量・投与日は抄録に記載なし。', 'Maruyama ら（国内）：修正 CODOX-M と IVAC を交互に計4コース。CODOX-M はシクロホスファミド 800 mg/m² day 1、200 mg/m² day 2〜5、ビンクリスチン 1.5 mg/m²（上限2 mg）を初回は day 1・8、2回目は day 1・8・15（Grade 2以上の末梢神経障害があれば day 15 は省略）。ドキソルビシン 40 mg/m² day 1、メトトレキサート総量3000 mg/m² day 10。いずれも静注。', 'Maruyama ら（国内）：IVAC はイホスファミド 1500 mg/m² とエトポシド 60 mg/m² を day 1〜5 に静注、シタラビン 2000 mg/m² は day 1・2 に12時間ごとに静注（計4回）。50歳以上ではシクロホスファミド、ビンクリスチン、ドキソルビシン、メトトレキサート、イホスファミド、エトポシド、シタラビンを20%減量。', 'Maruyama ら（国内）：リツキシマブ併用例は 375 mg/m² を各コースの day 6 と、次コース開始の条件を満たした時点に静注（計8回の計画）。'],
+    trials: ['ly10', 'maruyama-codox', 'hovon127'],
+  },
+  'r-hcvad': {
+    name: 'R-hyper-CVAD/MA',
+    full: 'リツキシマブ + hyper-CVAD（分割シクロホスファミド・ビンクリスチン・ドキソルビシン・デキサメタゾン）と大量 MTX・大量シタラビンの交替 + 髄注',
+    jp: 'JSH 2024 CQ1 の推奨レジメン。大量シタラビン・大量 MTX の効能の扱いは R-CODOX-M/R-IVAC と同じ（初回治療は文言外または未確認）',
+    dose: ['Thomas ら：リツキシマブ 375 mg/m² を hyper-CVAD コースの day 1・11、メトトレキサート＋シタラビンコースの day 1・8 に投与。化学療法薬の詳細な用量は抄録に記載なし。'],
+    trials: ['thomas-hcvad'],
+  },
+  'r-lmb': {
+    name: 'R＋LMB',
+    full: 'リツキシマブ + LMB 化学療法（COP 前治療 → R-COPADM ×2 → R-CYM ×2 など）',
+    jp: 'JSH 2024 は R 併用の根拠として引用（推奨3レジメンには含めていない）。各薬剤の効能との対応は未確認',
+    dose: ['LMBA02：リツキシマブ 375 mg/m² を最初の2コースの day 1・6 に静注（計4回）。LMB 化学療法の詳細な用量は抄録に記載なし。'],
+    trials: ['lmba02'],
   },
 };
 
@@ -3904,7 +4805,7 @@ const TRIALS = {
     ],
   },
   fort: {
-    dz: ['fl'],
+    dz: ['fl', 'mzl'],
     name: 'FORT',
     title: '低悪性度リンパ腫の放射線量：4 Gy / 2回 vs 24 Gy / 12回',
     cite: 'Hoskin PJ, et al. Lancet Oncol 2014;15:457-463',
@@ -4103,7 +5004,7 @@ const TRIALS = {
     ],
   },
   stil: {
-    dz: ['fl', 'mcl'],
+    dz: ['fl', 'mcl', 'mzl', 'wm'],
     name: 'StiL NHL1',
     title: '未治療の低悪性度リンパ腫・マントル細胞リンパ腫：BR vs R-CHOP',
     cite: 'Rummel MJ, et al. Lancet 2013;381:1203-1210',
@@ -4150,6 +5051,8 @@ const TRIALS = {
       { ep: 'PFS 中央値（全体）', a: '69.5か月', b: '31.2か月', hr: 'HR 0.58（95%CI 0.44–0.74）P<0.0001', p: true },
       { ep: 'PFS 中央値：FL', a: '未到達', b: '40.9か月', hr: 'HR 0.61（0.42–0.87）P=0.0072' },
       { ep: 'PFS 中央値：マントル細胞リンパ腫', a: '35.4か月', b: '22.1か月', hr: 'HR 0.49（0.28–0.79）' },
+      { ep: 'PFS 中央値：辺縁帯リンパ腫（探索的）', a: '57.2か月', b: '47.2か月', hr: 'HR 0.70（0.34–1.43）P=0.3249' },
+      { ep: 'PFS 中央値：ワルデンシュトレーム（探索的）', a: '69.5か月', b: '28.1か月', hr: 'HR 0.33（0.11–0.64）P=0.0033' },
       { ep: '奏効率', a: '93%', b: '91%', hr: '差なし' },
       { ep: 'CR', a: '40%', b: '30%', hr: 'P=0.021' },
       { ep: 'OS', a: '', b: '', hr: '有意差なし（死亡 43例 vs 45例）' },
@@ -4165,12 +5068,13 @@ const TRIALS = {
     ],
     points: [
       'FL・MZL・マントル細胞リンパ腫などを含む試験で、FL は約半数',
+      '組織型別の解析は事前に規定されていない探索的解析。辺縁帯リンパ腫（BR 37例・R-CHOP 30例）では PFS に有意差がなく、ワルデンシュトレーム（22例・19例）は少数例',
       'リツキシマブ維持療法は行っていない',
       'BR は R-CHOP より毒性が少なく PFS も長い。初発の低悪性度リンパ腫で BR が選ばれる根拠',
     ],
   },
   bright: {
-    dz: ['fl', 'mcl'],
+    dz: ['fl', 'mcl', 'mzl'],
     name: 'BRIGHT',
     title: '未治療の低悪性度リンパ腫・マントル細胞リンパ腫：BR vs R-CHOP / R-CVP',
     cite: 'Flinn IW, et al. Blood 2014;123:2944-2952',
@@ -4215,6 +5119,7 @@ const TRIALS = {
       { ep: 'CR 率比：FL（無作為化集団）', a: '', b: '', hr: '1.27（95%CI 0.87–1.84）、非劣性は未達（P=0.0569）' },
       { ep: 'CR 率比：マントル細胞リンパ腫（無作為化集団）', a: '', b: '', hr: '1.95（1.01–3.77）、優越性 P=0.018' },
       { ep: 'CR 率（担当医判定）', a: '', b: '', hr: '比 1.51（1.07–2.12）P=0.005' },
+      { ep: '辺縁帯リンパ腫（独立判定、評価可能例）：CR / 奏効', a: '20%（5/25）/ 92%（23/25）', b: '24%（4/17）/ 71%（12/17）', hr: '少数例のサブグループ（検定の記載なし）' },
     ],
     ae: [
       { k: '嘔吐・悪心・薬剤過敏症', a: '多い（R-CVP との比較で有意）', b: '' },
@@ -4370,7 +5275,7 @@ const TRIALS = {
 
   /* ---------- FL 再発・難治 ---------- */
   augment: {
-    dz: ['fl'],
+    dz: ['fl', 'mzl'],
     name: 'AUGMENT',
     title: '再発・難治の FL・MZL：R2（レナリドミド＋リツキシマブ）vs プラセボ＋リツキシマブ',
     cite: 'Leonard JP, et al. J Clin Oncol 2019;37:1188-1199',
@@ -4571,7 +5476,7 @@ const TRIALS = {
     ],
   },
   zuma5: {
-    dz: ['fl'],
+    dz: ['fl', 'mzl'],
     name: 'ZUMA-5',
     title: '再発・難治の低悪性度リンパ腫（FL・MZL）に対する axi-cel',
     cite: 'Jacobson CA, et al. Lancet Oncol 2022;23:91-103',
@@ -10080,6 +10985,1424 @@ const TRIALS = {
       '主要解析集団（74例）・有効性解析（83例）・投与例（88例）・アフェレーシス例（104例）で数値が異なる。最適使用推進ガイドラインは主要解析集団の数値（奏効率 86.5%・CR 74.3%）を記載',
       'ピルトブルチニブやベネトクラクスの既治療例、中枢神経浸潤例も含まれる',
       'NCCN は cBTKi 後の増悪で Useful in certain circumstances',
+    ],
+  },
+  hd21: {
+    dz: ['hl'],
+    name: 'HD21',
+    title: '未治療進行期古典的 HL：PET 適応型 BrECADD vs eBEACOPP',
+    cite: 'Borchmann P, et al. Lancet 2024;404:341-352',
+    pmid: '38971175',
+    verified: '2026-11-30（抄録のみ）',
+    phase: '第III相 多施設 非盲検 RCT',
+    n: 1500,
+    arms: ['BrECADD', 'eBEACOPP'],
+    summary: 'BrECADD は eBEACOPP より治療関連罹患が少なかった（42% vs 59%、RR 0.72）。ITT 1482例の4年 PFS は94.3% vs 90.9%。非劣性を検証後、優越性検定でも PFS が改善した（HR 0.66、P=0.035）。',
+    elig: ['60歳以下の成人、初発古典的 HL。III・IV期、または B 症状があり巨大縦隔腫瘤・節外病変の少なくとも一方を伴う II期'],
+    tx: 'PET2 に応じて BrECADD または eBEACOPP を21日ごとに4または6コース。BrECADD はブレンツキシマブ ベドチン、エトポシド、シクロホスファミド、ドキソルビシン、ダカルバジン、デキサメタゾンで構成。BrECADD の詳細な用量は抄録に記載なし。対照群 eBEACOPP はエトポシド 200 mg/m² を day 1–3、ドキソルビシン 35 mg/m² とシクロホスファミド 1250 mg/m² を day 1、ブレオマイシン 10 mg/m² とビンクリスチン 1.4 mg/m² を day 8 に静注。プロカルバジン 100 mg/m² を day 1–7、プレドニゾン 40 mg/m² を day 1–14 に経口。',
+    primary: '階層化した共同主要目的は治療関連罹患の減少と PFS の非劣性（絶対差のマージン6ポイント）。非劣性確認後に PFS の優越性を検定',
+    fu: '観察期間中央値48か月',
+    bg: {
+      cols: ['ITT 全体（n=1482）'],
+      rows: [
+        ['年齢中央値（IQR）', '31歳（24–42）'],
+        ['男性', '56%（838/1482）'],
+        ['白人', '91%（1352/1482）'],
+      ],
+      note: '抄録に記載された背景のみ（原著未入手）。',
+    },
+    res: [
+      { ep: '治療関連罹患（化学療法1コース以上を記録）', a: '42%（312/738）', b: '59%（430/732）', hr: 'RR 0.72（95%CI 0.65–0.80）、P<0.0001', p: true },
+      { ep: '4年 PFS（ITT 1482例）', a: '94.3%（95%CI 92.6–96.1）', b: '90.9%（95%CI 88.7–93.1）', hr: 'HR 0.66（95%CI 0.45–0.97）、優越性 P=0.035', p: true },
+      { ep: '4年 OS', a: '98.6%（95%CI 97.7–99.5）', b: '98.2%（95%CI 97.2–99.3）' },
+    ],
+    ae: [
+      { k: '治療関連罹患（共同主要評価項目。化学療法1コース以上を記録した例）', a: '42%（312/738）', b: '59%（430/732）' },
+    ],
+    points: [
+      '無作為化は BrECADD 749例、eBEACOPP 751例。安全性の主要評価には化学療法を1コース以上記録した例を用いた。',
+      'BrECADD と eBEACOPP はいずれも PET2 でコース数を調整した。',
+    ],
+  },
+  jcog9305: {
+    dz: ['hl'],
+    name: 'JCOG9305',
+    title: '国内の未治療 II〜IV期 HL：ダカルバジン減量型 ABVd',
+    cite: 'Ogura M, et al. Int J Hematol 2010;92:713-724',
+    pmid: '21076995',
+    verified: '2026-11-30',
+    phase: '第II相 国内 多施設 前向き単群',
+    lv: '単群',
+    n: 128,
+    arms: ['ABVd（初診時巨大腫瘤には放射線治療）'],
+    summary: '国内で登録128例。適格118例で ABVd 単独または放射線治療後の CR＋CRu は81.4%、5年 PFS は78.4%、5年 OS は91.3%。投与128例の Grade 4 好中球減少は45.3%で、治療関連死亡はなかった。',
+    elig: ['70歳未満、未治療 Ann Arbor II〜IV期 HL、CT で評価可能病変、ECOG PS 0〜3。主要臓器機能を保持し、他の悪性腫瘍や重い合併症がない'],
+    tx: 'ドキソルビシン 25 mg/m²、ブレオマイシン 9 mg/m²（上限15 mg）、ビンブラスチン 6 mg/m²（上限10 mg）、ダカルバジン 250 mg/m² を day 1・15 に静注し4週ごとに6〜8コース。1〜4コースで CR なら計6コース、5〜6コースで CR なら計7〜8コース。第7・8コースはブレオマイシン省略。60歳以上、または初診時の巨大腫瘤のため縦隔照射を予定する例は第5コース以降に省略。初診時最大径10 cm以上の巨大腫瘤には化学療法後に30〜40 Gy（原則は化学療法終了時 CR の例。6コース後 PR で照射を受けた例もある）。',
+    primary: 'CR 率（CRu を含む）と PFS',
+    fu: 'OS 解析の打ち切り例の観察期間中央値6.5年',
+    bg: {
+      cols: ['適格例（n=118）'],
+      rows: [
+        ['年齢中央値（範囲）', '32.5歳（15–69）'],
+        ['男性', '66例（55.9%）'],
+        ['ECOG PS 0 / 1 / 2 / 3 / 未収集', '75例（63.6%） / 34例（28.8%） / 7例（5.9%） / 0例 / 2例'],
+        ['病期 I / II / III / IV', '0例 / 61例（51.7%） / 28例（23.7%） / 29例（24.6%）'],
+        ['・IIA 非巨大腫瘤 / IIA 巨大腫瘤・IIB', '39例（33.1%） / 22例（18.6%）'],
+        ['巨大腫瘤 / B 症状', '24例（20.3%） / 46例（39.0%）'],
+        ['IPS 0 / 1 / 2 / 3', '12例（10.2%） / 34例（28.8%） / 32例（27.1%） / 20例（16.9%）'],
+        ['IPS 4 / 5 / 6 / 7', '15例（12.7%） / 4例（3.4%） / 1例（0.8%） / 0例'],
+        ['§組織型'],
+        ['結節性リンパ球優位型 / 結節硬化型 / 混合細胞型', '1例（0.8%） / 71例（60.2%） / 22例（18.6%）'],
+        ['リンパ球豊富型古典的 HL / リンパ球減少型 / 分類不能・未判定', '3例（2.5%） / 4例（3.4%） / 17例（14.4%）'],
+      ],
+      note: '原著 Table 2 と Table 1 の適格例列。中央病理評価は116/128例で実施され、登録128例のうち9例は他腫瘍、1例は病期 I で不適格。',
+    },
+    res: [
+      { ep: 'CR＋CRu（適格118例、化学療法後または放射線治療後）', a: '81.4%（96/118、95%CI 73.1–87.9）', p: true },
+      { ep: '5年 PFS（適格118例）', a: '78.4%（95%CI 70.9–85.9）', p: true },
+      { ep: '化学療法終了時の CR＋CRu（適格118例）', a: '63.6%（75/118、95%CI 54.2–72.2）' },
+      { ep: 'ORR（適格118例、化学療法後または放射線治療後）', a: '89.8%（95%CI 82.9–94.6）' },
+      { ep: '5年 OS（適格118例）', a: '91.3%（95%CI 86.1–96.5）' },
+    ],
+    ae: [
+      { k: 'Grade 3 / 4 好中球減少（投与128例）', a: '34.4% / 45.3%' },
+      { k: 'Grade 3 / 4 白血球減少', a: '46.9% / 5.5%' },
+      { k: 'Grade 3 / 4 血小板減少', a: '0.8% / 0.8%' },
+      { k: 'Grade 3 貧血 / 悪心・嘔吐', a: '7.0% / 10.9%' },
+      { k: 'Grade 4 非血液毒性', a: '4例（便秘、高ビリルビン血症、低酸素血症、筋肉内膿瘍）' },
+      { k: '毒性による治療中止', a: '10例（7.8%）' },
+      { k: '治療関連死亡', a: '0例' },
+    ],
+    points: [
+      'ダカルバジン減量の ABVd を検討した単群試験。通常用量の ABVD との無作為比較は行っていない。',
+      '奏効判定は CT とガリウムシンチグラフィを使用。放射線治療施行例には規定外の追加照射を含む。',
+    ],
+  },
+  hd10: {
+    dz: ['hl'],
+    name: 'HD10',
+    title: '限局期・予後良好 HL：ABVD 2／4コースと IFRT 20／30 Gy',
+    cite: 'Engert A, et al. N Engl J Med 2010;363:640-652',
+    pmid: '20818855',
+    verified: '2026-11-30（抄録のみ）',
+    phase: '多施設 RCT（4群）',
+    n: 1370,
+    arms: ['ABVD ×4＋IFRT 30 Gy', 'ABVD ×4＋IFRT 20 Gy', 'ABVD ×2＋IFRT 30 Gy', 'ABVD ×2＋IFRT 20 Gy'],
+    summary: '新規診断の予後良好 I・II期 HL 1370例を4群に無作為化。5年 FFTF は ABVD 4コース93.0%、2コース91.1%（P=0.39）。IFRT 20 Gy と30 Gy の FFTF に有意差なし（P=1.00）。急性毒性は ABVD 4コース＋30 Gy 群で最も多かった。',
+    elig: ['新規診断の予後良好 I・II期 HL'],
+    tx: 'ABVD 2または4コース後に IFRT 20または30 Gy。詳細な用量は抄録に記載なし（ABVD 各薬剤）。',
+    primary: '治療失敗までの期間（FFTF）',
+    fu: '5年成績。観察期間中央値は抄録に記載なし',
+    bg: {
+      cols: ['ABVD ×4＋IFRT 30 Gy', 'ABVD ×4＋IFRT 20 Gy', 'ABVD ×2＋IFRT 30 Gy', 'ABVD ×2＋IFRT 20 Gy'],
+      rows: [],
+      note: '抄録に記載なし（原著未入手）',
+    },
+    res: [
+      { ep: '5年 FFTF（ABVD コース数の比較）', a: 'ABVD 4コース 93.0%（95%CI 90.5–94.8）', b: 'ABVD 2コース 91.1%（95%CI 88.3–93.2）', hr: 'P=0.39', p: true },
+      { ep: 'FFTF（IFRT 線量の比較）', a: 'IFRT 20 Gy vs IFRT 30 Gy', hr: 'P=1.00', p: true },
+      { ep: 'OS（各主効果の検定）', a: 'ABVD 4 vs 2コース P=0.61', b: 'IFRT 20 vs 30 Gy P=0.61' },
+    ],
+    ae: [
+      { k: '有害事象・急性毒性', a: 'ABVD 4コース＋IFRT 30 Gy 群で最も多い' },
+    ],
+    points: [
+      '4群で ABVD のコース数と IFRT 線量を検討。抄録の比較結果は各因子をまとめた集計。',
+      '治療の長期的な影響はこの報告時点で十分に評価されていない。',
+    ],
+  },
+  hd11: {
+    dz: ['hl'],
+    name: 'HD11',
+    title: '限局期・予後不良 HL：ABVD／BEACOPP 基準量と IFRT 20／30 Gy',
+    cite: 'Eich HT, et al. J Clin Oncol 2010;28:4199-4206',
+    pmid: '20713848',
+    verified: '2026-11-30（抄録のみ）',
+    phase: 'RCT（2×2要因計画、4群）',
+    n: 1395,
+    arms: ['ABVD ×4＋IFRT 30 Gy', 'ABVD ×4＋IFRT 20 Gy', 'BEACOPP 基準量 ×4＋IFRT 30 Gy', 'BEACOPP 基準量 ×4＋IFRT 20 Gy'],
+    summary: '予後不良の限局期 HL 1395例を組み入れた。ABVD 4コース後の20 Gy は30 Gy に対する劣性を除外できなかった。BEACOPP 基準量4コース後では20 Gy の非劣性が示された。',
+    elig: ['16〜75歳、初発の予後不良・限局期 HL'],
+    tx: 'ABVD または BEACOPP 基準量を4コース、その後 IFRT 30または20 Gy。詳細な用量は抄録に記載なし（化学療法各薬剤）。',
+    primary: '抄録に主要評価項目の明記なし（FFTF を主に報告）',
+    fu: '5年成績。観察期間中央値は抄録に記載なし',
+    bg: {
+      cols: ['ABVD ×4＋IFRT 30 Gy', 'ABVD ×4＋IFRT 20 Gy', 'BEACOPP 基準量 ×4＋IFRT 30 Gy', 'BEACOPP 基準量 ×4＋IFRT 20 Gy'],
+      rows: [],
+      note: '抄録に記載なし（原著未入手）',
+    },
+    res: [
+      { ep: '5年 FFTF：IFRT 20 Gy 層', a: 'BEACOPP 基準量＋20 Gy vs ABVD＋20 Gy', hr: '差 5.7ポイント（95%CI 0.1–11.3）' },
+      { ep: '5年 FFTF：IFRT 30 Gy 層', a: 'BEACOPP 基準量＋30 Gy vs ABVD＋30 Gy', hr: '差 1.6ポイント（95%CI −3.6～6.9）' },
+      { ep: '5年 FFTF：ABVD 層', a: 'ABVD＋20 Gy vs ABVD＋30 Gy', hr: '差 −4.7ポイント（95%CI −10.3～0.8）、20 Gy の劣性を除外できず' },
+      { ep: '5年 FFTF：BEACOPP 基準量層', a: 'BEACOPP 基準量＋20 Gy vs BEACOPP 基準量＋30 Gy', hr: '差 −0.8ポイント（95%CI −5.8～4.2）、20 Gy は非劣性' },
+      { ep: '全体の5年 FFTF / OS / PFS', a: '85.0% / 94.5% / 86.0%' },
+    ],
+    ae: [
+      { k: '治療関連毒性', a: 'より高強度の治療群で多い' },
+    ],
+    points: [
+      '20 Gy 層では BEACOPP 基準量の FFTF が有意に良好だったが、30 Gy 層では有意差が示されなかった（交互作用の検定は抄録に記載なし）。',
+    ],
+  },
+  h10: {
+    dz: ['hl'],
+    name: 'H10',
+    title: '限局期 HL：ABVD 2コース後の早期 PET による治療変更',
+    cite: 'André MPE, et al. J Clin Oncol 2017;35:1786-1794',
+    pmid: '28291393',
+    verified: '2026-11-30（抄録のみ）',
+    phase: '無作為化試験（PET 陽性は優越性、陰性は非劣性）',
+    n: 1950,
+    arms: ['標準：ABVD＋INRT', 'PET 適応：ABVD 単独／eBEACOPP＋INRT'],
+    summary: '無作為化1950例中1925例が早期 PET を受け、361例（18.8%）が陽性。陽性例では eBEACOPP＋INRT への切替で5年 PFS が改善（90.6% vs 標準77.4%）。陰性例では予後良好・不良のいずれでも放射線省略の非劣性は示されなかった。',
+    elig: ['未治療 I・II期 HL。EORTC 基準の予後良好（F）・不良（U）を含む'],
+    tx: 'ABVD 2コース後に早期 PET。標準群は PET 結果によらず ABVD＋INRT。適応群の PET 陰性例は ABVD のみ、陽性例は eBEACOPP 2コースに切替後 INRT。詳細な用量は抄録に記載なし。',
+    primary: 'PFS（早期 PET 陽性例は優越性、陰性例は非劣性）',
+    fu: '5年成績。観察期間中央値は抄録に記載なし',
+    bg: {
+      cols: ['標準：ABVD＋INRT', 'PET 適応：ABVD 単独／eBEACOPP＋INRT'],
+      rows: [],
+      note: '抄録に記載なし（原著未入手）',
+    },
+    res: [
+      { ep: '5年 PFS（早期 PET 陽性）', a: 'ABVD＋INRT 77.4%', b: 'eBEACOPP＋INRT 90.6%', hr: 'eBEACOPP＋INRT 対 標準の HR 0.42（95%CI 0.23–0.74）、P=0.002', p: true },
+      { ep: '5年 PFS（早期 PET 陰性、予後良好）', a: 'ABVD＋INRT 99.0%', b: 'ABVD 単独87.1%', hr: 'ABVD 単独 対 標準の HR 15.8（95%CI 3.8–66.1）。非劣性を示せず', p: true },
+      { ep: '5年 PFS（早期 PET 陰性、予後不良）', a: 'ABVD＋INRT 92.1%', b: 'ABVD 単独89.6%', hr: 'ABVD 単独 対 標準の HR 1.45（95%CI 0.8–2.5）。非劣性を示せず', p: true },
+    ],
+    ae: [],
+    points: [
+      'PET 陰性の予後良好群・不良群のどちらでも ABVD 単独の非劣性は示されなかった。',
+      '照射法は病変リンパ節照射（INRT）。',
+    ],
+  },
+  'hd-r1': {
+    dz: ['hl'],
+    name: 'HD-R1',
+    title: '化学療法感受性の再発 HL：BEAM＋自家移植 vs Dexa-BEAM',
+    cite: 'Schmitz N, et al. Lancet 2002;359:2065-2071',
+    pmid: '12086759',
+    verified: '2026-11-30（抄録のみ）',
+    phase: '無作為化比較試験（主要解析は per protocol）',
+    n: 161,
+    arms: ['Dexa-BEAM → BEAM＋自家移植', 'Dexa-BEAM 継続'],
+    summary: '再発 HL 161例を無作為化。Dexa-BEAM 2コースに奏効した例の per-protocol 比較で3年 FFTF は BEAM＋自家移植55%、Dexa-BEAM 継続34%（P=0.019）。OS に有意差はなかった。',
+    elig: ['16〜60歳、再発 HL。Dexa-BEAM 2コースで CR または PR を得た例のみ後続治療'],
+    tx: '全例に Dexa-BEAM（デキサメタゾン、カルムスチン、エトポシド、シタラビン、メルファラン）2コース。奏効例は大量 BEAM＋自家造血幹細胞移植、または Dexa-BEAM をさらに2コース。詳細な用量は抄録に記載なし。',
+    primary: '化学療法感受性例での FFTF（per protocol）',
+    fu: '観察期間中央値39か月（IQR 3–78）',
+    bg: {
+      cols: ['Dexa-BEAM → BEAM＋自家移植', 'Dexa-BEAM 継続'],
+      rows: [],
+      note: '抄録に記載なし（原著未入手）',
+    },
+    res: [
+      { ep: '3年 FFTF（化学療法感受性例、per protocol）', a: '55%', b: '34%', hr: 'Dexa-BEAM−移植の差 −21ポイント（95%CI −39.87～−2.13）、P=0.019', p: true },
+      { ep: 'OS（per protocol）', a: '数値の記載なし', b: '数値の記載なし', hr: '有意差なし' },
+    ],
+    ae: [],
+    points: [
+      'n は無作為化例数。無作為化後に17例を除外し、主要解析は Dexa-BEAM 2コースに奏効（CR・PR）した例に限る。',
+      '著者の結論は、化学療法感受性の初回再発で初回寛解期間の長さによらず自家移植が FFTF を改善する、というもの。',
+    ],
+  },
+  aethera: {
+    dz: ['hl'],
+    name: 'AETHERA',
+    title: '自家移植後の高リスク古典的 HL：ブレンツキシマブ ベドチン地固め',
+    cite: 'Moskowitz CH, et al. Lancet 2015;385:1853-1862',
+    pmid: '25796459',
+    verified: '2026-11-30（抄録のみ）',
+    phase: '第III相 多施設 二重盲検 プラセボ対照 RCT',
+    n: 329,
+    arms: ['ブレンツキシマブ ベドチン', 'プラセボ'],
+    summary: '再発・進行リスクのある自家移植後の古典的 HL 329例。独立判定 PFS 中央値はブレンツキシマブ ベドチン42.9か月、プラセボ24.1か月（HR 0.57、P=0.0013、ITT）。末梢性感覚神経障害と好中球減少は実薬投与例で多かった。',
+    elig: ['予後不良リスクを有する再発または初回治療抵抗性の古典的 HL、自家造血幹細胞移植後'],
+    tx: '移植30〜45日後からブレンツキシマブ ベドチン 1.8 mg/kg またはプラセボを3週ごとに静注し16コースを予定。',
+    primary: '独立判定 PFS（無作為化から増悪または死亡まで、ITT）',
+    fu: '観察期間中央値は抄録に記載なし。無作為化2010年4月〜2012年9月',
+    bg: {
+      cols: ['無作為化実薬群（n=165）', '無作為化プラセボ群（n=164）'],
+      rows: [],
+      note: '抄録に記載なし（原著未入手）',
+    },
+    res: [
+      { ep: 'PFS 中央値（ITT）', a: '42.9か月（95%CI 30.4–42.9）', b: '24.1か月（95%CI 11.5–推定不能）', hr: 'HR 0.57（95%CI 0.40–0.81）、P=0.0013', p: true },
+    ],
+    ae: [
+      { k: '末梢性感覚神経障害（実投与集団）', a: '56%（94/167）', b: '16%（25/160）' },
+      { k: '好中球減少（実投与集団）', a: '35%（58/167）', b: '12%（19/160）' },
+      { k: '解析時点の全死亡（実投与集団）', a: '17%（28/167）', b: '16%（25/160）' },
+    ],
+    points: [
+      '有効性の無作為割付例数（165例／164例）と、抄録の安全性集計における実投与例数（167例／160例）は異なる。',
+      '層別因子：救援化学療法後の最良効果（CR／PR／SD）と、初回治療抵抗性／初回治療終了から12か月未満の再発／12か月以上の再発。',
+    ],
+  },
+  sg035: {
+    dz: ['hl'],
+    name: 'SG035-0003',
+    title: '自家移植後の再発・難治 HL：ブレンツキシマブ ベドチン単剤',
+    cite: 'Younes A, et al. J Clin Oncol 2012;30:2183-2189',
+    pmid: '22454421',
+    verified: '2026-11-30（抄録のみ）',
+    phase: '第II相 多国籍 非盲検 単群',
+    lv: '単群',
+    n: 102,
+    arms: ['ブレンツキシマブ ベドチン'],
+    summary: '自家移植後に再発または難治となった CD30 陽性 HL 102例で、独立判定 ORR 75%、CR 34%。全投与例の PFS 中央値は5.6か月、CR 例の奏効持続期間中央値は20.5か月。',
+    elig: ['自家造血幹細胞移植後の再発・難治 HL、中央病理判定で CD30 陽性'],
+    tx: 'ブレンツキシマブ ベドチン 1.8 mg/kg を3週ごとに静注。増悪または継続を妨げる毒性がなければ最大16コース。',
+    primary: '独立画像判定による ORR',
+    fu: '観察期間中央値は1.5年超',
+    bg: {
+      cols: ['ブレンツキシマブ ベドチン'],
+      rows: [],
+      note: '抄録に記載なし（原著未入手）',
+    },
+    res: [
+      { ep: 'ORR / CR（投与102例）', a: '75% / 34%', p: true },
+      { ep: 'PFS 中央値（全投与例）', a: '5.6か月' },
+      { ep: '奏効持続期間中央値（CR 例）', a: '20.5か月' },
+    ],
+    ae: [
+      { k: '主な治療関連有害事象', a: '末梢性感覚神経障害、悪心、疲労、好中球減少、下痢' },
+    ],
+    points: [
+      '移植後の集団における単群試験。奏効持続期間20.5か月は CR 例に限った集計。',
+    ],
+  },
+  checkmate205: {
+    dz: ['hl'],
+    name: 'CheckMate 205',
+    title: '自家移植後の再発・難治古典的 HL：ニボルマブ単剤（3コホート）',
+    cite: 'Armand P, et al. J Clin Oncol 2018;36:1428-1439',
+    pmid: '29584546',
+    verified: '2026-11-30',
+    phase: '第II相 多施設 単群（既治療別3コホート）',
+    lv: '単群',
+    n: 243,
+    arms: ['ニボルマブ'],
+    summary: '登録276例中243例が投与を受けた。独立判定 ORR はコホート A 65%、B 68%、C 73%。3コホートを併合した事後探索的解析では ORR 69%、CR 16%、奏効持続中央値16.6か月。',
+    elig: ['18歳以上、生検で確認された古典的 HL が自家移植後に再発または難治', 'A はブレンツキシマブ ベドチン未治療、B は自家移植後に同薬で治療不成功、C は移植前・後の一方または両方で同薬を使用', '自己免疫疾患、直近の放射線治療・自家移植、同種移植・免疫チェックポイント阻害薬の既往などを除外'],
+    tx: 'ニボルマブ 3 mg/kg を2週ごとに静注し、増悪または許容不能な毒性まで継続。コホート C は CR が1年持続した時点で中止し、最終投与2年以内の再発時に再開可。規定の条件を満たす場合は初回増悪後の継続も可。',
+    primary: '独立画像判定によるコホート別 ORR（投与例、2007年 IWG 基準）',
+    fu: 'データベース固定2016年12月。観察期間中央値 全体18か月（IQR 15–22）、A 19か月、B 23か月、C 16か月',
+    bg: {
+      cols: ['投与例（n=243）'],
+      rows: [
+        ['年齢中央値', '34歳'],
+        ['投与例のコホート内訳', 'A 63例 / B 80例 / C 100例'],
+      ],
+      note: '原著本文の記載のみ。原著 Table 1 は画像で照合できていない（原著 PDF の入手後に追加する）。BV＝ブレンツキシマブ ベドチン。',
+    },
+    res: [
+      { ep: 'ORR（独立判定・投与例）', a: 'A 65%（n=63）、B 68%（n=80）、C 73%（n=100）', p: true },
+      { ep: 'CR（独立判定）', a: 'A 29%、B 13%、C 12%' },
+      { ep: '併合 ORR / CR（事後探索的、投与全243例）', a: '69%（95%CI 63–75） / 16%' },
+      { ep: '奏効持続期間中央値（独立判定）', a: 'A 20.3か月、B 15.9か月、C 14.5か月。併合16.6か月（95%CI 13.2–20.3）' },
+      { ep: 'PFS 中央値（探索的）', a: 'A 18.3か月、B 14.7か月、C 11.9か月。併合14.7か月（95%CI 11.3–18.5）' },
+      { ep: '1年 OS（探索的）', a: 'A 93%、B 95%、C 90%。併合92%（95%CI 88–95）' },
+    ],
+    ae: [
+      { k: '主な全 Grade 薬剤関連有害事象（投与243例）', a: '疲労23%、下痢15%、インフュージョン反応14%' },
+      { k: '主な Grade 3–4 薬剤関連有害事象', a: 'リパーゼ上昇5%、好中球減少3%、ALT 上昇3%' },
+      { k: '重篤な薬剤関連有害事象 / 薬剤関連事象による中止', a: '12% / 7%' },
+      { k: '主な免疫介在性有害事象', a: '甲状腺機能低下・甲状腺炎12%（Grade 1–2）、発疹9%（Grade 3 は4例）' },
+      { k: '死亡', a: '29例。試験薬との関連ありと判断された死亡は0例' },
+    ],
+    points: [
+      '投与量・間隔は各コホートで同一（CR が1年続いたときの中止・再開の規定はコホート C のみ）。既治療の違いで分けた非比較コホートで、PFS・OS は事前規定の探索的評価、3コホート併合の有効性は事後探索的。',
+      '同種移植へ進んだ44例での6か月移植関連死亡の累積発生率は13%。少数例の探索的集計で、ニボルマブ投与から移植までの間隔との明確な関連は示されなかった。',
+    ],
+  },
+  keynote204: {
+    dz: ['hl'],
+    name: 'KEYNOTE-204',
+    title: '自家移植不適または移植後再発の古典的 HL：ペムブロリズマブ vs BV',
+    cite: 'Kuruvilla J, et al. Lancet Oncol 2021;22:512-524',
+    pmid: '33721562',
+    verified: '2026-11-30（抄録のみ）',
+    phase: '第III相 多施設 非盲検 RCT（第2回中間解析）',
+    n: 304,
+    arms: ['ペムブロリズマブ', 'ブレンツキシマブ ベドチン'],
+    summary: '自家移植不適または移植後再発の再発・難治古典的 HL 304例。第2回中間解析で独立中央判定 PFS はペムブロリズマブ13.2か月、ブレンツキシマブ ベドチン8.3か月（HR 0.65、P=0.0027、ITT）。共同主要項目の OS は未解析。',
+    elig: ['18歳以上、測定可能な再発・難治古典的 HL、ECOG PS 0〜1。自家造血幹細胞移植不適または移植後再発'],
+    tx: 'ペムブロリズマブ 200 mg またはブレンツキシマブ ベドチン 1.8 mg/kg を3週ごとに静注。',
+    primary: '盲検独立中央判定 PFS と OS（ITT）。この中間解析では OS は未解析',
+    fu: '無作為化から2020年1月16日のデータカットオフまで中央値25.7か月（IQR 23.4–33.0）',
+    bg: {
+      cols: ['ペムブロリズマブ（n=151）', 'ブレンツキシマブ ベドチン（n=153）'],
+      rows: [],
+      note: '抄録に記載なし（原著未入手）',
+    },
+    res: [
+      { ep: 'PFS 中央値（ITT、第2回中間解析）', a: '13.2か月（95%CI 10.9–19.4）', b: '8.3か月（95%CI 5.7–8.8）', hr: 'HR 0.65（95%CI 0.48–0.88）、P=0.0027', p: true },
+    ],
+    ae: [
+      { k: 'Grade 3–5 治療関連肺臓炎（投与148例／152例）', a: '4%（6例）', b: '1%（1例）' },
+      { k: 'Grade 3–5 治療関連好中球減少症', a: '2%（3例）', b: '7%（11例）' },
+      { k: 'Grade 3–5 治療関連好中球数減少', a: '1%（1例）', b: '5%（7例）' },
+      { k: 'Grade 3–5 治療関連末梢神経障害', a: '1%（1例）', b: '3%（5例）' },
+      { k: '重篤な治療関連有害事象', a: '16%（24/148）', b: '11%（16/152）' },
+      { k: '治療関連死亡', a: '1例（肺炎）', b: '報告なし' },
+    ],
+    points: [
+      '有効性は ITT 304例、安全性は1回以上投与を受けた300例。',
+      'OS は共同主要評価項目だが、このデータカットオフでは解析されていない。',
+    ],
+  },
+  innovate: {
+    dz: ['wm'],
+    name: 'iNNOVATE',
+    title: '症候性 WM：イブルチニブ＋リツキシマブ vs プラセボ＋リツキシマブ',
+    cite: 'Dimopoulos MA, et al. N Engl J Med 2018;378:2399-2410',
+    pmid: '29856685',
+    verified: '2026-11-30（抄録のみ）',
+    phase: '第III相 多施設 二重盲検 プラセボ対照 RCT（続報の試験方法）',
+    n: 150,
+    arms: ['イブルチニブ＋リツキシマブ', 'プラセボ＋リツキシマブ'],
+    summary: '未治療または既治療の症候性 WM 150例で、イブルチニブ追加により30か月 PFS が改善した（82% vs 28%、HR 0.20、P<0.001）。Grade 3以上の心房細動と高血圧は実薬群で多かった。',
+    elig: ['未治療または既治療の症候性 WM', '続報の試験方法では18歳以上、中央診断。最終リツキシマブ療法を受けた例は少なくとも MR に達しており、登録前12か月未満のリツキシマブ投与なし'],
+    tx: 'イブルチニブ＋リツキシマブまたはプラセボ＋リツキシマブ。続報の試験方法ではイブルチニブ 420 mg を1日1回経口（対照はプラセボ）、増悪・許容不能な毒性まで。両群にリツキシマブ 375 mg/m² を第1〜4週と第17〜20週の各 day 1 に静注。対照群は独立判定での増悪後にイブルチニブ単剤へクロスオーバー可。',
+    primary: '独立判定 PFS（ITT、解析集団は続報の方法で確認）',
+    fu: '主解析の観察期間中央値26.5か月（続報本文の初報についての記載。同じ続報の別の箇所には30か月とある）',
+    bg: {
+      cols: ['イブルチニブ＋リツキシマブ（n=75）', 'プラセボ＋リツキシマブ（n=75）'],
+      rows: [],
+      note: '抄録に記載なし（原著未入手）',
+    },
+    res: [
+      { ep: '30か月 PFS（ITT）', a: '82%', b: '28%', hr: 'HR 0.20、P<0.001', p: true },
+      { ep: '主要奏効率（PR 以上）', a: '72%', b: '32%', hr: 'P<0.001' },
+      { ep: '持続的ヘモグロビン改善', a: '73%', b: '41%', hr: 'P<0.001' },
+    ],
+    ae: [
+      { k: 'Grade 3以上の心房細動 / 高血圧', a: '12% / 13%', b: '1% / 4%' },
+      { k: 'Grade 3以上のインフュージョン反応', a: '1%', b: '16%' },
+      { k: 'IgM フレア（全 Grade）', a: '8%', b: '47%' },
+      { k: '大出血', a: '4%', b: '4%' },
+    ],
+    updates: ['Buske C, et al. J Clin Oncol 2022;40:52-62（PMID 34606378）。最終解析、観察期間中央値50か月（範囲0.5–63）。ITT の PFS 中央値は実薬併用群で未到達（95%CI 57.7か月–評価不能）、対照群で20.3か月（13.0–27.6、続報抄録の桁数）。HR 0.25（95%CI 0.15–0.42）、P<0.0001。54か月 PFS は68% vs 25%。PR 以上は76% vs 31%、持続的ヘモグロビン改善は77% vs 43%（いずれも P<0.0001）。OS 中央値は両群未到達。対照群の35/75例（47%）が試験内で単剤イブルチニブへ移行。'],
+    points: [
+      '未治療例と既治療例を組み入れた。リツキシマブ既治療例の組み入れには前治療への奏効と休薬期間の条件がある。',
+      '遺伝子型別の結果はサブグループ解析。',
+    ],
+  },
+  aspen: {
+    dz: ['wm'],
+    name: 'ASPEN',
+    title: 'MYD88 L265P 変異を有する WM：ザヌブルチニブ vs イブルチニブ',
+    cite: 'Tam CS, et al. Blood 2020;136:2038-2050',
+    pmid: '32731259',
+    verified: '2026-11-30（抄録のみ）',
+    phase: '第III相 非盲検 RCT（コホート1。続報の試験方法）',
+    n: 201,
+    arms: ['ザヌブルチニブ', 'イブルチニブ'],
+    summary: 'MYD88 L265P 変異を有する症候性 WM 201例を無作為化。独立判定の CR＋VGPR はザヌブルチニブ28%、イブルチニブ19%で有意差はなかった（P=0.09）。心房細動などはザヌブルチニブで少なく、好中球減少は多かった。',
+    elig: ['コホート1は MYD88 L265P 変異を有する WM', '続報には MYD88 野生型を対象としたザヌブルチニブ単群コホート2も報告'],
+    tx: 'ザヌブルチニブまたはイブルチニブ。続報の試験方法ではザヌブルチニブ 160 mg を1日2回、イブルチニブ 420 mg を1日1回。',
+    primary: '独立判定 CR＋VGPR 率（コホート1無作為化集団）',
+    fu: '主解析の観察期間中央値19.4か月（続報本文の初報記載）',
+    bg: {
+      cols: ['ザヌブルチニブ（n=102）', 'イブルチニブ（n=99）'],
+      rows: [],
+      note: '抄録に記載なし（原著未入手）',
+    },
+    res: [
+      { ep: 'CR＋VGPR（独立判定、無作為化201例）', a: '28%（VGPR 29例、CR 0例）', b: '19%（VGPR 19例、CR 0例）', hr: 'P=0.09', p: true },
+      { ep: '主要奏効率（PR 以上）', a: '77%', b: '78%' },
+      { ep: '18か月 PFS（コホート1）', a: '85%', b: '84%' },
+    ],
+    ae: [
+      { k: 'ザヌブルチニブ群で少なかった事象（投与計199例）', a: '心房細動、挫傷、下痢、末梢浮腫、出血、筋痙攣、肺炎、有害事象による中止' },
+      { k: '好中球減少', a: 'ザヌブルチニブ群で多かった（頻度は抄録に記載なし）', b: '' },
+      { k: 'Grade 3以上の感染症（100人月あたり）', a: '両群で同程度（1.2件と1.1件。抄録に群の対応の記載なし）', b: '' },
+    ],
+    updates: ['Dimopoulos MA, et al. J Clin Oncol 2023;41:5099-5106（PMID 37478390）。観察期間中央値44.4か月のコホート1（ITT 201例）。担当医判定 CR＋VGPR は36.3% vs 25.3%。PFS HR 0.63（95%CI 0.36–1.12）、OS HR 0.75（95%CI 0.36–1.59）で、両中央値は未到達。有害事象による治療中止は8.9%（9例）vs 20.4%（20例、投与例）。コホート2はザヌブルチニブ単群（登録28例）、MYD88 野生型確認26例で CR＋VGPR 30.8%（CR 1例）、PR 以上65.4%。'],
+    points: [
+      '主要評価項目の優越性は示されなかった。',
+      '無作為化201例のうち199例が試験薬を投与された。コホート2は別の非無作為化集団。',
+    ],
+  },
+  'treon-ibr': {
+    dz: ['wm'],
+    name: 'Treon ibrutinib',
+    title: '既治療の症候性 WM：イブルチニブ単剤',
+    cite: 'Treon SP, et al. N Engl J Med 2015;372:1430-1440',
+    pmid: '25853747',
+    verified: '2026-11-30（抄録のみ）',
+    phase: '前向き単群試験',
+    lv: '単群',
+    n: 63,
+    arms: ['イブルチニブ'],
+    summary: '既治療の症候性 WM 63例で、イブルチニブ投与後の ORR は90.5%、主要奏効率は73.0%。全例の2年 PFS 69.1%、2年 OS 95.2%。遺伝子型別の奏効率も報告された。',
+    elig: ['1回以上の前治療を受けた症候性 WM'],
+    tx: 'イブルチニブ 420 mg を毎日経口投与し、増悪または許容不能な毒性まで継続。',
+    primary: '抄録に明記なし（奏効、遺伝子型別の成績、生存などを報告）',
+    fu: '2年成績。観察期間中央値は抄録に記載なし',
+    bg: {
+      cols: ['投与例（n=63）'],
+      rows: [
+        ['血清 IgM 中央値', '3520 mg/dL'],
+        ['ヘモグロビン中央値', '10.5 g/dL'],
+        ['骨髄浸潤（投与前）', '60%（抄録の記載。投与後25%）'],
+      ],
+      note: '抄録に記載された背景のみ（原著未入手）。',
+    },
+    res: [
+      { ep: 'ORR / 主要奏効率（投与63例）', a: '90.5% / 73.0%' },
+      { ep: 'MR 以上までの期間中央値', a: '4週' },
+      { ep: '推定2年 PFS / OS（全63例）', a: '69.1% / 95.2%' },
+      { ep: 'ORR／主要奏効率（遺伝子型別サブグループ）', a: 'MYD88 L265P・CXCR4 野生型100%／91.2%、MYD88 L265P・CXCR4 WHIM 型85.7%／61.9%、両遺伝子野生型71.4%／28.6%' },
+    ],
+    ae: [
+      { k: 'Grade 2以上の治療関連好中球減少 / 血小板減少', a: '22% / 14%' },
+      { k: 'Grade 2以上の治療関連事象', a: '処置後出血3%、魚油サプリメントに関連した鼻出血3%、不整脈既往と関連した心房細動5%' },
+    ],
+    points: [
+      '前治療歴を有する症候性 WM の単群データ。遺伝子型別の成績はサブグループごとの記述。',
+    ],
+  },
+  wal2002: {
+    dz: ['wm'],
+    name: 'WAL2002',
+    title: '国内の未治療／再発・難治 WM：イブルチニブ＋リツキシマブ',
+    cite: 'Izutsu K, et al. Int J Hematol 2024;120:80-90',
+    pmid: '38597986',
+    verified: '2026-11-30',
+    phase: '第II相 国内9施設 非盲検 単群',
+    lv: '単群',
+    n: 16,
+    arms: ['イブルチニブ＋リツキシマブ'],
+    summary: '国内の症候性 WM 16例（未治療8例、再発・難治8例）を投与・解析。主解析の独立判定主要奏効率（PR 以上）は87.5%（14/16例）。帰無奏効率32%に対する片側 P<0.0001。',
+    elig: ['20歳以上の日本人、未治療または再発・難治の症候性 WM。血清単クローン性 IgM 0.5 g/dL 超、ECOG PS 0〜2', '中枢神経浸潤、直近12か月のリツキシマブ、35日未満の血漿交換、BTK 阻害薬の既往、直近30日以内の WM 治療、直近12か月の脳卒中・頭蓋内出血、臨床上重要な心血管疾患、出血性疾患などを除外'],
+    tx: 'イブルチニブ 420 mg を毎日経口投与し、確認された増悪や許容不能な毒性などの中止基準まで継続。リツキシマブ 375 mg/m² を週1回、連続4週静注。12週の間隔を置き、さらに週1回を連続4週、計8回静注。',
+    primary: '独立判定の主要奏効率（PR 以上、投与16例）',
+    fu: '主解析は全例が第57週または治療終了時評価を完了した時点（2021年8月24日カットオフ）。最終解析の観察期間中央値35.0か月',
+    bg: {
+      cols: ['投与例（n=16）'],
+      rows: [
+        ['年齢 平均（SD）・範囲', '67.5歳（11.2）、39〜84歳'],
+        ['65歳超 / 75歳超', '11例（68.8%） / 3例（18.8%）'],
+        ['女性 / 男性', '4例（25.0%） / 12例（75.0%）'],
+        ['血清 IgM 平均（SD）・範囲', '36.9 g/L（22.3）、6.0〜77.1 g/L'],
+        ['血清 IgM 70 g/L 超', '1例（6.3%）'],
+        ['β2 ミクログロブリン 平均（SD）・範囲', '4.2 mg/L（2.0）、1.7〜9.7 mg/L'],
+        ['β2 ミクログロブリン 3 mg/L 超', '11例（68.8%）'],
+        ['初回診断から初回投与まで 平均（SD）', '60.2か月（62.1）。未治療12.2（16.1）、再発・難治108.2（52.3）'],
+        ['ECOG PS 0 / 1 / 2', '11例（68.8%） / 5例（31.3%） / 0例'],
+        ['前治療 0 / 1 / 2 / 3以上', '8例（50.0%） / 5例（31.3%） / 2例（12.5%） / 1例（6.3%）'],
+        ['IPSS-WM 低 / 中間 / 高', '4例（25.0%） / 4例（25.0%） / 8例（50.0%）'],
+        ['MYD88 L265P・CXCR4 野生型 / MYD88 L265P・CXCR4 WHIM 型 / 両遺伝子野生型', '4例（57.1%） / 2例（28.6%） / 1例（14.3%）'],
+      ],
+      note: '原著 Table 1。MYD88・CXCR4 は骨髄検体評価可能7例が分母。',
+    },
+    res: [
+      { ep: '主要奏効率（投与16例、主解析）', a: '87.5%（14/16、95%CI 61.7–98.4）', hr: '帰無奏効率32%に対する片側 P<0.0001', p: true },
+      { ep: '持続的ヘモグロビン改善（主解析・探索的）', a: '68.8%' },
+      { ep: '増悪（主解析）', a: '12.5%（2/16例）' },
+    ],
+    ae: [
+      { k: '治療開始後有害事象（最終解析、投与16例）', a: '全 Grade 100%、Grade 3以上75.0%' },
+      { k: '試験薬関連有害事象（最終解析）', a: '81.3%、Grade 3以上56.3%' },
+      { k: '重篤な治療開始後有害事象（最終解析）', a: '25.0%（4例）' },
+      { k: '主な事象（最終解析、全 Grade／Grade 3以上）', a: '発疹37.5%／0%、好中球数減少31.3%／12.5%、高血圧31.3%／25.0%、発熱31.3%／6.3%、心房細動25.0%／0%' },
+      { k: '有害事象による死亡（最終解析）', a: '0例' },
+    ],
+    updates: ['Izutsu K, et al. Int J Hematol 2024;120:80-90（PMID 38597986）。同一論文の最終解析。主要奏効率87.5%、VGPR 37.5%（6/16）、PR 50.0%（8/16）。観察期間中央値35.0か月、36か月 PFS 86%（95%CI 55–96）、PFS・OS 中央値は未到達。'],
+    points: [
+      '試験名 WAL2002 は国内承認時の企業発表（ヤンセンファーマ、2022年12月）の表記。原著本文では略称を用いていない。',
+      '国内の16例を対象とした単群試験。主要奏効率は正確二項検定で事前に設定した帰無値と比較した。',
+      '安全性は原著が報告する最終解析の値。',
+    ],
+  },
+  drc: {
+    dz: ['wm'],
+    name: 'DRC',
+    title: '未治療の症候性 WM：DRC',
+    cite: 'Dimopoulos MA, et al. J Clin Oncol 2007;25:3344-3349',
+    pmid: '17577016',
+    verified: '2026-11-30（抄録のみ）',
+    phase: '第II相 多施設 単群',
+    lv: '単群',
+    n: 72,
+    arms: ['DRC'],
+    summary: '未治療の症候性 WM 72例で、DRC による ITT 奏効率は83%（CR 7%、PR 67%、MR 9%）。全例の2年 PFS は67%。',
+    elig: ['未治療の症候性 WM'],
+    tx: 'day 1 にデキサメタゾン 20 mg 静注後、リツキシマブ 375 mg/m² を静注。シクロホスファミド 100 mg/m² を day 1〜5 に1日2回経口投与（コース総量1000 mg/m²）。21日ごとに6か月間反復。',
+    primary: '抄録に明記なし（ITT 奏効率、PFS などを報告）',
+    fu: '2年成績。観察期間中央値は抄録に記載なし',
+    bg: {
+      cols: ['投与例（n=72）'],
+      rows: [
+        ['年齢中央値', '69歳'],
+        ['貧血 / 低アルブミン血症 / 血清 β2 ミクログロブリン高値', '57% / 40% / 43%'],
+      ],
+      note: '抄録に記載された背景のみ（原著未入手）。',
+    },
+    res: [
+      { ep: '奏効率（ITT 72例）', a: '83%（95%CI 73–91）。CR 7%、PR 67%、MR 9%' },
+      { ep: '奏効までの期間中央値', a: '4.1か月' },
+      { ep: '2年 PFS', a: '全例67%、奏効例80%' },
+      { ep: '2年疾患特異的生存率', a: '90%' },
+    ],
+    ae: [
+      { k: 'Grade 3–4 好中球減少（投与72例）', a: '9%' },
+      { k: '何らかのリツキシマブ関連毒性（患者の割合、Grade を問わない）', a: '約20%' },
+    ],
+    points: [
+      '未治療の症候性 WM に対する単群試験。奏効例だけの2年 PFS は投与例全体と分母が異なる。',
+    ],
+  },
+  'treon-bdr': {
+    dz: ['wm'],
+    name: 'WMCTG 05-180',
+    title: '未治療の症候性 WM：ボルテゾミブ＋デキサメタゾン＋リツキシマブ',
+    cite: 'Treon SP, et al. J Clin Oncol 2009;27:3830-3835',
+    pmid: '19506160',
+    verified: '2026-11-30（抄録のみ）',
+    phase: '単群試験',
+    lv: '単群',
+    n: 23,
+    arms: ['BDR'],
+    summary: '未治療の症候性 WM 23例で、ORR 96%、主要奏効率83%。奏効までの期間中央値1.4か月。末梢神経障害が最も多い毒性で、ボルテゾミブの予定前中止が報告された。',
+    elig: ['未治療の症候性 WM'],
+    tx: '1コースはボルテゾミブ 1.3 mg/m² 静注、デキサメタゾン 40 mg を day 1・4・8・11、リツキシマブ 375 mg/m² を day 11。導入4連続コース、維持は3か月間隔でさらに4コース。ボルテゾミブ投与日、導入コース間隔は抄録に明記なし。',
+    primary: '抄録に明記なし（奏効、増悪、有害事象などを報告）',
+    fu: '観察期間中央値22.8か月',
+    bg: {
+      cols: ['投与例（n=23）'],
+      rows: [
+        ['骨髄浸潤中央値', '55%'],
+        ['血清 IgM 中央値', '4830 mg/dL'],
+        ['ヘマトクリット中央値', '29.8%'],
+      ],
+      note: '抄録に記載された背景のみ（原著未入手）。',
+    },
+    res: [
+      { ep: 'ORR / 主要奏効率（投与23例）', a: '96% / 83%。CR 3例、near CR 2例、VGPR 3例、PR 11例、MR 3例' },
+      { ep: '奏効までの期間中央値', a: '1.4か月' },
+      { ep: '観察時点で増悪なし', a: '18/23例' },
+    ],
+    ae: [
+      { k: '末梢神経障害', a: '16例中13例が Grade 1以下に改善（改善まで中央値6.0か月）' },
+      { k: 'ボルテゾミブの予定前中止', a: '61%の患者。最も多い原因は可逆性の末梢神経障害（抄録の結論の記載）' },
+      { k: '帯状疱疹', a: '初期7例中4例。その後、抗ウイルス薬の予防投与を導入' },
+    ],
+    points: [
+      '少数例の単群試験。著者は末梢神経障害を踏まえ、週1回のボルテゾミブ投与を含む代替スケジュールの検討に言及している。',
+    ],
+  },
+  ecwm1: {
+    dz: ['wm'],
+    name: 'ECWM-1',
+    title: '未治療 WM：B-DRC vs DRC',
+    cite: 'Buske C, et al. J Clin Oncol 2023;41:2607-2616',
+    pmid: '36763945',
+    verified: '2026-11-30（抄録のみ）',
+    phase: '欧州 前向き RCT',
+    n: 204,
+    arms: ['B-DRC', 'DRC'],
+    summary: '未治療 WM 204例を登録。24か月 PFS は B-DRC 80.6%、DRC 72.8%（P=0.32）で有意差なし。3コース後の主要奏効率は57.0% vs 32.5%（P<0.01）。',
+    elig: ['未治療 WM'],
+    tx: 'ボルテゾミブを加えた DRC（B-DRC）または DRC を6コース。詳細な用量は抄録に記載なし。',
+    primary: 'PFS',
+    fu: '観察期間中央値27.5か月',
+    bg: {
+      cols: ['B-DRC', 'DRC'],
+      rows: [],
+      note: '抄録に記載なし（原著未入手）',
+    },
+    res: [
+      { ep: '24か月 PFS（推定値）', a: '80.6%（95%CI 69.5–88.0）', b: '72.8%（95%CI 61.3–81.3）', hr: 'P=0.32', p: true },
+      { ep: '治療終了時の主要奏効率 / CR＋VGPR', a: '80.6% / 17.2%', b: '69.9% / 9.6%' },
+      { ep: '初回奏効までの期間中央値', a: '3.0か月（95%CI 2.8–3.2）', b: '5.5か月（95%CI 2.9–5.8）' },
+      { ep: '3コース後の主要奏効率', a: '57.0%', b: '32.5%', hr: 'P<0.01' },
+    ],
+    ae: [
+      { k: 'Grade 3以上の有害事象', a: '49.5%', b: '49.0%' },
+      { k: 'Grade 3 末梢性感覚神経障害', a: '2例', b: '0例' },
+    ],
+    points: [
+      'B-DRC は DRC にボルテゾミブを加えた試験レジメン。主要評価の PFS には有意差がなかった。',
+    ],
+  },
+  ielsg19: {
+    dz: ['mzl'],
+    name: 'IELSG-19',
+    title: '未治療の節外性 MALT リンパ腫：リツキシマブ＋クロラムブシル',
+    cite: 'Zucca E, et al. J Clin Oncol 2017;35:1905-1912',
+    pmid: '28355112',
+    verified: '2026-11-30（抄録のみ）',
+    phase: '第III相 RCT（試験途中で2群から3群へ変更）',
+    n: 454,
+    arms: ['リツキシマブ＋クロラムブシル', 'クロラムブシル', 'リツキシマブ'],
+    summary: '節外性 MALT リンパ腫の初回全身治療を評価。5年 EFS は併用68%、クロラムブシル単剤51%、リツキシマブ単剤50%（P=0.0009）。5年 OS は各群約90%。',
+    elig: ['初回全身治療の節外性粘膜関連リンパ組織（MALT）リンパ腫'],
+    tx: 'クロラムブシル 6 mg/m²/日を第1〜6、9〜10、13〜14、17〜18、21〜22週に経口投与。リツキシマブ 375 mg/m² を第1・2・3・4・9・13・17・21週の day 1 に静注。各薬剤の投与スケジュールは併用時と単剤時で同じ。',
+    primary: 'EFS',
+    fu: '観察期間中央値7.4年',
+    bg: {
+      cols: ['リツキシマブ＋クロラムブシル', 'クロラムブシル', 'リツキシマブ'],
+      rows: [],
+      note: '抄録に記載なし（原著未入手）',
+    },
+    res: [
+      { ep: '5年 EFS（3群）', a: '併用68%（95%CI 60–76）', b: 'クロラムブシル51%（95%CI 42–60）、リツキシマブ50%（95%CI 42–59）', hr: 'P=0.0009', p: true },
+      { ep: 'EFS（併用 vs クロラムブシル単剤。第3群の解析より前に別途解析）', a: '併用 vs クロラムブシル単剤', hr: 'HR 0.54（95%CI 0.38–0.77）' },
+      { ep: 'PFS（3群）', a: '併用群で良好', hr: 'P=0.0119' },
+      { ep: '5年 OS（3群）', a: '併用、クロラムブシル単剤、リツキシマブ単剤とも約90%' },
+    ],
+    ae: [
+      { k: '毒性（3群）', a: '予期しない毒性は報告されなかった' },
+    ],
+    points: [
+      '当初は併用 vs クロラムブシル、予定の252例登録後にリツキシマブ単剤群を追加した。',
+      'EFS・PFS の改善に伴う OS の延長は示されなかった。',
+    ],
+  },
+  'hp-nakamura': {
+    dz: ['mzl'],
+    name: '国内 胃MALT 除菌コホート',
+    title: '胃低悪性度 MALT リンパ腫：H. pylori 除菌後の長期経過',
+    cite: 'Nakamura S, et al. Gut 2012;61:507-513',
+    pmid: '21890816',
+    verified: '2026-11-30（抄録のみ）',
+    phase: '国内21施設 コホート追跡研究',
+    lv: '観察研究',
+    n: 420,
+    arms: ['H. pylori 除菌後の追跡'],
+    summary: 'H. pylori 除菌療法を受け（除菌成功）3年以上追跡された胃低悪性度 MALT リンパ腫420例（21施設）で、組織学的奏効は323例（77%）。奏効例の再発10/323例、非奏効例の進行27/97例。10年の推定 FFTF 90%、OS 95%、EFS 86%。',
+    elig: ['胃低悪性度 MALT リンパ腫。除菌治療後、3年以上の観察が得られた症例'],
+    tx: 'H. pylori 除菌。薬剤名・期間・詳細な用量は抄録に記載なし。',
+    primary: '抄録に明記なし（組織学的奏効、治療失敗、長期生存を評価）',
+    fu: '観察期間中央値6.04年（平均6.5年、範囲3.0〜14.6年）',
+    bg: {
+      cols: ['H. pylori 除菌後の追跡'],
+      rows: [],
+      note: '抄録に記載なし（原著未入手）',
+    },
+    res: [
+      { ep: '組織学的奏効（全420例、ChR または pMRD）', a: '77%（323例）' },
+      { ep: '奏効例の再発 / 非奏効例の進行', a: '3.1%（10/323） / 27%（27/97）' },
+      { ep: '治療失敗 / DLBCL への形質転換', a: '8.8%（37/420）。治療失敗37例中9例が形質転換' },
+      { ep: '10年の推定 FFTF / OS / EFS（全420例）', a: '90% / 95% / 86%' },
+    ],
+    ae: [],
+    points: [
+      '少なくとも3年追跡された症例に限られる観察研究。',
+      '多変量解析では H. pylori 陰性、超音波内視鏡での粘膜下浸潤、t(11;18)/API2-MALT1 が除菌抵抗性を予測した。',
+    ],
+  },
+  'transcend-mzl': {
+    dz: ['mzl'],
+    name: 'TRANSCEND FL MZL',
+    title: '2ライン以上の治療歴がある再発・難治 MZL：リソカブタゲン マラルユーセル',
+    cite: 'Palomba ML, et al. Lancet 2026;407:963-975',
+    pmid: '41692020',
+    verified: '2026-11-30（抄録のみ）',
+    phase: '第II相 多施設 多コホート単群（MZL コホート）',
+    lv: '単群',
+    n: 77,
+    arms: ['リソカブタゲン マラルユーセル'],
+    summary: '再発・難治 MZL の77例で白血球アフェレーシス、67例に投与。独立判定の有効性評価可能66例で ORR 95%（63例、片側 P<0.0001）。投与67例中、Grade 3 の CRS と神経学的事象は各3例。',
+    elig: ['2ライン以上の全身治療歴がある再発・難治 MZL'],
+    tx: 'リソカブタゲン マラルユーセル 100×10⁶ CAR 陽性 T 細胞を投与。ブリッジング治療可。リンパ球除去化学療法の用量は抄録に記載なし。',
+    primary: 'Lugano 2014 基準による CT の独立判定 ORR（帰無仮説50%以下）',
+    fu: '試験中の観察期間中央値24.1か月',
+    bg: {
+      cols: ['投与例（n=67）'],
+      rows: [
+        ['節性 / 脾 / 節外性 MALT', '32例（48%） / 18例（27%） / 17例（25%）'],
+        ['前治療ライン数中央値（IQR）', '3（2–4）'],
+      ],
+      note: '抄録に記載された背景のみ（原著未入手）。',
+    },
+    res: [
+      { ep: 'ORR（有効性評価可能66例）', a: '95%（63例、95%CI 87.3–99.1）', hr: '片側 P<0.0001', p: true },
+    ],
+    ae: [
+      { k: '治療関連有害事象（投与67例）', a: '全例' },
+      { k: 'Grade 3 CRS / 神経学的事象', a: '各3例（各4%）。両事象とも Grade 4–5 なし' },
+      { k: 'Grade 3以上の感染症（投与67例）', a: '11例（16%）。90日間の治療下発現期間に6例（9%）、その後の期間に7例（10%）（両期間の重複あり）' },
+    ],
+    points: [
+      '白血球アフェレーシス例、投与例、有効性評価可能例で分母が異なる。',
+      '対照群のない MZL コホート。',
+    ],
+  },
+  kalpadakis: {
+    dz: ['mzl'],
+    name: 'SMZL リツキシマブ',
+    title: '脾辺縁帯リンパ腫：リツキシマブ単剤と脾摘の後方視的比較',
+    cite: 'Kalpadakis C, et al. Oncologist 2013;18:190-197',
+    pmid: '23345547',
+    verified: '2026-11-30（抄録のみ）',
+    phase: '後方視的比較研究',
+    lv: '後方視',
+    n: 85,
+    arms: ['リツキシマブ', '脾摘'],
+    summary: 'SMZL 85例の後方視的比較。リツキシマブ群58例の導入後 ORR 95%、脾摘群27例の奏効率85%。5年 OS（92% vs 77%、P=0.09）と PFS（73% vs 58%、P=0.06）は有意差なし。',
+    elig: ['初回治療にリツキシマブ単剤または脾摘を受けた脾辺縁帯リンパ腫'],
+    tx: 'リツキシマブ群：375 mg/m² を週1回で6週導入。維持を行った例は同量を2か月ごとに1〜2年（抄録では55例中43例が維持を完了）。比較対象：初回治療として脾摘を受けた群。',
+    primary: '抄録に明記なし（奏効と長期生存を比較）',
+    fu: '5年成績。観察期間中央値は抄録に記載なし',
+    bg: {
+      cols: ['リツキシマブ（n=58）', '脾摘（n=27）'],
+      rows: [],
+      note: '抄録に記載なし（原著未入手）',
+    },
+    res: [
+      { ep: '奏効率', a: '95%（導入終了2か月後、CR 45%、非確認 CR 26%、PR 24%）', b: '85%' },
+      { ep: '5年 OS', a: '92%', b: '77%', hr: 'P=0.09' },
+      { ep: '5年 PFS', a: '73%', b: '58%', hr: 'P=0.06' },
+      { ep: '5年 PFS（リツキシマブ群内の非無作為比較）', a: '維持あり84%、維持なし36%', hr: 'P<0.0001' },
+    ],
+    ae: [],
+    points: [
+      '後方視的比較で、治療選択による交絡があり得る。',
+      '脾摘後に2例がリツキシマブ地固めを受け、CR を得た。維持の比較も無作為化されていない。',
+    ],
+  },
+  lmba02: {
+    dz: ['bl'],
+    name: 'LMBA02',
+    title: '未治療の成人 HIV 陰性 BL：LMB 化学療法へのリツキシマブ追加',
+    cite: 'Ribrag V, et al. Lancet 2016;387:2402-2411',
+    pmid: '27080498',
+    verified: '2026-11-30（抄録のみ）',
+    phase: '第III相 多施設 非盲検 RCT',
+    n: 260,
+    arms: ['リツキシマブ＋LMB', 'LMB'],
+    summary: '未治療の成人 HIV 陰性 BL（白血病型を含む）260例を無作為化。3年 EFS はリツキシマブ併用75%、LMB 単独62%（層別 log-rank P=0.024）。',
+    elig: ['18歳超、未治療の HIV 陰性 BL またはバーキット白血病', '骨髄・中枢神経浸潤なしを B、いずれかありを C として層別化。C では年齢と中枢神経浸潤でも層別化', '薬剤禁忌、重い併存疾患、腎機能・肝機能の不良、妊娠、特定の例外を除くがん既往を除外'],
+    tx: 'LMB 化学療法を共通とし、併用群では最初の2コースの day 1・6 にリツキシマブ 375 mg/m² を静注（計4回）。LMB 化学療法の詳細な用量は抄録に記載なし。',
+    primary: '3年 EFS（データのある全例を当初割付群で解析）',
+    fu: '観察期間中央値38か月（IQR 24–59）',
+    bg: {
+      cols: ['リツキシマブ＋LMB（n=130）', 'LMB（n=130）'],
+      rows: [
+        ['層別 B（骨髄・中枢神経浸潤なし）', '60例', '64例'],
+        ['層別 C（骨髄または中枢神経浸潤あり）', '70例', '66例'],
+      ],
+      note: '抄録に記載された背景のみ（原著未入手）。',
+    },
+    res: [
+      { ep: '3年 EFS（当初割付群で解析）', a: '75%（95%CI 66–82）', b: '62%（95%CI 53–70）', hr: '層別 log-rank P=0.024。層別 Cox HR 0.59（95%CI 0.38–0.94）、P=0.025', p: true },
+    ],
+    ae: [
+      { k: 'Grade 3–4 感染症（評価単位は治療コース）', a: '137コース（17%）', b: '115コース（15%）' },
+      { k: 'Grade 4 好中球減少の平均期間（1コースあたり）', a: '3.31日（95%CI 3.01–3.61）', b: '3.38日（95%CI 3.05–3.70）' },
+    ],
+    points: [
+      '感染症の割合は患者単位ではなく治療コース単位。',
+      '組み入れ対象は HIV 陰性。',
+    ],
+  },
+  hovon127: {
+    dz: ['bl'],
+    name: 'HOVON-127/SAKK',
+    title: '中枢神経浸潤のない未治療高リスク BL：R-CODOX-M/R-IVAC vs DA-EPOCH-R',
+    cite: 'Chamuleau MED, et al. Lancet Haematol 2023;10:e966-e975',
+    pmid: '37922925',
+    verified: '2026-11-30（抄録のみ）',
+    phase: '第III相 多施設 非盲検 RCT（登録不良で早期終了）',
+    n: 89,
+    arms: ['R-CODOX-M/R-IVAC', 'DA-EPOCH-R'],
+    summary: '未治療の高リスク BL 89例を無作為化し、修正 ITT 84例を解析。2年 PFS は R-CODOX-M/R-IVAC 76%、DA-EPOCH-R 70%で有意差なし（HR 1.42、P=0.40）。Grade 3–5 感染症は56% vs 34%。',
+    elig: ['18〜75歳、新規診断の高リスク BL、中枢神経浸潤なし。施設、白血病病型、HIV 陽性の有無で層別化'],
+    tx: 'R-CODOX-M/R-IVAC 2コースまたは DA-EPOCH-R 6コース。65歳超は R-CODOX-M/R-IVAC 群で用量変更。両群にシタラビン 70 mg とメトトレキサート 15 mg をそれぞれ4回髄注。各群の投与量は治療法の項を参照。',
+    primary: 'PFS（修正 ITT、登録時の中枢神経浸潤・BL 以外の診断を除外）',
+    fu: '観察期間中央値28.5か月（IQR 13.2–43.7）',
+    bg: {
+      cols: ['修正 ITT 全体（n=84）'],
+      rows: [
+        ['年齢中央値（IQR）', '52歳（37–64）'],
+        ['男性', '73例（87%）'],
+        ['III・IV期', '76例（90%）'],
+        ['HIV 陽性', '9例（11%）'],
+      ],
+      note: '抄録に記載された背景のみ（原著未入手）。',
+    },
+    res: [
+      { ep: '2年 PFS（修正 ITT 84例）', a: '76%（95%CI 60–86）', b: '70%（95%CI 54–82）', hr: 'HR 1.42（95%CI 0.63–3.18）、P=0.40（比較の向きは抄録に明記なし）', p: true },
+    ],
+    ae: [
+      { k: 'Grade 3–5 感染症を1回以上（修正 ITT）', a: '56%（24/43）', b: '34%（14/41）' },
+      { k: '毒性によるプロトコル治療中止', a: '4例', b: '0例' },
+      { k: '治療関連死亡', a: '1例（感染症）', b: '1例（COVID-19 感染症）' },
+    ],
+    points: [
+      '登録不良で早期終了し、DA-EPOCH-R の PFS 優越性は示されなかった。',
+      'R-CODOX-M/R-IVAC 46例、DA-EPOCH-R 43例を無作為化。割付後に3例、2例をそれぞれ除外。',
+    ],
+  },
+  ctep9177: {
+    dz: ['bl'],
+    name: 'CTEP 9177',
+    title: '成人未治療 BL：リスク適応型 DA-EPOCH-R',
+    cite: 'Roschewski M, et al. J Clin Oncol 2020;38:2519-2529',
+    pmid: '32453640',
+    verified: '2026-11-30（抄録のみ）',
+    phase: '多施設 単群（リスク別の治療）',
+    lv: '単群',
+    n: 113,
+    arms: ['リスク適応型 DA-EPOCH-R'],
+    summary: '成人未治療 BL 113例を登録（高リスク98例＝87%）。観察期間中央値58.7か月の時点の報告で EFS 84.5%、OS 87.0%（推定の時点は抄録に明記なし）。低リスクの EFS は100%、高リスクでは82.1%。髄液浸潤例が早期の毒性死亡または治療失敗のリスクが最も高い群だった。',
+    elig: ['未治療の成人 BL。HIV 陽性も含む'],
+    tx: '低リスクは3コースで中枢神経予防なし。高リスクは6コースと髄注による中枢神経予防、軟髄膜浸潤例は髄注治療を延長。詳細な用量は抄録に記載なし。',
+    primary: 'EFS',
+    fu: '観察期間中央値58.7か月。登録2010〜2017年',
+    bg: {
+      cols: ['登録例（n=113）'],
+      rows: [
+        ['年齢中央値（範囲）', '49歳（18–86）'],
+        ['40歳以上', '62%'],
+        ['高リスク', '98例（87%）'],
+        ['骨髄または髄液浸潤', '29例（26%）'],
+        ['HIV 陽性', '28例（25%）'],
+      ],
+      note: '抄録に記載された背景のみ（原著未入手）。',
+    },
+    res: [
+      { ep: 'EFS（登録113例）', a: '84.5%', p: true },
+      { ep: 'EFS（リスク別）', a: '低リスク100%、高リスク82.1%' },
+      { ep: 'OS（登録113例）', a: '87.0%' },
+    ],
+    ae: [
+      { k: '治療関連死亡', a: '5例（4%）' },
+      { k: '発熱性好中球減少（治療コース単位）', a: '16%' },
+      { k: '腫瘍崩壊症候群', a: 'まれ' },
+    ],
+    points: [
+      'リスク別の成績はサブグループの記述。',
+      '髄液浸潤例は早期の毒性死亡または治療失敗のリスクが最も高い群として報告された（個々の転帰の頻度は抄録に記載なし）。',
+    ],
+  },
+  ly10: {
+    dz: ['bl'],
+    name: 'LY10',
+    title: '高増殖性 B 細胞リンパ腫（BL を含む）：用量修正 CODOX-M/IVAC',
+    cite: 'Mead GM, et al. Blood 2008;112:2248-2260',
+    pmid: '18612102',
+    verified: '2026-11-30（抄録のみ）',
+    phase: '前向き単群（リスク適応）',
+    lv: '単群',
+    n: 128,
+    arms: ['dmCODOX-M ± IVAC'],
+    summary: '適格128例（BL 58例、DLBCL 70例）のうち臨床的に治療可能な110例が用量修正 CODOX-M（リスクに応じて IVAC あり／なし）を受けた。2年 PFS は BL 64%、DLBCL 55%。',
+    elig: ['MKI67 陽性細胞率が100%に近い侵攻性 B 細胞リンパ腫。免疫表現型と FISH で BL を分類'],
+    tx: 'dmCODOX-M（メトトレキサート 3 g/m²）。リスクに応じて IVAC あり／なし。メトトレキサートの投与日と、他薬剤の詳細な用量は抄録に記載なし。',
+    primary: '抄録に明記なし（診断基準の検討と治療成績の評価）',
+    fu: '2年成績。観察期間中央値は抄録に記載なし',
+    bg: {
+      cols: ['適格例（n=128）'],
+      rows: [
+        ['診断（BL / DLBCL）', '58例 / 70例'],
+      ],
+      note: '抄録に記載された背景のみ（原著未入手）。',
+    },
+    res: [
+      { ep: '2年 PFS（病型別の治療成績）', a: 'BL 64%（95%CI 51–77）、DLBCL 55%（42–66）' },
+      { ep: '2年 PFS（リスク別の治療成績）', a: '低リスク85%（95%CI 73–97）、高リスク49%（38–60）' },
+    ],
+    ae: [
+      { k: '毒性（過去の LY06 との比較）', a: '用量修正レジメンで減少と報告' },
+    ],
+    points: [
+      '病型別とリスク別の記述。メトトレキサート 6.7 g/m² を使用した LY06 との比較はヒストリカル比較。',
+    ],
+  },
+  'thomas-hcvad': {
+    dz: ['bl'],
+    name: 'R-hyper-CVAD BL',
+    title: '成人の初発 BL／成熟 B 細胞性 ALL：リツキシマブ＋hyper-CVAD',
+    cite: 'Thomas DA, et al. Cancer 2006;106:1569-1580',
+    pmid: '16502413',
+    verified: '2026-11-30（抄録のみ）',
+    phase: '単群（過去の hyper-CVAD 群との比較あり）',
+    lv: '単群',
+    n: 31,
+    arms: ['リツキシマブ＋hyper-CVAD'],
+    summary: '初発 BL／成熟 B 細胞性 ALL 31例を治療し、評価可能28例の CR は86%（24例）。3年 OS 89%、EFS 80%、DFS 88%。導入期死亡はなかった。',
+    elig: ['初発の成人 BL またはバーキット型の成熟 B 細胞性 ALL'],
+    tx: 'リツキシマブ 375 mg/m² を hyper-CVAD コースの day 1・11、メトトレキサート＋シタラビンコースの day 1・8 に投与。化学療法薬の詳細な用量は抄録に記載なし。',
+    primary: '抄録に明記なし（寛解と生存を報告）',
+    fu: '3年成績。観察期間中央値は抄録に記載なし',
+    bg: {
+      cols: ['投与例（n=31）'],
+      rows: [
+        ['年齢中央値', '46歳'],
+        ['60歳以上', '29%'],
+      ],
+      note: '抄録に記載された背景のみ（原著未入手）。',
+    },
+    res: [
+      { ep: 'CR（評価可能28例）', a: '86%（24/28例）。PR 3例、抵抗性1例' },
+      { ep: '3年 OS / EFS / DFS', a: '89% / 80% / 88%' },
+    ],
+    ae: [
+      { k: '導入期死亡', a: '0例' },
+      { k: '高齢 CR 例の感染による死亡', a: '1例（CR 中）' },
+    ],
+    points: [
+      'BL と成熟 B 細胞性 ALL の混合集団。リツキシマブ非併用との比較は過去の hyper-CVAD 症例を対照としたもので、同時期の無作為比較ではない。',
+    ],
+  },
+  'maruyama-codox': {
+    dz: ['bl'],
+    name: 'modified CODOX-M/IVAC 国内',
+    title: '国内の成人 BL／中間型 DLBCL・BL：修正 CODOX-M/IVAC',
+    cite: 'Maruyama D, et al. Int J Hematol 2010;92:732-743',
+    pmid: '21120644',
+    verified: '2026-11-30',
+    phase: '国内単施設 後方視的症例集積',
+    lv: '後方視',
+    n: 15,
+    arms: ['修正 CODOX-M/IVAC（リツキシマブ併用の有無を含む）'],
+    summary: '単施設で初回治療を受けた連続15例（成人 BL 4例、中間型 DLBCL・BL 11例）に修正 CODOX-M/IVAC を実施（8例は全身状態や診断の不確実さのため事前に CHOP などを受けた）。CR 87%（13例）、5年 OS・PFS（Kaplan–Meier 推定）はともに87%。Grade 4 好中球減少は全例に認めたが、治療関連死亡はなかった。',
+    elig: ['18歳超60歳未満、BL または DLBCL と BL の中間の特徴を有する分類不能 B 細胞リンパ腫。濾胞性リンパ腫の既往なし'],
+    tx: '修正 CODOX-M と IVAC を交互に計4コース。CODOX-M はシクロホスファミド 800 mg/m² day 1、200 mg/m² day 2〜5、ビンクリスチン 1.5 mg/m²（上限2 mg）を初回は day 1・8、2回目は day 1・8・15（Grade 2以上の末梢神経障害があれば day 15 は省略）、ドキソルビシン 40 mg/m² day 1、メトトレキサート計3000 mg/m² day 10。IVAC はイホスファミド 1500 mg/m² とエトポシド 60 mg/m² を day 1〜5、シタラビン 2000 mg/m² を day 1・2 に12時間ごと（計4回）。いずれも静注。2003年11月より後の治療例でリツキシマブ 375 mg/m² を併用。50歳以上は規定の化学療法薬を20%減量。髄注による中枢神経予防あり（髄注シタラビンの量は原著内で 40 mg と 50 mg の記載が混在）。メトトレキサートは国内の保険診療に合わせて原法の 6,720 mg/m² から 3,000 mg/m² に減量したと原著に記載。計4コースは計画（腹水で IVAC から開始した例、腎障害でメトトレキサートを省いた例がある）。',
+    primary: '原著に主要評価項目の明示なし（奏効、OS、PFS、毒性を報告）',
+    fu: '観察期間中央値74か月',
+    bg: {
+      cols: ['投与例（n=15）'],
+      rows: [
+        ['年齢中央値（範囲）', '39歳（19–59）'],
+        ['50歳超', '5例'],
+        ['病型（BL / 中間型 DLBCL・BL）', '4例 / 11例'],
+        ['病期 I / II / IV', '4例（27%） / 3例（20%） / 8例（53%）'],
+        ['LDH 高値 / 巨大腫瘤 / IPI 高中間・高リスク', '10例（67%） / 3例（20%） / 6例（40%）'],
+        ['骨髄浸潤', '4例'],
+        ['HIV 陽性 / B 症状 / 診断時の中枢神経浸潤', '各0例'],
+        ['EBER-1 陽性 / MYC 再構成あり', '4例 / 9例（60%）'],
+        ['・MYC 再構成のうち IGH–MYC', '9/9例'],
+        ['リツキシマブ併用', '9例'],
+      ],
+      note: '原著本文の集計値。患者背景 Table 3 は症例別のため、本文が集計した項目を収載。',
+    },
+    res: [
+      { ep: 'CR（投与15例）', a: '87%（13例）。抵抗性2例' },
+      { ep: '5年 OS / PFS（投与15例、Kaplan–Meier 推定）', a: '87% / 87%' },
+      { ep: '病型別 CR / 5年 OS（少数例の記述）', a: 'BL（4例）75% / 75%、中間型 DLBCL・BL（11例）91% / 91%' },
+      { ep: '規定の4コースを完遂', a: '12例（80%）' },
+    ],
+    ae: [
+      { k: 'Grade 4 白血球減少・好中球減少 / Grade 3–4 血小板減少・貧血', a: 'いずれも全例' },
+      { k: 'Grade 3 発熱性好中球減少 / トランスアミナーゼ上昇 / 粘膜炎・口内炎', a: '93% / 60% / 40%' },
+      { k: '感染症（Grade 3–4 好中球減少を伴う）', a: '6/15例（40%）。敗血症4例、細菌性肺炎2例' },
+      { k: 'リツキシマブ投与例の二相性遅発性好中球減少', a: '2/9例' },
+      { k: '治療関連死亡', a: '0例' },
+    ],
+    points: [
+      '単施設の少数例で、リツキシマブ併用の有無は無作為比較ではない。',
+      '当時の診断分類による中間型 DLBCL・BL を含む。',
+    ],
+  },
+  echelon1: {
+    dz: ['hl'],
+    name: 'ECHELON-1',
+    title: '未治療 III・IV期古典的 HL：A＋AVD vs ABVD',
+    cite: 'Connors JM, et al. N Engl J Med 2018;378:331-344',
+    pmid: '29224502',
+    verified: '2026-11-30',
+    phase: '第III相 多施設 非盲検 RCT',
+    n: 1334,
+    arms: ['A＋AVD', 'ABVD'],
+    summary: '未治療 III・IV期古典的 HL 1334例を無作為化。独立判定の2年修正 PFS は A＋AVD 82.1%、ABVD 77.2%（HR 0.77、P=0.04、ITT）。中間 OS に有意差はなかった。投与例では A＋AVD 群の発熱性好中球減少・末梢神経障害が多く、ABVD 群の肺毒性が多かった。',
+    elig: [
+      '18歳以上、組織学的に確認された未治療 III・IV期古典的 HL、ECOG PS 0〜2。血球数および肝・腎機能が規定を満たす',
+      '末梢の感覚・運動神経障害、脳・髄膜病変、臨床上重要な心血管疾患、妊娠などを除外',
+      '層別因子は地域と IPS リスク群',
+    ],
+    tx: '両群ともドキソルビシン 25 mg/m²、ビンブラスチン 6 mg/m²、ダカルバジン 375 mg/m²。A＋AVD 群はブレンツキシマブ ベドチン 1.2 mg/kg、ABVD 群はブレオマイシン 10単位/m² を追加。day 1・15 に静注し、28日を1コースとして最大6コース。ブレンツキシマブ ベドチンは AVD 終了後約1時間以内に30分かけて投与。第2コース後の PET で Deauville 5 なら担当医の判断で治療変更可。',
+    primary: '独立判定の修正 PFS（ITT）。増悪、全死因死亡、または初回治療終了時に完全奏効に至らず後治療を受けた場合をイベントとする',
+    fu: '観察期間中央値24.6か月（出版版の抄録）。登録2012年11月〜2016年1月',
+    bg: {
+      cols: ['A＋AVD（n=664）', 'ABVD（n=670）'],
+      rows: [
+        ['年齢中央値（範囲）', '35歳（18–82）', '37歳（18–83）'],
+        ['45歳未満 / 45〜59歳', '451例（68%） / 129例（19%）', '423例（63%） / 145例（22%）'],
+        ['60〜64歳 / 65歳以上', '24例（4%） / 60例（9%）', '40例（6%） / 62例（9%）'],
+        ['男性', '378例（57%）', '398例（59%）'],
+        ['米州 / 欧州 / アジア', '261例（39%） / 333例（50%） / 70例（11%）', '262例（39%） / 336例（50%） / 72例（11%）'],
+        ['初診時 II / III / IV期 / 不明等', '1例（1%未満） / 237例（36%） / 425例（64%） / 1例（1%未満）', '0例 / 246例（37%） / 421例（63%） / 3例（1%未満）'],
+        ['IPS 0〜1 / 2〜3 / 4〜7', '141例（21%） / 354例（53%） / 169例（25%）', '141例（21%） / 351例（52%） / 178例（27%）'],
+        ['ECOG PS 0 / 1 / 2 / 欠測', '376例（57%） / 259例（39%） / 28例（4%） / 1例（1%未満）', '378例（57%） / 262例（39%） / 26例（4%） / 4例（1%未満）'],
+        ['節外病変あり / なし / 不明等', '411例（62%） / 217例（33%） / 36例（5%）', '416例（62%） / 228例（34%） / 26例（4%）'],
+        ['・節外1部位 / 2部位以上', '217例（33%） / 194例（29%）', '223例（33%） / 193例（29%）'],
+        ['B 症状あり', '399例（60%）', '381例（57%）'],
+      ],
+      note: '原著 Table 1（ITT）。II期の1例は重大なプロトコル違反。',
+    },
+    res: [
+      { ep: '2年修正 PFS（ITT、独立判定）', a: '82.1%（95%CI 78.8–85.0）', b: '77.2%（95%CI 73.7–80.4）', hr: '差4.9ポイント、HR 0.77（95%CI 0.60–0.98）、P=0.04', p: true },
+      { ep: '修正 PFS イベント数（増悪 / 死亡 / 治療終了時非 CR で後治療）', a: '90 / 18 / 9例', b: '102 / 22 / 22例' },
+      { ep: 'OS（ITT、中間解析）', a: '死亡28例', b: '死亡39例', hr: 'HR 0.73（95%CI 0.45–1.18）、P=0.20（出版後に訂正された値）' },
+      { ep: '割付レジメン終了時 CR / ORR（ITT）', a: '73%（488例） / 86%（569例）', b: '70%（472例） / 83%（553例）' },
+    ],
+    ae: [
+      { k: '全有害事象 / Grade 3以上（投与662例／659例）', a: '99% / 83%', b: '98% / 66%' },
+      { k: '重篤な有害事象 / 有害事象による薬剤中止', a: '43% / 13%', b: '27% / 16%' },
+      { k: '好中球減少（全 Grade / Grade 3以上）', a: '58% / 54%', b: '45% / 39%' },
+      { k: '発熱性好中球減少', a: '19%', b: '8%' },
+      { k: '感染症（全 Grade / Grade 3以上）', a: '55% / 18%', b: '50% / 10%' },
+      { k: '末梢神経障害（事象をまとめた集計、全 Grade / Grade 3以上）', a: '67% / 11%', b: '43% / 2%' },
+      { k: '肺毒性（全 Grade / Grade 3以上）', a: '2% / 1%未満', b: '7% / 3%' },
+      { k: '便秘 / 嘔吐 / 疲労（全 Grade）', a: '42% / 33% / 32%', b: '37% / 28% / 32%' },
+      { k: '下痢 / 発熱 / 腹痛 / 口内炎（全 Grade）', a: '27% / 27% / 21% / 21%', b: '18% / 22% / 10% / 16%' },
+      { k: '治療中（最終投与後30日以内）の死亡 / 薬剤関連有害事象による死亡', a: '9例 / 8例', b: '13例 / 7例' },
+    ],
+    updates: ['Ansell SM, et al. N Engl J Med 2022;387:310-320（PMID 35830649）。ITT、観察期間中央値73.0か月。6年 OS は A＋AVD 93.9%（95%CI 91.6–95.5）、ABVD 89.4%（86.6–91.7）。死亡39例 vs 64例、HR 0.59（95%CI 0.40–0.88）、P=0.009。PFS の HR は0.68（95%CI 0.53–0.86）。二次がんは23例 vs 32例。'],
+    points: [
+      '発熱性好中球減少を受け、試験途中から A＋AVD 群で G-CSF 一次予防を推奨。一次予防あり83例で11%、なし579例で21%（予防の有無は非無作為比較）。',
+      '主要評価項目・中間 OS・観察期間は出版版（訂正後）の抄録の値。PMC の著者最終稿は一部の数値が異なる（例：P=0.03、OS HR 0.72）ため採らなかった。患者背景・用量・有害事象は著者最終稿の表による。',
+    ],
+  },
+  s1826: {
+    dz: ['hl'],
+    name: 'S1826',
+    title: '12歳以上の未治療 III・IV期古典的 HL：N＋AVD vs BV＋AVD',
+    cite: 'Herrera AF, et al. N Engl J Med 2024;391:1379-1389',
+    pmid: '39413375',
+    verified: '2026-11-30',
+    phase: '第III相 多施設 非盲検 RCT',
+    n: 994,
+    arms: ['N＋AVD', 'BV＋AVD'],
+    summary: '無作為化994例中、適格970例を修正 ITT で解析。第2回計画中間解析で N＋AVD は PFS の有効性境界を超えた（HR 0.48、両側 P=0.001）。同報の追跡延長解析で2年 PFS は92% vs 83%。',
+    elig: [
+      '12歳以上、初発 III・IV期古典的 HL、Zubrod PS 0〜2（17歳以下は Lansky で評価）、血液・臓器機能が保たれている',
+      'コントロールされた HIV 感染は適格。活動性自己免疫疾患、既存の間質性肺疾患、Grade 2以上の末梢神経障害を除外',
+    ],
+    tx: '両群ともドキソルビシン 25 mg/m²、ビンブラスチン 6 mg/m²、ダカルバジン 375 mg/m²。N＋AVD 群はニボルマブ 240 mg（18歳未満は3 mg/kg、上限240 mg）、BV＋AVD 群はブレンツキシマブ ベドチン 1.2 mg/kg（算定体重の上限100 kg）を追加。day 1・15 に静注し、28日ごとに6コース。G-CSF 一次予防は BV＋AVD 群で必須、N＋AVD 群では担当医の判断。規定を満たす治療終了時の残存代謝活性病変に30 Gy の照射可。',
+    primary: '試験担当医の判定（Lugano 2014）による PFS（無作為化から初回増悪または全死因死亡まで）。中央病理・適格性の確認後に修正 ITT で解析',
+    fu: '第2回計画中間解析の観察期間中央値12.1か月（範囲0–38.6）。同報の追跡延長解析は中央値2.1年（範囲0–4.2）',
+    bg: {
+      cols: ['N＋AVD（n=487）', 'BV＋AVD（n=483）'],
+      rows: [
+        ['年齢中央値（範囲）', '27.6歳（12.0–83.7）', '26.8歳（12.0–81.7）'],
+        ['12〜17歳 / 18〜60歳 / 60歳超', '118例（24%） / 321例（66%） / 48例（10%）', '118例（24%） / 318例（66%） / 47例（10%）'],
+        ['女性', '216例（44%）', '210例（43%）'],
+        ['人種 白人 / 黒人', '372例（76%） / 58例（12%）', '361例（75%） / 56例（11%）'],
+        ['・アジア人 / その他・不明', '11例（2%） / 46例（9%）', '17例（4%） / 49例（10%）'],
+        ['ヒスパニック系', '66例（14%）', '58例（12%）'],
+        ['III期 / IV期', '185例（38%） / 302例（62%）', '168例（35%） / 315例（65%）'],
+        ['B 症状あり', '288例（59%）', '273例（57%）'],
+        ['IPS 0〜3 / 4〜7', '332例（68%） / 155例（32%）', '328例（68%） / 155例（32%）'],
+        ['腫瘤径10 cm超', '156例（32%）', '127例（26%）'],
+        ['HIV 陽性', '11例（2%）', '5例（1%）'],
+      ],
+      note: '原著 Table 1。追跡延長解析時点の修正 ITT 集団。',
+    },
+    res: [
+      { ep: '1年 PFS（修正 ITT、第2回計画中間解析）', a: '94%（95%CI 91–96）', b: '86%（95%CI 82–90）', hr: 'HR 0.48（99%CI 0.27–0.87）、両側 P=0.001（出版版の抄録）', p: true },
+      { ep: '2年 PFS（修正 ITT、同報の追跡延長解析）', a: '92%（95%CI 89–94）', b: '83%（95%CI 79–86）', hr: 'HR 0.45（95%CI 0.30–0.65）' },
+      { ep: '2年 EFS（追跡延長解析）', a: '90%', b: '81%', hr: '層別 HR 0.50（95%CI 0.36–0.71）' },
+      { ep: '2年 OS（追跡延長解析）', a: '99%', b: '98%', hr: 'HR 0.39（95%CI 0.15–1.0）' },
+    ],
+    ae: [
+      { k: '好中球数減少（有害事象集計482例／476例、全 Grade / Grade 3以上）', a: '56%（272例） / 48%（232例）', b: '34%（160例） / 26%（126例）' },
+      { k: '末梢性感覚神経障害（全 Grade / Grade 2以上）', a: '29% / 2.9%', b: '56% / 32%' },
+      { k: '悪心 / 嘔吐（全 Grade）', a: '65% / 28%', b: '70% / 33%' },
+      { k: '疲労 / 貧血 / 白血球数減少（全 Grade）', a: '47% / 39% / 41%', b: '51% / 46% / 27%' },
+      { k: '便秘 / 下痢（全 Grade）', a: '40% / 21%', b: '43% / 27%' },
+      { k: 'ALT 上昇 / AST 上昇（全 Grade）', a: '33% / 26%', b: '42% / 34%' },
+      { k: 'リンパ球数減少 / 血小板数減少（全 Grade）', a: '21% / 11%', b: '23% / 18%' },
+      { k: '骨痛 / 発熱（全 Grade）', a: '8% / 13%', b: '20% / 13%' },
+      { k: '甲状腺機能亢進症', a: '3%', b: '0%' },
+      { k: '全治療の早期中止（修正 ITT）', a: '37例（7.6%）', b: '58例（12.0%）' },
+    ],
+    points: [
+      '第2回計画中間解析の有効性境界は片側 P<0.005。主解析の P 値は出版版の抄録の値（PMC の著者最終稿は P<0.001 と記載）。患者背景・有害事象は著者最終稿の表による。',
+      'G-CSF 使用は N＋AVD 56.3%、BV＋AVD 96.7%。照射はそれぞれ3例、4例。',
+      '追跡期間は短く、部分集団や副次解析の検出力には限界がある。',
+    ],
+  },
+  rathl: {
+    dz: ['hl'],
+    name: 'RATHL',
+    title: '未治療進行期古典的 HL：PET2 陰性で ABVD 継続 vs AVD',
+    cite: 'Johnson P, et al. N Engl J Med 2016;374:2419-2429',
+    pmid: '27332902',
+    verified: '2026-11-30',
+    phase: '多施設 PET 適応型無作為化非劣性試験（PET2 陰性例）',
+    n: 1214,
+    arms: ['ABVD 継続', 'AVD に変更'],
+    summary: '登録1214例のうち適格1203例。規定どおり PET2 を受けた1119例中937例（83.7%）が陰性。ABVD 継続470例と AVD 465例の無作為比較で、3年 PFS は85.7% vs 84.4%。差の95%CI 上限5.3ポイントは規定の非劣性マージン5ポイントを超えた。',
+    elig: [
+      '18歳以上、組織学的に確認された未治療の進行期古典的 HL、併用化学療法を完遂できる状態',
+      'IIB〜IV期、または IIA期で巨大腫瘤（胸郭横径の33%超、または縦隔以外で10 cm超）もしくは病変部位が3か所以上',
+    ],
+    tx: '全例に標準 ABVD 2コース。その後、中央判定 PET2 スコア1〜3は陰性とし、ABVD 継続またはブレオマイシンを省いた AVD に割り付け、さらに4コース。スコア4〜5は陽性とし、施設が事前に選んだ BEACOPP-14 または増量 BEACOPP を投与。前者は4コース後、後者は3コース後に PET3 を行い、陰性なら前者を2コース、後者を1コース追加。PET2 または PET3 陰性例の地固め照射は担当医の判断で実施可。各薬剤の用量は手元の全文に記載なし。',
+    primary: 'PET2 陰性無作為化群の3年 PFS の差（登録日起算）。非劣性マージン5ポイント、設計時の片側 α=0.025',
+    fu: '無作為化後の観察期間中央値41.2か月（範囲2.0–79.7）。登録2008年8月〜2012年12月',
+    bg: {
+      cols: ['ABVD（n=470）', 'AVD（n=465）', 'PET2陽性・BEACOPP（n=172）'],
+      rows: [
+        ['年齢中央値（範囲）', '32歳（18–79）', '33歳（18–76）', '32歳（18–70）'],
+        ['18〜24歳 / 25〜44歳', '121例（25.7%） / 231例（49.1%）', '117例（25.2%） / 223例（48.0%）', '47例（27.3%） / 75例（43.6%）'],
+        ['45〜59歳 / 60歳以上', '80例（17.0%） / 38例（8.1%）', '81例（17.4%） / 44例（9.5%）', '32例（18.6%） / 18例（10.5%）'],
+        ['男性', '261例（55.5%）', '252例（54.2%）', '92例（53.5%）'],
+        ['ECOG PS 0 / 1', '340例（72.3%） / 113例（24.0%）', '354例（76.1%） / 96例（20.6%）', '123例（71.5%） / 40例（23.3%）'],
+        ['・PS 2 / 3 / 欠測', '11例（2.3%） / 6例（1.3%） / 0例', '9例（1.9%） / 6例（1.3%） / 0例', '6例（3.5%） / 2例（1.2%） / 1例（0.6%）'],
+        ['II / III / IV期', '195例（41.5%） / 157例（33.4%） / 118例（25.1%）', '197例（42.4%） / 140例（30.1%） / 128例（27.5%）', '73例（42.4%） / 34例（19.8%） / 65例（37.8%）'],
+        ['B 症状', '287例（61.1%）', '277例（59.6%）', '121例（70.3%）'],
+        ['巨大腫瘤', '133例（28.3%）', '150例（32.3%）', '79例（45.9%）'],
+        ['IPS 0〜1 / 2〜3', '170例（36.2%） / 219例（46.6%）', '172例（37.0%） / 224例（48.2%）', '34例（19.8%） / 84例（48.8%）'],
+        ['・IPS 4以上 / 欠測', '75例（16.0%） / 6例（1.3%）', '67例（14.4%） / 2例（0.4%）', '52例（30.2%） / 2例（1.2%）'],
+      ],
+      note: '原著 Table 1。ABVD・AVD は PET2 陰性無作為化集団。BEACOPP は PET2 陽性投与集団。',
+    },
+    res: [
+      { ep: '3年 PFS（PET2 陰性無作為化、ITT）', a: '85.7%（95%CI 82.1–88.6）', b: '84.4%（95%CI 80.7–87.5）', hr: '差1.6ポイント（ABVD−AVD、95%CI −3.2〜5.3）。AVD 対 ABVD の HR 1.13（95%CI 0.81–1.57）、P=0.48', p: true },
+      { ep: '3年 OS（PET2 陰性無作為化、ITT）', a: '97.2%（95%CI 95.1–98.4）', b: '97.6%（95%CI 95.6–98.7）' },
+    ],
+    ae: [
+      { k: 'Grade 3–4 有害事象全体（第3〜6コース開始、468例／457例）', a: '69%（322例）', b: '65%（299例）' },
+      { k: 'Grade 3–4 好中球減少 / 血小板減少', a: '59% / 1%', b: '59% / 3%' },
+      { k: 'Grade 3–4 感染症 / 発熱性好中球減少', a: '15% / 5%', b: '10% / 2%' },
+      { k: 'Grade 3–4 肺・上気道有害事象', a: '3%（15例）', b: '1%（3例）' },
+      { k: 'Grade 3–4 呼吸困難 / 肺臓炎', a: '2% / 1%', b: 'ともに0.5%未満' },
+      { k: 'Grade 3–4 疲労 / 神経系有害事象', a: '3% / 5%', b: '1% / 3%' },
+      { k: 'Grade 3–4 血管系有害事象', a: '5%', b: '3%' },
+    ],
+    points: [
+      'PET2 陰性の ITT で非劣性基準を満たさなかった。割付治療を受けなかった10例を除いた per-protocol 解析の3年 PFS の差は1.3ポイント（95%CI −3.7〜5.1）。',
+      'PET2 陽性の BEACOPP 投与172例の3年 PFS は67.5%（95%CI 59.7–74.2）、3年 OS は87.8%（95%CI 81.5–92.1）。PET3 評価可能160例中119例（74.4%）で陰性化。非無作為化の記述。',
+    ],
+  },
+  jcog1305: {
+    dz: ['hl'],
+    name: 'JCOG1305',
+    title: '国内の未治療進行期古典的 HL：PET2 による ABVD 継続／eBEACOPP 切替',
+    cite: 'Kusumoto S, et al. Cancer Sci 2024;115:3384-3393',
+    pmid: '39034771',
+    verified: '2026-11-30',
+    phase: '国内35施設 単群検証試験（INNOVATE-HL）',
+    lv: '単群',
+    n: 93,
+    arms: ['PET2 適応治療'],
+    summary: '登録93例のうち適格92例。PET2 陰性73例は ABVD を継続、陽性19例は eBEACOPP に切り替えた。2年 PFS は全適格例84.8%、PET2 陽性例84.2%で、両共同主要評価項目の事前基準を満たした。',
+    elig: [
+      '16〜60歳、未治療の古典的 HL、ECOG PS 0〜2、測定可能病変あり、臓器機能が保たれている',
+      'III・IV期、または縦隔巨大腫瘤もしくは節外組織への連続浸潤を伴う IIB期',
+    ],
+    tx: '導入 ABVD は各コースの day 1・15 に投与し、28日ごとに2コース。第2コースの day 22〜27 に中央判定 PET2。Deauville 1〜3 は第2コースの day 29〜32 から ABVD をさらに4コース、4〜5 は第2コースの day 29〜42 から eBEACOPP を6コース。eBEACOPP では day 4 から G-CSF 一次予防。化学療法後に PR かつ単一残存病変なら最終投与から14週以内に ISRT 36 Gy（1回1.8 Gy、4週）。化学療法の各薬剤用量は手元の全文に記載なし。',
+    primary: '登録日起算の2年 PFS（共同主要評価）。全適格例の80%CI 下限が75%、次いで PET2 陽性例の80%CI 下限が35%を超えることを検証',
+    fu: '観察期間中央値41.1か月（IQR 29.7–53.1）。登録2016年1月〜2019年12月。解析対象は2022年2月2日までのデータ',
+    bg: {
+      cols: ['全適格（n=92）', 'PET2陽性（n=19）', 'PET2陰性（n=73）'],
+      rows: [
+        ['年齢中央値（IQR）', '35歳（28–48）', '27歳（24–44）', '35歳（30–49）'],
+        ['男性', '53例（58%）', '8例（42%）', '45例（62%）'],
+        ['ECOG PS 0〜1 / 2', '87例（95%） / 5例（5%）', '17例（89%） / 2例（11%）', '70例（96%） / 3例（4%）'],
+        ['III・IV期 / IIB期', '83例（90%） / 9例（10%）', '17例（89%） / 2例（11%）', '66例（90%） / 7例（10%）'],
+        ['B 症状あり', '51例（55%）', '11例（58%）', '40例（55%）'],
+        ['最大径5 cm未満 / 5〜10 cm未満 / 10 cm以上', '49例（53%） / 28例（30%） / 15例（16%）', '5例（26%） / 8例（42%） / 6例（32%）', '44例（60%） / 20例（27%） / 9例（12%）'],
+        ['縦隔巨大腫瘤あり', '14例（15%）', '6例（32%）', '8例（11%）'],
+        ['IPS 0〜3 / 4〜7', '63例（68%） / 29例（32%）', '12例（63%） / 7例（37%）', '51例（70%） / 22例（30%）'],
+        ['中央病理判定で適格', '89例（97%）', '19例（100%）', '70例（96%）'],
+      ],
+      note: '原著 Table 1。PET2 陽性・陰性は治療経過による分類。',
+    },
+    res: [
+      { ep: '2年 PFS（全適格92例）', a: '84.8%（80%CI 79.2–88.9）', p: true },
+      { ep: '2年 PFS（PET2 陽性19例）', a: '84.2%（80%CI 69.7–92.1）', p: true },
+      { ep: '2年 PFS（PET2 陰性73例）', a: '84.9%' },
+      { ep: '2年 EFS / OS（全適格92例）', a: '76.1% / 98.9%' },
+      { ep: '治療終了時 CR（全適格 / PET2 陽性 / PET2 陰性）', a: '81.5% / 73.7% / 83.6%' },
+      { ep: '規定化学療法コースを完遂', a: 'PET2 陰性 ABVD 70/73例、PET2 陽性 eBEACOPP 18/19例' },
+    ],
+    ae: [
+      { k: 'Grade 3–4 好中球減少（導入 ABVD 92例／追加 ABVD 73例／eBEACOPP 19例）', a: '導入 ABVD 75.0%、追加 ABVD 68.5%、eBEACOPP 100.0%' },
+      { k: 'Grade 3–4 白血球減少', a: '導入 ABVD 46.7%、追加 ABVD 47.9%、eBEACOPP 100.0%' },
+      { k: 'Grade 3–4 血小板減少', a: '導入 ABVD 1.1%、追加 ABVD 1.4%、eBEACOPP 94.7%' },
+      { k: 'Grade 3–4 リンパ球減少', a: '導入 ABVD 37.0%、追加 ABVD 34.2%、eBEACOPP 100.0%' },
+      { k: 'Grade 3–4 貧血', a: '導入 ABVD 2.2%、追加 ABVD 2.7%、eBEACOPP 57.9%' },
+      { k: 'Grade 3–4 発熱性好中球減少', a: '導入 ABVD 5.4%、追加 ABVD 8.2%、eBEACOPP 26.3%' },
+      { k: 'Grade 3–4 感染症', a: '導入 ABVD 4.3%、追加 ABVD 2.7%、eBEACOPP 0%' },
+      { k: 'ブレオマイシン肺毒性（全 Grade）', a: '導入 ABVD 2/92例（2.2%）、追加 ABVD 4/73例（5.5%）、eBEACOPP 3/19例（15.8%）' },
+      { k: 'プロトコル治療関連死亡', a: '0例' },
+    ],
+    points: [
+      '診断誤りによる不適格1例を除外。中央病理で古典的 HL と確認されなかった別の3例は規定に従い共同主要解析に含めた。',
+      'PET2 で治療を振り分けた単群検証試験。eBEACOPP を受けた19例中15例（78.9%）が毒性で減量した。',
+    ],
+  },
+  ono4059: {
+    dz: ['wm'],
+    name: 'ONO/GS-4059 国内第II相',
+    title: '未治療／再発・難治 WM：チラブルチニブ単剤',
+    cite: 'Sekiguchi N, et al. Cancer Sci 2020;111:3327-3337',
+    pmid: '32639651',
+    verified: '2026-11-30',
+    phase: '第II相 国内19施設 非盲検 単群（既治療別2コホート）',
+    lv: '単群',
+    n: 27,
+    arms: ['チラブルチニブ'],
+    summary: '未治療18例、再発・難治9例はいずれも投与を受け、有効性・安全性解析に含まれた。独立判定の主要奏効率は両コホートで88.9%。全27例の ORR は96.3%、主要奏効までの期間中央値は2.00か月。PFS と OS の中央値は未到達。',
+    elig: [
+      '20歳以上、組織学的に確認された WM、血清 IgM 500 mg/dL超、ECOG PS 0〜1。中枢神経病変、BTK 阻害薬の使用歴は除外',
+      'A は未治療で症候性 WM または血清 IgM 4000 mg/dL超。B は1ライン以上の全身治療歴がある再発・難治 WM',
+    ],
+    tx: 'チラブルチニブ 480 mg を空腹時に1日1回経口投与。28日を1コースとし、増悪または許容不能な毒性まで継続。有害事象で休薬後は担当医の判断で320 mg/日または160 mg/日に減量可。',
+    primary: '独立判定の主要奏効率（CR・VGPR・PR）。コホートごとに95%CI の下限が事前閾値（A 45.0%、B 20.0%）を超えることを検証',
+    fu: '観察期間中央値 A 6.5か月、B 8.3か月。データカットオフ2019年8月28日',
+    bg: {
+      cols: ['未治療 A（n=18）', '再発・難治 B（n=9）', '全体（n=27）'],
+      rows: [
+        ['女性 / 男性', '3例（16.7%） / 15例（83.3%）', '2例（22.2%） / 7例（77.8%）', '5例（18.5%） / 22例（81.5%）'],
+        ['年齢中央値（範囲）', '70.5歳（50–82）', '71歳（60–83）', '71歳（50–83）'],
+        ['IPSSWM 低 / 中間 / 高', '3例（16.7%） / 8例（44.4%） / 7例（38.9%）', '2例（22.2%） / 5例（55.6%） / 2例（22.2%）', '5例（18.5%） / 13例（48.1%） / 9例（33.3%）'],
+        ['血清 IgM 中央値（範囲、mg/dL）', '3787.5（1392–6340）', '2105.0（730–6930）', '3600.0（730–6930）'],
+        ['IgM 4000 mg/dL以下 / 超', '11例（61.1%） / 7例（38.9%）', '7例（77.8%） / 2例（22.2%）', '18例（66.7%） / 9例（33.3%）'],
+        ['ヘモグロビン中央値（範囲、g/dL）', '10.45（8.0–15.3）', '12.20（9.1–13.9）', '10.60（8.0–15.3）'],
+        ['血小板数中央値（範囲、×10⁹/L）', '257.5（67–441）', '206.0（79–311）', '257.0（67–441）'],
+        ['β2 ミクログロブリン中央値（範囲、mg/L）', '3.150（1.60–9.70）', '3.200（1.70–5.50）', '3.200（1.60–9.70）'],
+        ['リンパ節腫大 / 脾腫', '8例（44.4%） / 10例（55.6%）', '6例（66.7%） / 4例（44.4%）', '14例（51.9%） / 14例（51.9%）'],
+        ['過粘稠度', '6例（33.3%）', '1例（11.1%）', '7例（25.9%）'],
+        ['MYD88 L265P / CXCR4 WHIM 様変異', '16例（94.1%） / 4例（23.5%）', '9例（100.0%） / 0例', '25例（96.2%） / 4例（15.4%）'],
+        ['・MYD88 野生型・CXCR4 WHIM 様変異', '1例（5.9%）', '0例', '1例（3.8%）'],
+        ['・MYD88 L265P・CXCR4 野生型', '13例（76.5%）', '9例（100.0%）', '22例（84.6%）'],
+        ['・MYD88 L265P・CXCR4 WHIM 様変異', '3例（17.6%）', '0例', '3例（11.5%）'],
+        ['前治療数中央値（範囲）', '該当なし', '2.0（1–7）', '該当なし'],
+        ['・前治療1 / 2 / 3ライン以上', '該当なし', '各3例（33.3%）', '該当なし'],
+        ['前治療 リツキシマブ / ボルテゾミブ', '該当なし', '8例（88.9%） / 3例（33.3%）', '該当なし'],
+        ['・ベンダムスチン / その他のアルキル化薬', '該当なし', '3例（33.3%） / 6例（66.7%）', '該当なし'],
+      ],
+      note: '原著 Table 1。遺伝子変異は A の1例で欠測。',
+    },
+    res: [
+      { ep: '主要奏効率（独立判定、有効性27例）', a: '全体88.9%（95%CI 70.8–97.6）。A 88.9%（65.3–98.6）、B 88.9%（51.8–99.7）', p: true },
+      { ep: 'ORR（MR 以上、独立判定）', a: '全体96.3%（95%CI 81.0–99.9）。A 94.4%、B 100%' },
+      { ep: 'CR / VGPR / PR', a: '全体0例 / 3例（11.1%） / 21例（77.8%）' },
+      { ep: '主要奏効までの期間中央値', a: '全体2.00か月。A 1.87か月、B 2.07か月' },
+      { ep: 'PFS / OS 中央値', a: '未到達 / 未到達' },
+    ],
+    ae: [
+      { k: '有害事象全体（全 Grade / Grade 3以上、A 18例／B 9例）', a: '未治療 A 100% / 22.2%、再発・難治 B 100% / 44.4%' },
+      { k: '発疹 / 口内炎（全 Grade）', a: '未治療 A 61.1% / 16.7%、再発・難治 B 11.1% / 11.1%' },
+      { k: '好中球減少（全 Grade / Grade 3以上）', a: '未治療 A 11.1% / 0例、再発・難治 B 55.6% / 33.3%' },
+      { k: '白血球減少（全 Grade / Grade 3以上）', a: '未治療 A 11.1% / 0例、再発・難治 B 44.4% / 22.2%' },
+      { k: 'リンパ球減少（Grade 3以上）', a: '未治療 A 5.6%、再発・難治 B 22.2%' },
+      { k: '血小板減少（全 Grade）', a: '未治療 A 16.7%、再発・難治 B 0例' },
+      { k: '重篤な有害事象 / Grade 5 有害事象', a: '重篤な有害事象は未治療 A 2例、再発・難治 B 0例。Grade 5 は全体で0例' },
+    ],
+    points: [
+      '既治療の有無でコホートを分け、全例に同じ薬剤を投与した単群試験。観察期間が短い。',
+      '抄録の主要奏効までの期間は1.87か月だが、全文では未治療 A が1.87か月、全体が2.00か月と明記されている。',
+    ],
+  },
+  'dunleavy-bl': {
+    dz: ['bl'],
+    name: 'NCI DA-EPOCH-R',
+    title: '未治療 BL：HIV 状態に応じた EPOCH-R 系治療',
+    cite: 'Dunleavy K, et al. N Engl J Med 2013;369:1915-1925',
+    pmid: '24224624',
+    verified: '2026-11-30',
+    phase: '前向き 非無作為化試験（HIV 状態別の2コホート）',
+    lv: '非無作為化',
+    n: 30,
+    arms: ['DA-EPOCH-R（HIV 陰性）', 'SC-EPOCH-RR（HIV 陽性）'],
+    summary: '未治療 BL の連続30例を、HIV 陰性では DA-EPOCH-R（19例）、陽性では SC-EPOCH-RR（11例）で治療。各群の観察期間中央値で、無進行率／OS はそれぞれ95%／100%、100%／90%。治療関連死亡は0例。',
+    elig: [
+      '全身化学療法歴のない BL。原疾患の影響を除いて臓器機能が保たれている。妊娠可能な女性は妊娠検査陰性',
+    ],
+    tx: 'HIV 陰性は好中球最低値に応じて用量調整する DA-EPOCH-R を6〜8コース（CR 確認後に2コース）。HIV 陽性はリツキシマブを倍量とした短期 SC-EPOCH-RR を3〜6コース（CR 確認後に1コース）、用量調整なし。髄液浸潤がなければ第3コースから3週ごとの day 1・5 にメトトレキサート 12 mg を髄注（DA-EPOCH-R 計8回、SC-EPOCH-RR 計6回）。髄液浸潤ありではメトトレキサート 12 mg を髄注、または Ommaya リザーバーから6 mg を投与。いずれも週2回で4週、次いで週1回で6週、続いて月1回で4か月。全身化学療法の薬剤別用量は手元の全文に記載なし。',
+    primary: 'CR 率、増悪までの期間、治療毒性。SC-EPOCH-RR は治療短縮の実行可能性も評価',
+    fu: '観察期間中央値 DA-EPOCH-R 86か月、SC-EPOCH-RR 73か月。最終追跡2012年11月',
+    bg: {
+      cols: ['DA-EPOCH-R（n=19）', 'SC-EPOCH-RR（n=11）', '全体（n=30）'],
+      rows: [
+        ['年齢中央値（範囲）', '25歳（15–88）', '44歳（24–60）', '33歳（15–88）'],
+        ['40歳以上', '5例（26%）', '7例（64%）', '12例（40%）'],
+        ['男性', '13例（68%）', '9例（82%）', '22例（73%）'],
+        ['III・IV期 / ECOG PS 2以上', '11例（58%） / 3例（16%）', '9例（82%） / 6例（55%）', '20例（67%） / 9例（30%）'],
+        ['血清 LDH 正常上限超', '7例（37%）', '9例（82%）', '16例（53%）'],
+        ['節外病変あり', '10例（53%）', '9例（82%）', '19例（63%）'],
+        ['・腸管 / 骨髄または血液 / 中枢神経', '9例（47%） / 3例（16%） / 1例（5%）', '6例（55%） / 1例（9%） / 0例', '15例（50%） / 4例（13%） / 1例（3%）'],
+        ['LMB リスク A / B / C', '5例（26%） / 12例（63%） / 2例（10%）', '0例 / 10例（91%） / 1例（9%）', '5例（17%） / 22例（73%） / 3例（10%）'],
+        ['BL 病型 散発型 / 免疫不全関連', '17例（89%） / 2例（11%）', '0例 / 11例（100%）', '17例（57%） / 13例（43%）'],
+        ['・免疫不全関連の内訳 二次性 / 原発性', '0例 / 2例（11%）', '11例（100%） / 0例', '11例（37%） / 2例（7%）'],
+        ['MYC 再構成 / BCL6 発現', '14/14例 / 15/15例', '8/8例 / 9/9例', '22/22例 / 24/24例'],
+        ['BCL2 発現 / EBER 陽性', '0/16例 / 4/14例（29%）', '0/10例 / 2/7例（29%）', '0/26例 / 6/21例（29%）'],
+      ],
+      note: '原著 Table 1。分子マーカーは検査が行われた例を分母とした。',
+    },
+    res: [
+      { ep: '無進行率（各コホートの観察期間中央値時点）', a: '95%（95%CI 75–99）', b: '100%（95%CI 72–100）', p: true },
+      { ep: 'OS（各コホートの観察期間中央値時点）', a: '100%（95%CI 82–100）', b: '90%（95%CI 60–98）' },
+      { ep: 'BL による死亡（投与例）', a: '0例', b: '0例' },
+    ],
+    ae: [
+      { k: '入院を要した発熱と好中球減少（116コース／39コース）', a: '22%（26コース）', b: '10%（4コース）' },
+      { k: '最低好中球数500/mm³未満 / 100/mm³未満（コース単位）', a: '52% / 17%', b: '31% / 15%' },
+      { k: '最低血小板数50000/mm³未満 / 25000/mm³未満（コース単位）', a: '6% / 2%', b: '13% / 3%' },
+      { k: '腫瘍崩壊症候群（コース単位）', a: '0コース', b: '1コース（3%）' },
+      { k: 'Grade 3 粘膜炎（コース数）', a: '7コース', b: '1コース' },
+      { k: 'Grade 3 便秘 / イレウス（コース単位）', a: '0% / 2%', b: '5% / 0%' },
+      { k: 'Grade 3 感覚障害 / Grade 2 運動障害（患者単位）', a: '4/19例（21%） / 2/19例（11%）', b: '1/11例（9%） / 0/11例' },
+      { k: '治療関連死亡（投与例）', a: '0例', b: '0例' },
+    ],
+    points: [
+      'コホートは HIV 状態で決まり、年齢・疾患リスクにも違いがある。群別成績は非無作為化の記述。',
+      '登録時の年齢範囲は15〜88歳。SC-EPOCH-RR の投与中は抗レトロウイルス治療を行わなかった。',
+    ],
+  },
+  magnolia: {
+    dz: ['mzl'],
+    name: 'MAGNOLIA',
+    title: '抗 CD20 抗体を含む治療後の再発・難治 MZL：ザヌブルチニブ',
+    cite: 'Opat S, et al. Blood Adv 2023;7:6801-6811',
+    pmid: '37682792',
+    verified: '2026-11-30',
+    phase: '第II相 多施設 非盲検 単群',
+    lv: '単群',
+    n: 68,
+    arms: ['ザヌブルチニブ'],
+    summary: '抗 CD20 抗体を含む治療歴のある再発・難治 MZL として登録・投与した68例（中央病理で2例は DLBCL）。最終解析の有効性66例で、独立判定 ORR は68.2%、CR は25.8%、24か月 PFS は70.9%、OS は85.9%。奏効例の24か月奏効持続率は72.9%。投与68例の Grade 3以上の有害事象は48.5%。',
+    elig: ['18歳以上、全身治療を要する再発・難治 MZL。抗 CD20 抗体を含む治療歴1レジメン以上、測定可能病変（長径で節性1.5 cm 超または節外性1.0 cm 超）、ECOG PS 0〜2、骨髄・臓器機能が保たれている', 'BTK 阻害薬の既往、強力な CYP3A 阻害薬・誘導薬使用、中枢神経浸潤、形質転換、臨床上重要な心血管疾患、活動性感染症、WM を除外。抗血小板薬・抗凝固薬の使用は可'],
+    tx: 'ザヌブルチニブ 160 mg を1日2回経口投与し、増悪、許容不能な毒性または患者の離脱まで継続。',
+    primary: 'Lugano 分類による独立判定 ORR（CR または PR、MZL 中央確認済み投与例）。帰無奏効率30%、片側正確二項検定',
+    fu: '最終解析の試験観察期間中央値28.0か月（IQR 24.9–30.5）。PFS 評価の観察期間中央値27.4か月。データカットオフ2022年5月4日',
+    bg: {
+      cols: ['投与例（n=68）'],
+      rows: [
+        ['年齢中央値（IQR）', '70歳（59.5–77.0）'],
+        ['75歳以上', '19例（27.9%）'],
+        ['MZL 病型（節外性 / 節性 / 脾 / 分類不能）', '26例（38.2%） / 26例（38.2%） / 12例（17.6%） / 4例（5.9%）'],
+        ['・節外性のうち胃・皮膚以外', '19/26例（73.1%）'],
+        ['FDG 集積あり / III・IV期 / 節外部位あり', '61例（89.7%） / 59例（86.8%） / 53例（77.9%）'],
+        ['前治療数中央値（IQR）', '2（1.0–3.0）'],
+        ['直前治療抵抗性', '22例（32.4%）'],
+        ['前治療（化学免疫療法 / リツキシマブ単剤のみ）', '61例（89.7%） / 7例（10.3%）'],
+      ],
+      note: '最終解析論文の本文。患者背景は補遺 Table 1 にあり、全文テキストに未収録。本文の Table 1 は有効性の病型別集計。',
+    },
+    res: [
+      { ep: 'ORR（最終解析・独立判定、中央確認済みの有効性66例）', a: '68.2%（95%CI 55.6–79.1）', hr: '帰無奏効率30%に対する片側 P<0.001', p: true },
+      { ep: 'CR / PR（独立判定）', a: '25.8%（17例） / 42.4%（28例）' },
+      { ep: '24か月 PFS / OS（有効性66例）', a: '70.9%（95%CI 57.2–81.0） / 85.9%（95%CI 74.7–92.4）' },
+      { ep: '24か月奏効持続率（奏効例、Kaplan–Meier 推定）', a: '72.9%（95%CI 54.4–84.9）' },
+      { ep: 'PFS / 奏効持続期間の中央値', a: 'いずれも未到達' },
+      { ep: '病型別 ORR（事前規定サブグループ、独立判定）', a: '節性76.0%（n=25）、脾66.7%（n=12）、節外性 MALT 64.0%（n=25）、分類不能50.0%（n=4）' },
+      { ep: 'CT のみによる ORR（独立判定、感度解析）', a: '66.7%（95%CI 54.0–77.8）' },
+    ],
+    ae: [
+      { k: '治療開始後有害事象（最終解析、投与68例）', a: '全 Grade 100%、Grade 3以上48.5%（33例）、重篤44.1%（30例）' },
+      { k: '主な全 Grade 有害事象（最終解析）', a: '挫傷23.5%、下痢22.1%、便秘17.6%、関節痛／発熱 各14.7%、上気道感染13.2%' },
+      { k: '感染症（全 Grade / Grade 3以上）', a: '55.9%（38例） / 22.1%（15例）' },
+      { k: 'Grade 3以上の好中球減少・好中球数減少 / COVID-19 肺炎', a: '11.8%（8例） / 5.9%（4例）' },
+      { k: '出血（全 Grade / Grade 3以上）', a: '41.2%（28例） / 1.5%（1例）' },
+      { k: '心房細動・粗動（全 Grade / Grade 3以上）', a: '2.9%（2例） / 1.5%（1例）' },
+      { k: '高血圧（全 Grade / Grade 3以上）', a: '4.4%（3例） / 2.9%（2例）' },
+      { k: '有害事象による休薬 / 中止 / 用量減量', a: '36.8%（25例） / 7.4%（5例） / 0例' },
+    ],
+    points: [
+      '少数の病型別サブグループと単群デザインが比較解釈の限界。',
+      '中央病理判定で DLBCL とされた2例を有効性集団から除外。',
+      '2021年の主解析では、観察期間中央値15.7か月、独立判定 ORR 68.2%で主要評価項目を達成（2023年最終解析論文の考察に再掲。Opat S, et al. Clin Cancer Res 2021;27:6323–6332）。',
     ],
   },
 };

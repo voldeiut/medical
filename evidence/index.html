@@ -27,6 +27,11 @@
   }
   body[data-dz="dlbcl"] { --acc: #6C63C7; --tint: #ECEAFB; }
   body[data-dz="fl"]    { --acc: #4E9A63; --tint: #E3F3E6; }
+  body[data-dz="mzl"]   { --acc: #3D9A8B; --tint: #DFF2EE; }
+  body[data-dz="mcl"]   { --acc: #B0685A; --tint: #F7E7E3; }
+  body[data-dz="bl"]    { --acc: #C0803A; --tint: #F8EEDD; }
+  body[data-dz="wm"]    { --acc: #5F7A9C; --tint: #E5ECF4; }
+  body[data-dz="hl"]    { --acc: #B85C7A; --tint: #F7E4EB; }
   body[data-dz="mm"]    { --acc: #2F7FA8; --tint: #E2F0F7; }
 
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -61,9 +66,8 @@
   .search.has .clr { display: grid; }
 
   /* ---------- 疾患・場面の選択 ---------- */
-  .dzs { display: flex; gap: 8px; margin-top: 14px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
-  .dzs::-webkit-scrollbar { display: none; }
-  .dzs button { all: unset; flex: 0 0 auto; cursor: pointer; padding: 9px 18px; border-radius: 999px; background: #fff; font-weight: 700; font-size: 15px;
+  .dzs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; margin-top: 14px; padding-bottom: 2px; }
+  .dzs button { all: unset; cursor: pointer; padding: 8px 0; text-align: center; white-space: nowrap; border-radius: 999px; background: #fff; font-weight: 700; font-size: 14.5px;
                 box-shadow: 0 1px 4px rgba(70, 80, 120, .08); border: 1.5px solid transparent; }
   .dzs button.on { background: var(--acc); color: #fff; }
   .dzfull { font-size: 12.5px; color: var(--sub); margin: 8px 2px 0; }
@@ -569,8 +573,8 @@ $('helpbtn').addEventListener('click', () => {
     <div class="big">使い方</div>
     <h4>探し方</h4>
     <ul>
-      <li>上で<b>疾患</b>（DLBCL・FL・MM・MCL）と<b>場面</b>（初発・再発・難治）を選ぶと、まず<b>国内で使えるレジメン</b>の一覧が状況別に出ます。国内未承認・適応外の治療は一番下に点線の枠で参考として載せています。</li>
-      <li>「<b>ガイドライン</b>」に切り替えると、造血器腫瘍診療ガイドライン（JSH）と NCCN ガイドラインの推奨を状況別に見られます。</li>
+      <li>上で<b>疾患</b>（DLBCL・FL・MZL・MCL・BL・WM/LPL・HL・MM）と<b>場面</b>（初発・再発・難治）を選ぶと、まず<b>国内で使えるレジメン</b>の一覧が状況別に出ます。国内未承認・適応外の治療は一番下に点線の枠で参考として載せています。</li>
+      <li>「<b>ガイドライン</b>」に切り替えると、造血器腫瘍診療ガイドライン（JSH）と NCCN ガイドラインの推奨を状況別に見られます（WM/LPL・HL の NCCN は未掲載）。</li>
       <li>色の付いた治療名をタップすると、<b>国内の承認状況</b>・<b>投与法の代表例</b>・<b>根拠となる臨床試験</b>が出ます。</li>
       <li>試験をタップすると、<b>概要・患者背景・結果・有害事象・ポイント</b>をタブで切り替えて見られます。主要評価項目は黄色で示します。</li>
       <li>検索欄では、試験名（POLARIX など）や薬剤名（ポラツズマブ、CAR-T など）から直接探せます。</li>
