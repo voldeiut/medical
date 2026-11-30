@@ -494,7 +494,7 @@
 <body>
 <header>
   <div class="hrow">
-    <h1>Medi<span>Cal</span><em>for Hematologist</em><small id="build">ver 2.20<br>最終更新 2026-11-30 21:59</small></h1>
+    <h1>Medi<span>Cal</span><em>for Hematologist</em><small id="build">ver 2.21<br>最終更新 2026-11-30 22:30</small></h1>
     <div class="hright">
       <div class="icons">
         <button class="icbtn" id="casebtn" type="button" aria-label="症例リスト">
@@ -1570,7 +1570,7 @@
         <ellipse cx="15.5" cy="41" rx="2.8" ry="1.4" transform="rotate(-28 15.5 41)" fill="#FFFFFF" opacity="0.85"/>
       </svg>
     </div>
-    <div class="ttl"><b>MDS&#8203;病型・リスク分類</b><small>骨髄異形成腫瘍 ・ WHO 2022 ・ ICC 2022 ・ IPSS-R ・ IPSS-M</small></div>
+    <div class="ttl"><b>MDS&#8203;病型・リスク分類</b><small>骨髄異形成腫瘍 ・ WHO 2022/2017 ・ ICC 2022 ・ IPSS-R ・ IPSS-M</small></div>
     <svg class="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
   </button>
   <div class="body">
@@ -1684,7 +1684,7 @@
     <div class="results">
       <div class="res full txt" id="r-md-ipssm"></div>
     </div>
-    <h3>病型分類（WHO 2022・ICC 2022）</h3>
+    <h3>病型分類（WHO 2022・ICC 2022・WHO 2017）</h3>
     <div class="grid">
       <label class="f full">異形成のある系統数 <span class="unit">各系統の ≥10% の細胞に異形成</span><select id="md-dys">
         <option value="">未評価</option>
@@ -1704,8 +1704,9 @@
     <div class="results">
       <div class="res full txt" id="r-md-who"></div>
       <div class="res full txt" id="r-md-icc"></div>
+      <div class="res full txt" id="r-md-who17"></div>
     </div>
-    <p class="note">血球減少は Hb &lt;13（男性）/&lt;12（女性）g/dL、好中球 &lt;1,800/μL、Plt &lt;15万/μL。異形成は各系統の ≥10%。WHO 第5版（Khoury JD, et al. Leukemia 2022;36:1703, Table 3）と ICC 2022（Arber DA, et al. Blood 2022;140:1200, Tables 20・21・25）。<br>AML を規定する遺伝子異常（PML::RARA、RUNX1::RUNX1T1、CBFB::MYH11、DEK::NUP214、RBM15::MRTFA、KMT2A・MECOM・NUP98 再構成、NPM1 変異など）があれば、芽球 20% 未満でも AML になる（WHO：BCR::ABL1 と CEBPA 変異は ≥20% が必要。ICC：多くは ≥10%、BCR::ABL1 は ≥20%、BCR::ABL1 があれば MDS から除外）。このツールでは NPM1・CEBPA・inv(3) 以外は判定に入れていない。<br>WHO の治療関連は細胞傷害性の化学療法・広範囲の放射線治療（PARP 阻害薬を含み、methotrexate は除く）。WBC ≥1.3万/μL、単球 ≥500/μL かつ ≥10%、Plt ≥45万/μL（MDS-del(5q) の基準を満たす例・inv(3)/t(3;3) を除く）が初診時から続けば MDS ではなく MDS/MPN・MPN を検討（ICC）。MDS-f の線維化 MF-2〜3 は CAP のプロトコルによる（原著の表に grade の記載なし）。ICC の TP53 1個＋複雑核型は、本文に従い LOH が未評価のときだけ MDS with mutated TP53 とする。結果は目安で、最終的な診断は病理・遺伝子検査の報告で確かめる。</p>
+    <p class="note">血球減少は Hb &lt;13（男性）/&lt;12（女性）g/dL、好中球 &lt;1,800/μL、Plt &lt;15万/μL。異形成は各系統の ≥10%。WHO 第5版（Khoury JD, et al. Leukemia 2022;36:1703, Table 3）と ICC 2022（Arber DA, et al. Blood 2022;140:1200, Tables 20・21・25）。<br>AML を規定する遺伝子異常（PML::RARA、RUNX1::RUNX1T1、CBFB::MYH11、DEK::NUP214、RBM15::MRTFA、KMT2A・MECOM・NUP98 再構成、NPM1 変異など）があれば、芽球 20% 未満でも AML になる（WHO：BCR::ABL1 と CEBPA 変異は ≥20% が必要。ICC：多くは ≥10%、BCR::ABL1 は ≥20%、BCR::ABL1 があれば MDS から除外）。このツールでは NPM1・CEBPA・inv(3) 以外は判定に入れていない。<br>WHO の治療関連は細胞傷害性の化学療法・広範囲の放射線治療（PARP 阻害薬を含み、methotrexate は除く）。WBC ≥1.3万/μL、単球 ≥500/μL かつ ≥10%、Plt ≥45万/μL（MDS-del(5q) の基準を満たす例・inv(3)/t(3;3) を除く）が初診時から続けば MDS ではなく MDS/MPN・MPN を検討（ICC）。MDS-f の線維化 MF-2〜3 は CAP のプロトコルによる（原著の表に grade の記載なし）。ICC の TP53 1個＋複雑核型は、本文に従い LOH が未評価のときだけ MDS with mutated TP53 とする。結果は目安で、最終的な診断は病理・遺伝子検査の報告で確かめる。<br>WHO 2017（改訂第4版。Arber DA, et al. Blood 2016;127:2391、WHO 分類本 2017 の表）：系統数を数える血球減少は Hb &lt;10 g/dL、Plt &lt;10万/μL、好中球 &lt;1,800/μL（これより軽い貧血・血小板減少でも MDS はありうる）。末梢血芽球は &lt;1%、1%（2回以上の記録で MDS-U）、2〜4%（EB-1）、5〜19%（EB-2）。環状鉄芽球は ≥15%（SF3B1 変異があれば ≥5%）で MDS-RS。異形成がなくても、持続する原因不明の血球減少に MDS を規定する核型（−7/del(7q)、del(5q)、i(17q)/t(17p)、−13/del(13q)、del(11q)、del(12p)/t(12p)、del(9q)、idic(X)(q13)、t(11;16)、t(3;21)、t(1;3)、t(2;11)、inv(3)/t(3;3)、t(6;9)。+8・del(20q)・−Y 単独は除く。FISH・シークエンスではなく通常の核型分析で）があれば MDS-U。isolated del(5q) や SLD でも汎血球減少（3系統とも目安未満）なら MDS-U。治療関連は MDS の病型ではなく治療関連骨髄性腫瘍。単球 ≥1,000/μL は CMML、WBC ≥1.3万/μL・Plt ≥45万/μL は MDS/MPN を検討（MDS with isolated del(5q) の基準を満たす例を除く）。AML は芽球 ≥20%（t(8;21)・inv(16)/t(16;16)・PML-RARA は 20% 未満でも AML が優先：Arber 2016 Table 16 の脚注）。</p>
     <p class="note">IPSS は核型・骨髄芽球・血球減少の系統数（Hb &lt;10、好中球 &lt;1,800、Plt &lt;10万）。Low 0、Int-1 0.5〜1、Int-2 1.5〜2、High ≥2.5 点（Greenberg P, et al. Blood 1997;89:2079、造血器腫瘍診療ガイドライン 2024 年版 表1・2）。<br>IPSS-R は核型・骨髄芽球・Hb・Plt・好中球の合計点。IPSS-RA は (年齢−70)×(0.05−合計点×0.005) を加える。両スコアとも群の上限は Very low 1.5、Low 3、Intermediate 4.5、High 6 点で、6 点超が Very high（Greenberg PL, et al. Blood 2012;120:2454, Tables 2〜4）。IPSS-RA の年齢補正は生存の予測用で、AML 移行の予測には使わない。<br>IPSS の芽球の小数の扱いは原著に明記がないため、&gt;10〜20%、&gt;20〜30% として扱う。2異常・複雑核型の数は同一クローン内で数える。独立したクローンの非複雑な異常は Intermediate。<br>IPSS-M は一次性・治療関連 MDS の診断時・治療前の値を使う。血球数・骨髄芽球・核型・遺伝子変異を使う（Bernard E, et al. NEJM Evidence 2022、著者らの公式 R パッケージ papaemmelab/ipssm）。計算結果は目安。</p>
   </div>
 </section>
@@ -2774,7 +2775,7 @@
       <li><b>HCT-CI</b> 移植前の基準日までの併存症・検査値を入力します。DLco は Hb 補正後の値を優先します。肺機能検査の未入力で点数が確定しないときは範囲を表示します。検査が実施できない場合は該当欄をチェックしてください。</li>
       <li><b>CHLリスク分類</b> I〜II 期は各分類の領域数と、胸郭の最大内径・第5・6胸椎の高さの内径を分けて入力します。III〜IV 期と GHSG で進行期に該当する IIB 期は IPS を表示します。</li>
       <li><b>ATL病型分類</b> 血算・LDH・補正Ca と、ATL 病変の部位・組織で確認した部位を入力します。フローチャートで病型を判定し、該当する予後指標を表示します。組織で確認していない病変で判定したときは「組織未確認」と出るので、生検で確認してください。</li>
-      <li><b>MDS病型・リスク分類</b> 診断時・治療前の値を入力します。病型分類（WHO 2022・ICC 2022）には骨髄・末梢血の芽球と核型が必要です。異形成の系統数や遺伝子所見などを入力すると、病型の判定に反映されます。IPSS-M は遺伝子ごとに陰性・陽性・未検査を選ぶと、欠測を補ったスコアと群の範囲を表示します。</li>
+      <li><b>MDS病型・リスク分類</b> 診断時・治療前の値を入力します。病型分類（WHO 2022・ICC 2022・WHO 2017）には骨髄・末梢血の芽球と核型が必要です。異形成の系統数や遺伝子所見などを入力すると、病型の判定に反映されます。IPSS-M は遺伝子ごとに陰性・陽性・未検査を選ぶと、欠測を補ったスコアと群の範囲を表示します。</li>
       <li><b>PMFリスク分類</b> HMR 遺伝子ごとに検査結果を選ぶと、未検査の項目に応じてスコアの範囲を表示します。PV・ET 後の骨髄線維症では MYSEC-PM に二次性骨髄線維症の診断時年齢を使います。</li>
       <li><b>MLリスク分類</b>：IPI 系は上の欄、FLIPI・MIPI は下の欄を追加で入れます（年齢・LDH・病期などは共用）。</li>
       <li><b>ML治療効果判定</b>：Lugano 分類で判定します。上の切り替えで PET-CT と CT を選びます。PET-CT は、治療前に病変があった部位のうち<b>今回の PET で最も集積が高い部位</b>の SUVmax と、今回の肝・縦隔の SUVmax を入れると、Deauville スコアを自動で付けて判定します（肝以下なら CMR の範囲）。視覚評価と違うときはスコアを手で選びます。4・5 のときだけ治療前の PET と比べた集積の変化を選びます。新たな集積・骨髄も選ぶと CMR／PMR／NMR／PMD が確定します（治療終了時の PMR は残存病変として赤）。CT は標的病変（最大6個）の長径・短径を治療前と現在で入れます（cm）。いったん縮小した後の再増大を PD と判定するときは「＋ 最小時を追加」で最小時も入れます。</li>
@@ -5961,6 +5962,122 @@ function mdsClassify(x) {
   return finish();
 }
 
+// WHO 改訂第4版（2017）。Arber DA, et al. Blood 2016;127:2391 の Table 15・本文（WHO 分類本 2017 の表を転載した
+// Blood Res 2021;56:S34, Table 1・2 とも一致）。
+// 核型が「MDS を規定する異常」（持続する原因不明の血球減少で、形態の異形成がなくても MDS の推定根拠）か。+8・del(20q)・−Y は除く。
+const MDS_DEFINING_2017 = ['d11q', 'd5q', 'dbl5q', 'd12p', 'd7q', 'i17q', 'm7', 'dbl7', 'inv3', 'cx3', 'cx4'];
+
+function mdsWho2017(x) {
+  const { blast, pb, cyto, dys, hb, neu, plt, wbc, mono, sex } = x;
+  const r = { name: null, qual: '', notes: [], cls: '' };
+  const noMds = 'MDS の基準を満たさない';
+  const missing = hemeMissing(x, { blast: '骨髄芽球', pb: '末梢血芽球', cyto: '核型' });
+  if (missing.length) { r.notes.push('未入力：' + missing.join('・')); return r; }
+  if (has(x.age) && x.age < 18) {
+    r.name = '分類しない（18歳未満）';
+    r.notes.push('小児は別の基準（WHO 2017：小児の不応性血球減少〔RCC、暫定〕）');
+    return r;
+  }
+  if (blast >= 20 || pb >= 20) {
+    r.name = 'AML'; r.cls = 'alert'; r.notes.push('芽球 ≥20%');
+    return mdsWho2017Qual(r, x);
+  }
+  // 血球減少の有無は WHO 2022・ICC と同じ値で確かめ、病型の区分（1〜2系統／3系統）は WHO 2017 の目安で数える。
+  const cytopenia = (has(hb) && hb < (sex === 'M' ? 13 : 12)) || (has(neu) && neu < 1800) || (has(plt) && plt < 150000);
+  if (!cytopenia) {
+    const countsMissing = hemeMissing({ hb, neu, plt }, { hb: 'Hb', neu: '好中球', plt: 'Plt' });
+    if (!has(sex) && hb >= 12 && hb < 13) countsMissing.unshift('性別');
+    if (countsMissing.length) { r.notes.push('未入力：' + countsMissing.join('・')); return r; }
+    r.name = noMds;
+    r.notes.push('血球減少（Hb <13〔男性〕/<12〔女性〕g/dL、好中球 <1,800/μL、Plt <150,000/μL）がない');
+    return r;
+  }
+  let count = [has(hb) && hb < 10, has(plt) && plt < 100000, has(neu) && neu < 1800].filter(Boolean).length;
+  const countMissing = hemeMissing({ hb, neu, plt }, { hb: 'Hb', neu: '好中球', plt: 'Plt' });
+  if (countMissing.length) r.notes.push('未入力の血球（' + countMissing.join('・') + '）は減少なしとして系統数を数えた');
+  if (count === 0) {
+    r.notes.push('WHO 2017 の血球減少の目安（Hb <10 g/dL・Plt <10万/μL・好中球 <1,800/μL）を満たす系統はない。これより軽い血球減少での MDS はまれで、明確な形態・染色体の所見が要る。本アプリでは1系統として判定');
+    r.cls = 'warn';
+    count = 1;
+  }
+
+  const del5q = !!MDS_CYTO[cyto]?.del5q;
+  const increased = x.auer || blast >= 5 || pb >= 2;
+  const sf3b1 = x.panel && x.genes?.sf3b1 === 1;
+  const rsPos = x.rs >= 15 || (sf3b1 && x.rs >= 5);
+  const defining = MDS_DEFINING_2017.includes(cyto);
+
+  if (x.auer || blast >= 10 || pb >= 5) {
+    r.name = 'MDS-EB-2'; r.cls = 'alert';
+    if (x.auer && blast < 10 && pb < 5) r.notes.push('Auer 小体により MDS-EB-2');
+  } else if (increased) {
+    r.name = 'MDS-EB-1'; r.cls = 'alert';
+  } else if (pb >= 1 && dys !== '0') {
+    r.name = 'MDS-U（末梢血芽球 1%）';
+    r.notes.push('末梢血芽球 1% が別の2回以上で記録されていることが条件（1回だけなら再検で確認）');
+  } else if (dys === '0' && !(x.rs >= 15)) {
+    if (defining && pb < 1) {
+      r.name = 'MDS-U（MDS を規定する核型）';
+      if (cyto === 'cx3' || cyto === 'cx4') r.cls = 'warn';
+    } else {
+      r.name = noMds;
+      r.notes.push(defining ? '異形成がなく、MDS を規定する核型による MDS-U は末梢血芽球 <1% が条件' : '異形成も MDS を規定する核型もない');
+    }
+  } else if (del5q && pb < 1) {
+    // Arber 2016 本文：isolated del(5q) で汎血球減少（3系統とも目安未満）なら MDS-U。
+    r.name = count <= 2 ? 'MDS with isolated del(5q)' : 'MDS-U（isolated del(5q)・汎血球減少）';
+  } else {
+    // 環状鉄芽球 ≥15% は赤芽球系の異形成があるものとして扱う（表の脚注 f）。
+    const lineages = dys === '0' ? '1' : dys;
+    if (lineages === '1' && count === 3) {
+      r.name = 'MDS-U（SLD・汎血球減少）';
+    } else if (lineages === '1') {
+      r.name = rsPos ? 'MDS-RS-SLD' : 'MDS-SLD';
+    } else if (lineages === '2') {
+      r.name = rsPos ? 'MDS-RS-MLD' : 'MDS-MLD';
+    } else {
+      r.name = rsPos ? 'MDS-RS-SLD または MDS-RS-MLD' : 'MDS-SLD または MDS-MLD';
+      r.notes.push('異形成の系統数で決まる（1系統で3系統の血球減少なら MDS-U）');
+    }
+    if (!has(x.rs)) r.notes.push('環状鉄芽球が未入力：≥15%（SF3B1 変異があれば ≥5%）なら MDS-RS');
+    else if (x.rs >= 5 && x.rs < 15 && !sf3b1) r.notes.push('SF3B1 変異があれば環状鉄芽球 ≥5% で MDS-RS');
+  }
+  if (dys === '0' && defining) {
+    if (cyto === 'inv3') r.notes.push('3q の異常のうち表にあるのは inv(3)/t(3;3)・t(3;21)・t(1;3)');
+    if (cyto === 'cx3' || cyto === 'cx4') r.notes.push('複雑核型そのものは MDS を規定する核型の表にない。構成する異常に表の異常（−7/del(7q)・del(5q)・i(17q) など）が含まれる場合に限る');
+  }
+  if (dys === '0' && ['oth', 'o7'].includes(cyto)) {
+    r.notes.push('ほかの異常が表の異常（−13/del(13q)、del(9q)、idic(X)(q13)、t(11;16)、t(2;11)、t(6;9) など）なら MDS を規定する');
+  }
+
+  // 末梢血の単球 ≥1,000/μL は MDS の表の条件を外れる（CMML を検討）。WBC ≥13,000・Plt ≥450,000 は MDS/MPN-U・MDS/MPN-RS-T の基準。
+  // MDS with isolated del(5q) の基準を満たす例は、WBC・Plt が高くても MDS/MPN にしない（MDS/MPN-U の脚注）。
+  const del5qMet = r.name === 'MDS with isolated del(5q)';
+  const cytosis = [];
+  if (mono >= 1000) cytosis.push('単球 ≥1,000/μL（MDS は単球 <1,000/μL）');
+  if (wbc >= 13000 && !del5qMet) cytosis.push('WBC ≥13,000/μL');
+  if (plt >= 450000 && !del5qMet) cytosis.push('Plt ≥450,000/μL（環状鉄芽球 ≥15% なら MDS/MPN-RS-T も）');
+  if (cytosis.length) {
+    r.notes.unshift(...cytosis, 'MDS として分類した場合：' + r.name);
+    r.name = 'MDS/MPN（CMML など）を検討';
+    r.cls = 'warn';
+    return r;
+  }
+  if (r.name === noMds) return r;
+  return mdsWho2017Qual(r, x);
+}
+
+function mdsWho2017Qual(r, x) {
+  // WHO 2017 では治療関連は MDS の病型ではなく、独立した「治療関連骨髄性腫瘍」に分類する。
+  if (x.tx) {
+    r.notes.unshift('MDS・AML としての病型（参考）：' + r.name);
+    r.name = 'Therapy-related myeloid neoplasm（t-MN）';
+    r.cls = 'alert';
+  }
+  if (x.germ) r.qual = 'myeloid neoplasm with germline predisposition';
+  return r;
+}
+
 function calcMD() {
   const x = {
     hb: num('md-hb'), plt: num('md-plt'), neu: num('md-neu'), blast: num('md-blast'),
@@ -5973,12 +6090,13 @@ function calcMD() {
   $('md-sf3b1-detail').hidden = !panel || $('md-g-sf3b1').value !== '1';
   x.genes = panel ? Object.fromEntries(IPSSM_GENE_KEYS.map(g => [g, num('md-g-' + g)])) : {};
 
-  const { who, icc } = mdsClassify({
+  const cx = {
     ...x, panel, sex: sexOf('md-sex') ?? '', pb: num('md-pbbl'), mono: num('md-mono'),
     dys: $('md-dys').value, rs: num('md-rs'), sf3b1vaf: num('md-sf3b1vaf'),
     auer: chk('md-auer'), hypo: chk('md-hypo'), fib: chk('md-fib'), tx: chk('md-tx'), germ: chk('md-germ')
-  });
-  for (const [id, key, { name, qual, notes, cls }] of [['r-md-who', 'WHO 2022', who], ['r-md-icc', 'ICC 2022', icc]]) {
+  };
+  const { who, icc } = mdsClassify(cx), who17 = mdsWho2017(cx);
+  for (const [id, key, { name, qual, notes, cls }] of [['r-md-who', 'WHO 2022', who], ['r-md-icc', 'ICC 2022', icc], ['r-md-who17', 'WHO 2017', who17]]) {
     box(id, key, name ? name + (qual ? ' <small>（' + qual + '）</small>' : '') : null, notes.join('<br>'), cls);
   }
 
