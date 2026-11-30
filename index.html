@@ -494,7 +494,7 @@
 <body>
 <header>
   <div class="hrow">
-    <h1>Medi<span>Cal</span><em>for Hematologist</em><small id="build">ver 2.19<br>最終更新 2026-11-30 20:53</small></h1>
+    <h1>Medi<span>Cal</span><em>for Hematologist</em><small id="build">ver 2.20<br>最終更新 2026-11-30 21:59</small></h1>
     <div class="hright">
       <div class="icons">
         <button class="icbtn" id="casebtn" type="button" aria-label="症例リスト">
@@ -1570,7 +1570,7 @@
         <ellipse cx="15.5" cy="41" rx="2.8" ry="1.4" transform="rotate(-28 15.5 41)" fill="#FFFFFF" opacity="0.85"/>
       </svg>
     </div>
-    <div class="ttl"><b>MDS&#8203;リスク分類</b><small>骨髄異形成腫瘍 ・ IPSS ・ IPSS-R ・ IPSS-RA ・ IPSS-M</small></div>
+    <div class="ttl"><b>MDS&#8203;病型・リスク分類</b><small>骨髄異形成腫瘍 ・ WHO 2022 ・ ICC 2022 ・ IPSS-R ・ IPSS-M</small></div>
     <svg class="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
   </button>
   <div class="body">
@@ -1581,8 +1581,16 @@
       <label class="f">Plt <span class="unit">/μL</span><input type="number" inputmode="numeric" id="md-plt" data-sync="plt"></label>
       <label class="f">好中球 <span class="unit">/μL</span><input type="number" inputmode="numeric" id="md-neu" data-sync="neu"></label>
       <label class="f">骨髄芽球 <span class="unit">%</span><input type="number" inputmode="decimal" id="md-blast"></label>
-      <label class="f">年齢（IPSS-RA 用） <span class="unit">歳</span><input type="number" inputmode="decimal" id="md-age" data-sync="age"></label>
+      <label class="f">末梢血芽球 <span class="unit">%</span><input type="number" inputmode="decimal" id="md-pbbl"></label>
+      <label class="f">年齢 <span class="unit">歳</span><input type="number" inputmode="decimal" id="md-age" data-sync="age"></label>
+      <div class="f heme-sex">性別
+        <div class="seg" role="group" aria-label="性別">
+          <label><input type="radio" id="md-sex-m" name="md-sex" value="M" data-sync="sex"><span>男性</span></label>
+          <label><input type="radio" id="md-sex-f" name="md-sex" value="F" data-sync="sex"><span>女性</span></label>
+        </div>
+      </div>
       <label class="f">WBC <span class="unit">/μL（任意）</span><input type="number" inputmode="numeric" id="md-wbc" data-sync="wbc"></label>
+      <label class="f">単球数 <span class="unit">/μL（任意）</span><input type="number" inputmode="numeric" id="md-mono"></label>
       <label class="f full">核型<select id="md-cyto">
         <option value="">未検査</option>
         <option value="y">−Y 単独</option>
@@ -1640,6 +1648,7 @@
         <label class="f">FLT3<select class="heme-test" id="md-g-flt3"><option value="0">陰性</option><option value="1">陽性</option><option value="">未検査</option></select></label>
         <label class="f">KMT2A-PTD<select class="heme-test" id="md-g-mllptd"><option value="0">陰性</option><option value="1">陽性</option><option value="">未検査</option></select></label>
         <label class="f">SF3B1<select class="heme-test" id="md-g-sf3b1"><option value="0">陰性</option><option value="1">陽性</option><option value="">未検査</option></select></label>
+        <label class="f" id="md-sf3b1-detail" hidden>SF3B1 の VAF <span class="unit">%（任意）</span><input type="number" inputmode="decimal" id="md-sf3b1vaf"></label>
         <label class="f">NPM1<select class="heme-test" id="md-g-npm1"><option value="0">陰性</option><option value="1">陽性</option><option value="">未検査</option></select></label>
         <label class="f">RUNX1<select class="heme-test" id="md-g-runx1"><option value="0">陰性</option><option value="1">陽性</option><option value="">未検査</option></select></label>
         <label class="f">NRAS<select class="heme-test" id="md-g-nras"><option value="0">陰性</option><option value="1">陽性</option><option value="">未検査</option></select></label>
@@ -1675,6 +1684,28 @@
     <div class="results">
       <div class="res full txt" id="r-md-ipssm"></div>
     </div>
+    <h3>病型分類（WHO 2022・ICC 2022）</h3>
+    <div class="grid">
+      <label class="f full">異形成のある系統数 <span class="unit">各系統の ≥10% の細胞に異形成</span><select id="md-dys">
+        <option value="">未評価</option>
+        <option value="0">なし</option>
+        <option value="1">1系統</option>
+        <option value="2">2系統以上</option>
+      </select></label>
+      <label class="f">環状鉄芽球 <span class="unit">%（任意）</span><input type="number" inputmode="decimal" id="md-rs"></label>
+    </div>
+    <div class="checks sub">
+      <label class="chk"><input type="checkbox" id="md-auer"><span>Auer 小体あり</span></label>
+      <label class="chk"><input type="checkbox" id="md-hypo"><span>骨髄低形成（年齢補正で細胞密度 ≤25%）</span></label>
+      <label class="chk"><input type="checkbox" id="md-fib"><span>骨髄線維化 MF-2〜3（WHO の MDS-f）</span></label>
+      <label class="chk"><input type="checkbox" id="md-tx"><span>細胞傷害性治療（化学療法・広範囲の放射線治療・PARP 阻害薬など）の既往</span></label>
+      <label class="chk"><input type="checkbox" id="md-germ"><span>胚細胞系列の素因（germline predisposition）</span></label>
+    </div>
+    <div class="results">
+      <div class="res full txt" id="r-md-who"></div>
+      <div class="res full txt" id="r-md-icc"></div>
+    </div>
+    <p class="note">血球減少は Hb &lt;13（男性）/&lt;12（女性）g/dL、好中球 &lt;1,800/μL、Plt &lt;15万/μL。異形成は各系統の ≥10%。WHO 第5版（Khoury JD, et al. Leukemia 2022;36:1703, Table 3）と ICC 2022（Arber DA, et al. Blood 2022;140:1200, Tables 20・21・25）。<br>AML を規定する遺伝子異常（PML::RARA、RUNX1::RUNX1T1、CBFB::MYH11、DEK::NUP214、RBM15::MRTFA、KMT2A・MECOM・NUP98 再構成、NPM1 変異など）があれば、芽球 20% 未満でも AML になる（WHO：BCR::ABL1 と CEBPA 変異は ≥20% が必要。ICC：多くは ≥10%、BCR::ABL1 は ≥20%、BCR::ABL1 があれば MDS から除外）。このツールでは NPM1・CEBPA・inv(3) 以外は判定に入れていない。<br>WHO の治療関連は細胞傷害性の化学療法・広範囲の放射線治療（PARP 阻害薬を含み、methotrexate は除く）。WBC ≥1.3万/μL、単球 ≥500/μL かつ ≥10%、Plt ≥45万/μL（MDS-del(5q) の基準を満たす例・inv(3)/t(3;3) を除く）が初診時から続けば MDS ではなく MDS/MPN・MPN を検討（ICC）。MDS-f の線維化 MF-2〜3 は CAP のプロトコルによる（原著の表に grade の記載なし）。ICC の TP53 1個＋複雑核型は、本文に従い LOH が未評価のときだけ MDS with mutated TP53 とする。結果は目安で、最終的な診断は病理・遺伝子検査の報告で確かめる。</p>
     <p class="note">IPSS は核型・骨髄芽球・血球減少の系統数（Hb &lt;10、好中球 &lt;1,800、Plt &lt;10万）。Low 0、Int-1 0.5〜1、Int-2 1.5〜2、High ≥2.5 点（Greenberg P, et al. Blood 1997;89:2079、造血器腫瘍診療ガイドライン 2024 年版 表1・2）。<br>IPSS-R は核型・骨髄芽球・Hb・Plt・好中球の合計点。IPSS-RA は (年齢−70)×(0.05−合計点×0.005) を加える。両スコアとも群の上限は Very low 1.5、Low 3、Intermediate 4.5、High 6 点で、6 点超が Very high（Greenberg PL, et al. Blood 2012;120:2454, Tables 2〜4）。IPSS-RA の年齢補正は生存の予測用で、AML 移行の予測には使わない。<br>IPSS の芽球の小数の扱いは原著に明記がないため、&gt;10〜20%、&gt;20〜30% として扱う。2異常・複雑核型の数は同一クローン内で数える。独立したクローンの非複雑な異常は Intermediate。<br>IPSS-M は一次性・治療関連 MDS の診断時・治療前の値を使う。血球数・骨髄芽球・核型・遺伝子変異を使う（Bernard E, et al. NEJM Evidence 2022、著者らの公式 R パッケージ papaemmelab/ipssm）。計算結果は目安。</p>
   </div>
 </section>
@@ -2743,7 +2774,7 @@
       <li><b>HCT-CI</b> 移植前の基準日までの併存症・検査値を入力します。DLco は Hb 補正後の値を優先します。肺機能検査の未入力で点数が確定しないときは範囲を表示します。検査が実施できない場合は該当欄をチェックしてください。</li>
       <li><b>CHLリスク分類</b> I〜II 期は各分類の領域数と、胸郭の最大内径・第5・6胸椎の高さの内径を分けて入力します。III〜IV 期と GHSG で進行期に該当する IIB 期は IPS を表示します。</li>
       <li><b>ATL病型分類</b> 血算・LDH・補正Ca と、ATL 病変の部位・組織で確認した部位を入力します。フローチャートで病型を判定し、該当する予後指標を表示します。組織で確認していない病変で判定したときは「組織未確認」と出るので、生検で確認してください。</li>
-      <li><b>MDSリスク分類</b> 診断時・治療前の値を入力します。IPSS-M は遺伝子ごとに陰性・陽性・未検査を選ぶと、欠測を補ったスコアと群の範囲を表示します。</li>
+      <li><b>MDS病型・リスク分類</b> 診断時・治療前の値を入力します。病型分類（WHO 2022・ICC 2022）には骨髄・末梢血の芽球と核型が必要です。異形成の系統数や遺伝子所見などを入力すると、病型の判定に反映されます。IPSS-M は遺伝子ごとに陰性・陽性・未検査を選ぶと、欠測を補ったスコアと群の範囲を表示します。</li>
       <li><b>PMFリスク分類</b> HMR 遺伝子ごとに検査結果を選ぶと、未検査の項目に応じてスコアの範囲を表示します。PV・ET 後の骨髄線維症では MYSEC-PM に二次性骨髄線維症の診断時年齢を使います。</li>
       <li><b>MLリスク分類</b>：IPI 系は上の欄、FLIPI・MIPI は下の欄を追加で入れます（年齢・LDH・病期などは共用）。</li>
       <li><b>ML治療効果判定</b>：Lugano 分類で判定します。上の切り替えで PET-CT と CT を選びます。PET-CT は、治療前に病変があった部位のうち<b>今回の PET で最も集積が高い部位</b>の SUVmax と、今回の肝・縦隔の SUVmax を入れると、Deauville スコアを自動で付けて判定します（肝以下なら CMR の範囲）。視覚評価と違うときはスコアを手で選びます。4・5 のときだけ治療前の PET と比べた集積の変化を選びます。新たな集積・骨髄も選ぶと CMR／PMR／NMR／PMD が確定します（治療終了時の PMR は残存病変として赤）。CT は標的病変（最大6個）の長径・短径を治療前と現在で入れます（cm）。いったん縮小した後の再増大を PD と判定するときは「＋ 最小時を追加」で最小時も入れます。</li>
@@ -5619,7 +5650,7 @@ function hemeMissing(values, labels) {
   return Object.keys(labels).filter(key => !has(values[key])).map(key => labels[key]);
 }
 
-/* ---------- MDS リスク分類 ---------- */
+/* ---------- MDS 病型・リスク分類 ---------- */
 // Greenberg P, et al. Blood 1997 と造血器腫瘍診療ガイドライン 2024 年版 表1・2。
 // Greenberg PL, et al. Blood 2012 Tables 2〜4。核型は IPSS-R、IPSS の点、IPSS-M のフラグの順。
 const MDS_CYTO = {
@@ -5736,6 +5767,200 @@ function ipssmCat(score) {
     : score <= 0.5 ? 'Moderate High' : score <= 1.5 ? 'High' : 'Very High';
 }
 
+// WHO 第5版（Khoury JD, et al. Leukemia 2022;36:1703, Table 3・本文）と
+// ICC 2022（Arber DA, et al. Blood 2022;140:1200, Tables 20・21・25・26・本文）に基づく病型分類。
+function mdsClassify(x) {
+  const { blast, pb, cyto, dys, hb, neu, plt, wbc, mono, sex, panel, tp53vaf, tp53loh, sf3b1vaf } = x;
+  const genes = panel ? x.genes : {};
+  const tp53 = panel ? x.tp53 : '';
+  const who = { name: null, qual: '', notes: [], cls: '' };
+  const icc = { name: null, qual: '', notes: [], cls: '' };
+  const noMds = 'MDS の基準を満たさない';
+  const pediatric = '分類しない（18歳未満）';
+  const mdsMpn = 'MDS/MPN（CMML など）を検討';
+  const finish = () => {
+    const qualifiers = [
+      [who, 'post cytotoxic therapy（MN-pCT）', 'germline predisposition を伴う'],
+      [icc, 'therapy-related', 'in the setting of germline predisposition']
+    ];
+    for (const [r, therapy, germline] of qualifiers) {
+      if (r.name && ![noMds, pediatric, mdsMpn].includes(r.name)) {
+        r.qual = [x.tx && therapy, x.germ && germline].filter(Boolean).join('、');
+      }
+      if (!panel || tp53 === '') {
+        const reason = panel ? 'TP53 未検査' : '遺伝子パネル未実施';
+        const types = panel
+          ? 'TP53 による病型（WHO の MDS-biTP53、ICC の MDS with mutated TP53・MDS/AML with mutated TP53）'
+          : 'TP53・SF3B1 による病型（WHO の MDS-biTP53・MDS-SF3B1、ICC の MDS with mutated TP53・MDS-SF3B1・MDS/AML のサブタイプ）';
+        r.notes.push(reason + '：' + types + 'は判定していない');
+        if (!r.cls) r.cls = 'warn';
+      }
+      if (genes.npm1 === 1) {
+        r.notes.push('NPM1 変異は AML を規定する遺伝子異常（WHO：芽球数によらず AML、ICC：芽球 ≥10% で AML）');
+        r.cls = 'alert';
+      }
+      if (genes.cebpa === 1) r.notes.push('CEBPA 変異（ICC は in-frame bZIP なら芽球 ≥10% で AML、WHO は ≥20% が必要）');
+      if (cyto === 'inv3') r.notes.push('inv(3)/t(3;3)（MECOM 再構成）は AML を規定する異常（WHO：芽球 <20% でも AML になりうる、ICC：芽球 ≥10% で AML）');
+    }
+    return { who, icc };
+  };
+  const same = (name, note) => {
+    for (const r of [who, icc]) {
+      r.name = name;
+      r.notes.push(note);
+    }
+    return finish();
+  };
+
+  const missing = hemeMissing(x, { blast: '骨髄芽球', pb: '末梢血芽球', cyto: '核型' });
+  if (missing.length) return same(null, '未入力：' + missing.join('・'));
+  if (has(x.age) && x.age < 18) {
+    return same(pediatric, '小児は別の基準（WHO：小児 MDS、ICC：MDS-EB は芽球 5〜19%、MDS/AML は適用しない）');
+  }
+
+  const singleTp53 = tp53 === '1';
+  const iccTp53 = tp53 === '2' || (singleTp53 && (!has(tp53vaf) || tp53vaf > 10));
+  const iccTp53Note = tp53 === '2' ? '2個とも VAF >10% であること'
+    : singleTp53 && !has(tp53vaf) ? 'TP53 の VAF 未入力：>10% として判定' : '';
+  if (blast >= 20 || pb >= 20) {
+    who.name = 'AML';
+    icc.name = iccTp53 ? 'AML with mutated TP53' : 'AML';
+    for (const r of [who, icc]) {
+      r.cls = 'alert';
+      r.notes.push('芽球 ≥20%');
+    }
+    if (iccTp53Note) icc.notes.push(iccTp53Note);
+    return finish();
+  }
+
+  const sexNeeded = !has(sex) && hb >= 12 && hb < 13;
+  const cytopenia = (has(hb) && hb < (sex === 'M' ? 13 : 12)) ||
+    (has(neu) && neu < 1800) || (has(plt) && plt < 150000);
+  if (!cytopenia) {
+    const countsMissing = hemeMissing({ hb, neu, plt }, { hb: 'Hb', neu: '好中球', plt: 'Plt' });
+    if (sexNeeded) countsMissing.unshift('性別');
+    if (countsMissing.length) return same(null, '未入力：' + countsMissing.join('・'));
+    return same(noMds, '血球減少（Hb <13〔男性〕/<12〔女性〕g/dL、好中球 <1,800/μL、Plt <150,000/μL）がない');
+  }
+
+  const del5q = !!MDS_CYTO[cyto]?.del5q;
+  const complex = !!MDS_CYTO[cyto]?.complex;
+  const minus7OrDel7q = !!MDS_CYTO[cyto]?.del7q;
+
+  const increased = blast >= 5 || pb >= 2;
+  const whoBiTp53 = tp53 === '2' || (singleTp53 && (tp53loh === '1' || tp53vaf >= 50));
+  // ICC：TP53 1個＋複雑核型は、本文に従い LOH の情報がないときだけ multi-hit とみなす（Table 21 の表は無条件に見える）。
+  const iccMultiHit = tp53 === '2' ||
+    (singleTp53 && (tp53loh === '1' || tp53vaf > 50 || (tp53loh === '' && complex && iccTp53)));
+  const sf3b1 = genes.sf3b1 === 1;
+  // ICC Table 20 の脚注：Plt 増加は MDS-del(5q) の基準を満たす例と inv(3)/t(3;3) では除外しない。
+  const cytosis = [];
+  if (wbc >= 13000) cytosis.push('WBC ≥13,000/μL');
+  if (mono >= 500 && wbc > 0 && mono / wbc >= 0.1) cytosis.push('単球 ≥500/μL かつ単球/WBC ≥10%');
+  if (plt >= 450000 && !(del5q && !increased && !iccMultiHit) && cyto !== 'inv3') cytosis.push('Plt ≥450,000/μL');
+
+  // WHO：TP53、芽球増加、低芽球の病型の順に判定する。
+  if (whoBiTp53) {
+    who.name = 'MDS-biTP53';
+    who.cls = 'alert';
+    if (singleTp53 && tp53loh !== '1') {
+      who.notes.push('VAF ≥50% は copy loss の推定根拠（生殖細胞系列の変異を除外したうえで）');
+    }
+  } else if (x.auer || blast >= 10 || pb >= 5) {
+    who.name = x.fib && increased ? 'MDS-f' : 'MDS-IB2';
+    who.cls = 'alert';
+    if (who.name === 'MDS-IB2' && x.auer && blast < 10 && pb < 5) who.notes.push('Auer 小体により MDS-IB2');
+  } else if (increased) {
+    who.name = x.fib ? 'MDS-f' : 'MDS-IB1';
+  } else if (del5q) {
+    who.name = 'MDS-5q';
+  } else if (!complex && !['m7', 'dbl7'].includes(cyto) && (sf3b1 || x.rs >= 15)) {
+    who.name = 'MDS-SF3B1';
+    if (!sf3b1) who.notes.push('SF3B1 変異の代わりに環状鉄芽球 ≥15% で判定（MDS with low blasts and ring sideroblasts）');
+  } else if (x.hypo) {
+    who.name = 'MDS-h';
+  } else if (dys === '0') {
+    who.name = noMds;
+    who.notes.push('形態学的異形成（≥10%）がない：CCUS などを考慮');
+    if (minus7OrDel7q || complex) who.notes.push('ICC では −7/del(7q)・複雑核型があれば異形成がなくても MDS');
+  } else {
+    who.name = 'MDS-LB';
+    if (dys === '') who.notes.push('異形成（≥10%）の確認が必要');
+  }
+  if (!increased && !x.auer && !whoBiTp53 && cyto === 'dbl7' && (sf3b1 || x.rs >= 15)) {
+    who.notes.push('−7 を含まず del(7q) なら MDS-SF3B1');
+  }
+  if (!increased && x.fib) who.notes.push('WHO の MDS-f は芽球増加（骨髄 5〜19%・末梢血 2〜19%）が条件');
+  if (!whoBiTp53 && singleTp53 && tp53loh === '') {
+    who.notes.push('TP53 の LOH・17p 欠失が未評価：MDS-biTP53 かどうか判定できない');
+    if (!who.cls) who.cls = 'warn';
+  }
+
+  // ICC：MDS/AML は 10% から、低芽球の SF3B1 は VAF と除外所見も確認する。
+  if (blast >= 10 || pb >= 10) {
+    if (iccTp53) {
+      icc.name = 'MDS/AML with mutated TP53';
+    } else if (['asxl1', 'bcor', 'ezh2', 'runx1', 'sf3b1', 'srsf2', 'stag2', 'u2af1'].some(g => genes[g] === 1)) {
+      icc.name = 'MDS/AML with myelodysplasia-related gene mutations';
+      icc.notes.push('ZRSR2 もこの群に含まれる（入力欄なし）');
+    } else if (complex || del5q || minus7OrDel7q || ['p8', 'd12p', 'i17q', 'd20q'].includes(cyto)) {
+      icc.name = 'MDS/AML with myelodysplasia-related cytogenetic abnormalities';
+    } else {
+      icc.name = 'MDS/AML, NOS';
+      if (['oth', 'o7'].includes(cyto)) icc.notes.push('ほかの異常に MR 核型〔t(5q)/add(5q)、t(12p)/add(12p)、−17/add(17p)/del(17p)、idic(X)(q13) など〕が含まれれば cytogenetic abnormalities');
+    }
+    icc.cls = 'alert';
+  } else if (iccMultiHit) {
+    icc.name = 'MDS with mutated TP53';
+    icc.cls = 'alert';
+  } else if (increased) {
+    icc.name = 'MDS-EB';
+    icc.cls = 'alert';
+  } else {
+    const sf3b1Eligible = sf3b1 && (!has(sf3b1vaf) || sf3b1vaf >= 10) && genes.runx1 !== 1;
+    if (del5q) {
+      icc.name = 'MDS-del(5q)';
+    } else if (sf3b1Eligible && !minus7OrDel7q && !complex && cyto !== 'inv3') {
+      icc.name = 'MDS-SF3B1';
+      if (!has(sf3b1vaf)) icc.notes.push('SF3B1 の VAF 未入力：≥10% として判定');
+      if (genes.runx1 === null) icc.notes.push('RUNX1 未検査：陽性なら MDS-SF3B1 から除外');
+    } else if (dys === '0') {
+      icc.name = minus7OrDel7q || complex ? 'MDS-NOS without dysplasia' : noMds;
+      if (icc.name === noMds) icc.notes.push('異形成も MDS を規定する核型〔−7/del(7q)・複雑核型〕もない：CCUS などを考慮');
+      else if (sf3b1 && (!has(sf3b1vaf) || sf3b1vaf >= 10)) {
+        icc.notes.push('ICC の表では SF3B1 変異（VAF ≥10%）があると MDS-NOS without dysplasia から外れ、MDS-SF3B1 にも当てはまらない（要確認）');
+        icc.cls = 'warn';
+      }
+    } else {
+      icc.name = dys === '1' ? 'MDS-NOS with single lineage dysplasia'
+        : dys === '2' ? 'MDS-NOS with multilineage dysplasia' : 'MDS-NOS';
+      if (dys === '') icc.notes.push('異形成の系統数で single／multilineage が決まる');
+    }
+    if (sf3b1Eligible && cyto === 'inv3') {
+      icc.notes.push('3q の異常が 3q26.2（MECOM）を含まなければ MDS-SF3B1 になりうる');
+    }
+    if (pb >= 1) icc.notes.push('末梢血芽球 1% が別の2回で確認されれば MDS-EB');
+  }
+  if (iccTp53Note) icc.notes.push(iccTp53Note);
+  if (singleTp53 && tp53loh === '0' && complex && iccTp53 && !iccMultiHit && !(blast >= 10 || pb >= 10)) {
+    icc.notes.push('TP53 1個（VAF >10%）＋複雑核型：原著の Table 21 の表では MDS with mutated TP53 だが、本文は LOH の情報がないときに限る。LOH なしのため該当させていない（要確認）');
+    if (!icc.cls) icc.cls = 'warn';
+  }
+  if (x.rs >= 15 && icc.name !== 'MDS-SF3B1') icc.notes.push('ICC では SF3B1 変異のない環状鉄芽球の増加は MDS-SF3B1 にしない');
+  if (x.hypo || x.fib) icc.notes.push('ICC には低形成・線維化による独立した病型はない');
+  if (x.auer) icc.notes.push('ICC の原著の MDS の基準に Auer 小体はない（策定者の解説では芽球 <10% で Auer 小体があれば MDS-EB）');
+
+  for (const r of [who, icc]) {
+    if (has(mono) && !has(wbc)) r.notes.push('単球の割合を判定できない（WBC 未入力）');
+    if (cytosis.length) {
+      r.notes.unshift(...cytosis, 'MDS として分類した場合：' + r.name);
+      r.name = mdsMpn;
+      r.cls = 'warn';
+    }
+  }
+  return finish();
+}
+
 function calcMD() {
   const x = {
     hb: num('md-hb'), plt: num('md-plt'), neu: num('md-neu'), blast: num('md-blast'),
@@ -5745,6 +5970,17 @@ function calcMD() {
   const panel = $('md-ngs').value === '1';
   $('md-panel').hidden = !panel;
   $('md-tp53-detail').hidden = !panel || x.tp53 !== '1';
+  $('md-sf3b1-detail').hidden = !panel || $('md-g-sf3b1').value !== '1';
+  x.genes = panel ? Object.fromEntries(IPSSM_GENE_KEYS.map(g => [g, num('md-g-' + g)])) : {};
+
+  const { who, icc } = mdsClassify({
+    ...x, panel, sex: sexOf('md-sex') ?? '', pb: num('md-pbbl'), mono: num('md-mono'),
+    dys: $('md-dys').value, rs: num('md-rs'), sf3b1vaf: num('md-sf3b1vaf'),
+    auer: chk('md-auer'), hypo: chk('md-hypo'), fib: chk('md-fib'), tx: chk('md-tx'), germ: chk('md-germ')
+  });
+  for (const [id, key, { name, qual, notes, cls }] of [['r-md-who', 'WHO 2022', who], ['r-md-icc', 'ICC 2022', icc]]) {
+    box(id, key, name ? name + (qual ? ' <small>（' + qual + '）</small>' : '') : null, notes.join('<br>'), cls);
+  }
 
   // WHO 第5版（Khoury JD, et al. Leukemia 2022）、ICC 2022（Arber DA, et al. Blood 2022）。
   const aml = x.blast >= 20 ? 'WHO 第5版・ICC 2022 では骨髄または末梢血の芽球 ≥20% は AML（AML を規定する遺伝子異常があれば 20% 未満でも AML）。ICC では 10〜19% は MDS/AML' : '';
@@ -5782,7 +6018,6 @@ function calcMD() {
     box('r-md-ipssm', 'IPSS-M', null, ['遺伝子パネル未実施：IPSS-M は算出しない', aml].filter(Boolean).join('<br>'));
     return;
   }
-  x.genes = Object.fromEntries(IPSSM_GENE_KEYS.map(g => [g, num('md-g-' + g)]));
   const scores = ipssmScore(x), group = ipssmCat(scores.mean);
   const best = ipssmCat(scores.best), worst = ipssmCat(scores.worst);
   const outside = x.blast >= 20 || x.wbc >= 13000;
