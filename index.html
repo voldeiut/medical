@@ -463,6 +463,7 @@
   body.tiles:not(.focus) .card .chev,
   body.tiles:not(.focus) .card .body { display: none; }
   body.tiles.focus .card:not(.focused) { display: none; }
+  body.tiles.focus .card .chev { display: none; }                  /* タイルから開いたときは開閉の矢印を出さない（一覧に戻る・スワイプで閉じる） */
   /* 並べ替え・ドラッグ */
   body.tiles.sorting .mv { display: none; }
   body.tiles.sorting .card > button.head { padding-right: 2px; }
@@ -477,13 +478,22 @@
   .backbar { all: unset; display: none; margin: 6px 14px 0; padding: 9px 16px; border-radius: 999px; background: #fff; font-size: 14px; color: var(--ink);
              box-shadow: 0 1px 6px rgba(120, 100, 140, .12); cursor: pointer; }
   body.tiles.focus .backbar { display: inline-block; }
+  /* 右スワイプで閉じるときの印と、使い方の案内 */
+  #swpeek { position: fixed; left: 10px; top: 50%; transform: translateY(-50%); z-index: 40; padding: 8px 13px; border-radius: 999px;
+            background: #fff; color: var(--sub); font-size: 13px; font-weight: 600; box-shadow: 0 2px 10px rgba(120, 100, 140, .2);
+            pointer-events: none; opacity: 0; transition: background .12s, color .12s; }
+  #swpeek.ready { background: var(--ink); color: #fff; }
+  #swtip { position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 40;
+           background: rgba(60, 54, 72, .92); color: #fff; font-size: 13px; padding: 9px 14px; border-radius: 12px; max-width: 86vw;
+           text-align: center; pointer-events: none; opacity: 0; transition: opacity .25s; }
+  #swtip.show { opacity: 1; }
   footer { text-align: center; font-size: 11px; color: var(--sub); padding: 12px 20px; }
 </style>
 </head>
 <body>
 <header>
   <div class="hrow">
-    <h1>Medi<span>Cal</span><em>for Hematologist</em><small id="build">ver 2.17<br>最終更新 2026-11-30 19:32</small></h1>
+    <h1>Medi<span>Cal</span><em>for Hematologist</em><small id="build">ver 2.18<br>最終更新 2026-11-30 20:45</small></h1>
     <div class="hright">
       <div class="icons">
         <button class="icbtn" id="casebtn" type="button" aria-label="症例リスト">
@@ -2710,7 +2720,7 @@
 
     <h4>表示の切り替え</h4>
     <ul>
-      <li>並べ替えボタン（上下の矢印）の左のタイルのボタンで、ツールをアイコンだけの一覧（1行に4個）に切り替えます。アイコンをタップするとそのツールだけが開き、「← 一覧に戻る」かツールの見出し、または<b>画面の左半分から右へのスワイプ</b>で一覧に戻ります（薬剤投与量の左右スライドなど、横に動かせる部分の上ではそちらが優先。左端からならどこでも戻れます）。もう一度押すと元のリスト表示に戻ります。アプリを開いたときはアイコン表示から始まります。</li>
+      <li>並べ替えボタン（上下の矢印）の左のタイルのボタンで、ツールをアイコンだけの一覧（1行に4個）に切り替えます。アイコンをタップするとそのツールだけが開き、「← 一覧に戻る」かツールの見出し、または<b>画面の左半分から右へのスワイプ</b>で一覧に戻ります（薬剤投与量の左右スライドなど、横に動かせる部分の上ではそちらが優先。左端からならどこでも戻れます）。リスト表示でも、開いているツールの上で同じようにスワイプするとそのツールが閉じます。もう一度押すと元のリスト表示に戻ります。アプリを開いたときはアイコン表示から始まります。</li>
     </ul>
 
     <h4>並べ替え</h4>
@@ -7174,6 +7184,7 @@ document.querySelectorAll('.card > .head').forEach(h => h.addEventListener('clic
   card.classList.toggle('open');
   if (card.classList.contains('open')) srRecent(card.id);
   if (card.classList.contains('open')) setTimeout(() => card.scrollIntoView({ behavior: 'smooth', block: 'start' }), 50);
+  if (card.classList.contains('open')) swHint(card, 'list');
 }));
 document.querySelectorAll('.card .reset').forEach(b => b.addEventListener('click', () => {
   if (b.classList.contains('all')) { $('cs-new').click(); return; }   // 症例全体：症例リストの「新しい症例（全クリア）」と同じ（確認あり）
@@ -7590,6 +7601,7 @@ function enterFocus(card) {
   document.querySelectorAll('main > .card.focused').forEach(c => c.classList.remove('focused', 'open'));
   card.classList.add('focused', 'open'); document.body.classList.add('focus');
   window.scrollTo({ top: 0 });
+  swHint(card, 'focus');
 }
 function leaveFocus() {
   if (!document.body.classList.contains('focus')) return;
@@ -7606,12 +7618,14 @@ function setView(grid) {
 $('viewbtn').addEventListener('click', () => setView(!document.body.classList.contains('tiles')));
 $('backbtn').addEventListener('click', leaveFocus);
 
-/* ---------- 左端からの右スワイプで一覧に戻る（1枚表示のとき） ---------- */
-// 画面の左半分（SWIPE.zone）で始めた右向きの移動を拾う。ただし横にスクロールできる部分（薬剤投与量の左右スライド・横に長い表）の上で
-// 始めたときはそちらを優先する（左端 SWIPE.edge px 以内はどこでも拾う）。2026-11-30 本人の要望で左端だけから左半分に広げた。
-// 横向きと決まったらページのスクロールを止めてカードを指に追従させ、SWIPE.go px 以上動かすか速く払えば（最後の 100 ms の速さ）一覧に戻る。
-// 縦に動き始めたら通常のスクロールに任せる。並べ替え中・ドラッグ中・パネル（電卓・症例など）を開いているときは使わない
-const SWIPE = { edge: 32, zone: 0.5, lock: 12, go: 90, flickV: 0.5, flickMin: 40 };
+/* ---------- 右スワイプで閉じる（1枚表示：一覧に戻る／リスト表示：そのツールを閉じる） ---------- */
+// 画面の左半分（SWIPE.zone）で始めた右向きの移動を拾う。ただし横にスクロールできる部分（薬剤投与量の左右スライド・横に長い表）や
+// スライダーの上で始めたときはそちらを優先する（左端 SWIPE.edge px 以内はどこでも拾う）。2026-11-30 本人の要望で左端だけから左半分に広げ、
+// リスト表示でも開いているツールを閉じられるようにした。
+// 横向きと決まったらページのスクロールを止めてカードを指に追従させ、左に「‹ 一覧」「‹ 閉じる」の印（#swpeek）を出す。
+// SWIPE.go px 以上動かすか速く払えば（最後の 100 ms の速さ）閉じる。縦に動き始めたら通常のスクロールに任せる。
+// 並べ替え中・ドラッグ中・パネル（電卓・症例など）を開いているときは使わない
+const SWIPE = { edge: 32, zone: 0.5, lock: 12, go: 90, flickV: 0.5, flickMin: 40, hints: 3 };
 const swScrollX = el => {                                         // 横にスクロールできる要素の中か
   for (; el && el !== document.body; el = el.parentElement) {
     const ox = getComputedStyle(el).overflowX;
@@ -7619,48 +7633,88 @@ const swScrollX = el => {                                         // 横にス�
   }
   return false;
 };
+document.body.insertAdjacentHTML('beforeend', '<div id="swpeek" aria-hidden="true"></div><div id="swtip" role="status"></div>');
 let sw = null;
-const swCard = () => document.querySelector('main > .card.focused');
 const swReset = (c, animate) => {
   if (!c) return;
   c.style.transition = animate ? 'transform .18s ease, opacity .18s ease' : 'none';
   c.style.transform = ''; c.style.opacity = '';
   setTimeout(() => { c.style.transition = ''; }, animate ? 200 : 0);
 };
+const swPeek = (dx, label, y) => {
+  const el = $('swpeek');
+  if (dx === null) { el.style.opacity = '0'; el.classList.remove('ready'); return; }
+  el.textContent = label; el.style.top = `${Math.min(Math.max(y, 90), innerHeight - 60)}px`;   // 指の高さに出す
+  el.style.opacity = String(Math.min(dx / SWIPE.go, 1));
+  el.classList.toggle('ready', dx >= SWIPE.go);
+};
+// 使い方の案内：1枚表示・リスト表示それぞれ最初の SWIPE.hints 回だけ、開いたカードを少し右へ揺らして文で知らせる。
+// スワイプで閉じられたら以後は出さない（回数は localStorage `medical-swipe-hint`：{ focus, list }）
+const SW_HINT_KEY = 'medical-swipe-hint';
+const swHintGet = () => { try { return JSON.parse(localStorage.getItem(SW_HINT_KEY)) || {}; } catch (e) { return {}; } };
+const swHintSet = (k, n) => { const h = swHintGet(); h[k] = n; try { localStorage.setItem(SW_HINT_KEY, JSON.stringify(h)); } catch (e) {} };
+let swTipTimer = null;
+function swHint(card, mode) {                                     // enterFocus と リスト表示で開いたときに呼ぶ
+  const n = swHintGet()[mode] || 0;
+  if (n >= SWIPE.hints) return;
+  swHintSet(mode, n + 1);
+  setTimeout(() => {
+    if (sw || !card.classList.contains('open')) return;
+    card.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(28px)', offset: 0.4 }, { transform: 'translateX(0)' }],
+                 { duration: 750, easing: 'ease-in-out' });
+    const tip = $('swtip');
+    tip.textContent = mode === 'focus' ? '画面の左半分を右へスワイプしても一覧に戻れます' : '画面の左半分を右へスワイプしても閉じられます';
+    tip.classList.add('show');
+    clearTimeout(swTipTimer); swTipTimer = setTimeout(() => tip.classList.remove('show'), 2800);
+  }, 450);
+}
 document.addEventListener('touchstart', e => {
   sw = null;
   const b = document.body.classList;
-  if (e.touches.length !== 1 || !b.contains('focus') || b.contains('sorting') || drag) return;
+  if (e.touches.length !== 1 || b.contains('sorting') || drag) return;
   if (document.querySelector('body > .calc:not([hidden])')) return;
+  const mode = b.contains('tiles') ? (b.contains('focus') ? 'focus' : null) : 'list';
+  const card = mode === 'focus' ? document.querySelector('main > .card.focused') : mode === 'list' ? e.target.closest('main > .card.open') : null;
+  if (!card) return;
   const t = e.touches[0];
   if (t.clientX > innerWidth * SWIPE.zone) return;
   if (t.clientX > SWIPE.edge && (swScrollX(e.target) || e.target.closest('input[type="range"]'))) return;
-  sw = { x: t.clientX, y: t.clientY, dx: 0, on: false, hist: [[e.timeStamp, 0]] };
+  sw = { mode, card, x: t.clientX, y: t.clientY, dx: 0, on: false, hist: [[e.timeStamp, 0]] };
 }, { passive: true });
 document.addEventListener('touchmove', e => {
   if (!sw) return;
-  if (e.touches.length !== 1) { swReset(swCard(), true); sw = null; return; }
+  if (e.touches.length !== 1) { swReset(sw.card, true); swPeek(null); sw = null; return; }
   const t = e.touches[0], dx = t.clientX - sw.x, dy = t.clientY - sw.y;
   if (!sw.on) {
     if (Math.abs(dy) > SWIPE.lock && Math.abs(dy) >= dx) { sw = null; return; }   // 縦のスクロール
     if (dx < SWIPE.lock || dx < Math.abs(dy) * 1.5) return;                     // まだ向きが決まらない
     sw.on = true;
     if (press) { clearTimeout(press.t); press = null; }                     // 長押しドラッグを取り消す
+    sw.card.getAnimations().forEach(a => a.cancel());                        // 案内の揺れを止める
   }
   e.preventDefault();
-  sw.dx = Math.max(0, dx);
+  sw.dx = Math.max(0, dx); sw.y = t.clientY;
   sw.hist.push([e.timeStamp, sw.dx]);
   while (sw.hist.length > 2 && e.timeStamp - sw.hist[1][0] > 100) sw.hist.shift();   // 最後の 100 ms ぶんを残す
-  const c = swCard();
-  if (c) { c.style.transition = 'none'; c.style.transform = `translateX(${sw.dx}px)`; c.style.opacity = String(1 - Math.min(sw.dx / innerWidth, 1) * 0.5); }
+  const c = sw.card;
+  c.style.transition = 'none'; c.style.transform = `translateX(${sw.dx}px)`; c.style.opacity = String(1 - Math.min(sw.dx / innerWidth, 1) * 0.5);
+  swPeek(sw.dx, sw.mode === 'focus' ? '‹ 一覧' : '‹ 閉じる', t.clientY);
 }, { passive: false });
 const swEnd = e => {
   const s = sw; sw = null;
   if (!s || !s.on) return;
+  swPeek(null);
   const [t0, d0] = s.hist[0], v = (s.dx - d0) / Math.max(1, e.timeStamp - t0);   // px/ms
-  const back = e.type === 'touchend' && (s.dx >= SWIPE.go || (v >= SWIPE.flickV && s.dx >= SWIPE.flickMin));
-  swReset(swCard(), !back);
-  if (back) leaveFocus();
+  const close = e.type === 'touchend' && (s.dx >= SWIPE.go || (v >= SWIPE.flickV && s.dx >= SWIPE.flickMin));
+  swReset(s.card, !close);
+  if (!close) return;
+  swHintSet(s.mode, SWIPE.hints);                                 // 使い方が分かったので案内はもう出さない
+  if (s.mode === 'focus') { leaveFocus(); return; }
+  // リスト表示：閉じたツールの見出しが指の近くに残るようにスクロールを合わせる（下の内容が詰まって見失わないように）
+  s.card.classList.remove('open');
+  const r = s.card.getBoundingClientRect();
+  const target = Math.min(Math.max(s.y - r.height / 2, 70), innerHeight - r.height - 20);
+  window.scrollBy(0, r.top - target);
 };
 document.addEventListener('touchend', swEnd);
 document.addEventListener('touchcancel', swEnd);
