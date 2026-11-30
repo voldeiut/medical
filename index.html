@@ -483,7 +483,7 @@
 <body>
 <header>
   <div class="hrow">
-    <h1>Medi<span>Cal</span><em>for Hematologist</em><small id="build">ver 2.16<br>最終更新 2026-11-30 18:18</small></h1>
+    <h1>Medi<span>Cal</span><em>for Hematologist</em><small id="build">ver 2.17<br>最終更新 2026-11-30 19:32</small></h1>
     <div class="hright">
       <div class="icons">
         <button class="icbtn" id="casebtn" type="button" aria-label="症例リスト">
@@ -2710,7 +2710,7 @@
 
     <h4>表示の切り替え</h4>
     <ul>
-      <li>並べ替えボタン（上下の矢印）の左のタイルのボタンで、ツールをアイコンだけの一覧（1行に4個）に切り替えます。アイコンをタップするとそのツールだけが開き、「← 一覧に戻る」かツールの見出し、または<b>画面の左端から右へのスワイプ</b>で一覧に戻ります。もう一度押すと元のリスト表示に戻ります。アプリを開いたときはアイコン表示から始まります。</li>
+      <li>並べ替えボタン（上下の矢印）の左のタイルのボタンで、ツールをアイコンだけの一覧（1行に4個）に切り替えます。アイコンをタップするとそのツールだけが開き、「← 一覧に戻る」かツールの見出し、または<b>画面の左半分から右へのスワイプ</b>で一覧に戻ります（薬剤投与量の左右スライドなど、横に動かせる部分の上ではそちらが優先。左端からならどこでも戻れます）。もう一度押すと元のリスト表示に戻ります。アプリを開いたときはアイコン表示から始まります。</li>
     </ul>
 
     <h4>並べ替え</h4>
@@ -7607,10 +7607,18 @@ $('viewbtn').addEventListener('click', () => setView(!document.body.classList.co
 $('backbtn').addEventListener('click', leaveFocus);
 
 /* ---------- 左端からの右スワイプで一覧に戻る（1枚表示のとき） ---------- */
-// 画面の左端（SWIPE.edge px 以内）で始めた横向きの移動だけを拾う（薬剤投与量の左右スライド・表の横スクロールと区別）。
+// 画面の左半分（SWIPE.zone）で始めた右向きの移動を拾う。ただし横にスクロールできる部分（薬剤投与量の左右スライド・横に長い表）の上で
+// 始めたときはそちらを優先する（左端 SWIPE.edge px 以内はどこでも拾う）。2026-11-30 本人の要望で左端だけから左半分に広げた。
 // 横向きと決まったらページのスクロールを止めてカードを指に追従させ、SWIPE.go px 以上動かすか速く払えば（最後の 100 ms の速さ）一覧に戻る。
 // 縦に動き始めたら通常のスクロールに任せる。並べ替え中・ドラッグ中・パネル（電卓・症例など）を開いているときは使わない
-const SWIPE = { edge: 32, lock: 12, go: 90, flickV: 0.5, flickMin: 40 };
+const SWIPE = { edge: 32, zone: 0.5, lock: 12, go: 90, flickV: 0.5, flickMin: 40 };
+const swScrollX = el => {                                         // 横にスクロールできる要素の中か
+  for (; el && el !== document.body; el = el.parentElement) {
+    const ox = getComputedStyle(el).overflowX;
+    if ((ox === 'auto' || ox === 'scroll') && el.scrollWidth > el.clientWidth + 1) return true;
+  }
+  return false;
+};
 let sw = null;
 const swCard = () => document.querySelector('main > .card.focused');
 const swReset = (c, animate) => {
@@ -7625,7 +7633,8 @@ document.addEventListener('touchstart', e => {
   if (e.touches.length !== 1 || !b.contains('focus') || b.contains('sorting') || drag) return;
   if (document.querySelector('body > .calc:not([hidden])')) return;
   const t = e.touches[0];
-  if (t.clientX > SWIPE.edge) return;
+  if (t.clientX > innerWidth * SWIPE.zone) return;
+  if (t.clientX > SWIPE.edge && (swScrollX(e.target) || e.target.closest('input[type="range"]'))) return;
   sw = { x: t.clientX, y: t.clientY, dx: 0, on: false, hist: [[e.timeStamp, 0]] };
 }, { passive: true });
 document.addEventListener('touchmove', e => {
