@@ -43,6 +43,7 @@
     --pm: #E1EDE0;   --pm-d: #4D785B;
     --hc: #F4E7CF;   --hc-d: #87653F;
     --ae: #E7ECD6;   --ae-d: #5E6E35;
+    --cd: #FFF1DA;   --cd-d: #B8862A;
   }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   body {
@@ -224,6 +225,7 @@
   .hc .chk input:focus-visible + span { outline: 2px solid var(--acc); outline-offset: 2px; }
   .hc .hc-derived { margin: 6px 0; font-size: 12px; color: var(--sub); }
   .ae .ico { background: var(--ae); }  .ae { --acc: var(--ae-d); --tint: var(--ae); }
+  .cd .ico { background: var(--cd); }  .cd { --acc: var(--cd-d); --tint: var(--cd); }
   .tbl3.ae-c2 { grid-template-columns: 4.4em repeat(2, minmax(0, 1fr)); }
   .ae-hint { font-size: 12px; color: var(--sub); margin: 6px 0; line-height: 1.55; }
   table.tier.ae-tbl td:first-child { white-space: normal; width: auto; color: var(--ink); overflow-wrap: anywhere; }
@@ -481,7 +483,7 @@
 <body>
 <header>
   <div class="hrow">
-    <h1>Medi<span>Cal</span><em>for Hematologist</em><small id="build">ver 2.14<br>最終更新 2026-11-30 16:07</small></h1>
+    <h1>Medi<span>Cal</span><em>for Hematologist</em><small id="build">ver 2.15<br>最終更新 2026-11-30 17:57</small></h1>
     <div class="hright">
       <div class="icons">
         <button class="icbtn" id="casebtn" type="button" aria-label="症例リスト">
@@ -2472,6 +2474,41 @@
   </div>
 </section>
 
+<!-- ================= CD34陽性細胞数 ================= -->
+<section class="card cd" id="cd">
+  <button class="head" type="button">
+    <div class="ico">
+      <!-- 採取バッグ＋幹細胞 -->
+      <svg viewBox="0 0 64 64">
+        <path d="M30 6v6" stroke="#B8862A" stroke-width="2.4" stroke-linecap="round"/>
+        <rect x="14" y="12" width="32" height="42" rx="10" fill="#fff" stroke="#B8862A" stroke-width="2.4"/>
+        <path d="M16 30h28v14a8 8 0 0 1-8 8H24a8 8 0 0 1-8-8z" fill="#F7C59A"/>
+        <circle cx="46" cy="42" r="11" fill="#FFE3B8" stroke="#B8862A" stroke-width="2.2"/>
+        <circle cx="46" cy="42" r="4.5" fill="#F2A7B5"/>
+        <ellipse cx="42" cy="37" rx="2.6" ry="1.4" fill="#fff" opacity=".8" transform="rotate(-30 42 37)"/>
+        <ellipse cx="21" cy="19" rx="2.5" ry="4" fill="#FFF1DA"/>
+      </svg>
+    </div>
+    <div class="ttl"><b>CD34&#8203;陽性細胞数</b><small>採取した CD34 陽性細胞数（×10⁶/kg）の検算</small></div>
+    <svg class="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+  </button>
+  <div class="body">
+    <div class="resets"><span class="rl">入力値をクリア</span><button class="reset" type="button">このツールだけ</button><button class="reset all" type="button">症例全体</button></div>
+    <h3>採取産物</h3>
+    <div class="grid">
+      <label class="f">CD34 陽性細胞数 <span class="unit">/μL</span><input type="number" inputmode="decimal" id="cd-conc"></label>
+      <label class="f">容量 <span class="unit">mL</span><input type="number" inputmode="decimal" id="cd-vol"></label>
+      <label class="f full">レシピエント体重 <span class="unit">kg</span><input type="number" inputmode="decimal" id="cd-wt" data-sync="wt"></label>
+    </div>
+    <div class="results">
+      <div class="res full" id="r-cd-kg"></div>
+    </div>
+    <p class="note">CD34 陽性細胞数（×10⁶/kg）＝ CD34 陽性細胞数（/μL）× 容量（mL）× 1,000（μL/mL）÷ レシピエント体重（kg）÷ 10⁶。単位の換算だけの計算。<br>
+      細胞数は採取産物の CD34 陽性細胞の絶対数（/μL）を入れる（採取前の末梢血の値や陽性率 % ではない。希釈して測ったときは補正済みの値か確認）。細胞数と容量は同じ産物・同じ時点（採取直後・処理後・融解後など）の値を使い、生存 CD34 陽性細胞か全 CD34 陽性細胞かを施設の定義に合わせる。<br>
+      体重の欄はほかのツールの体重（患者の体重）と共通。同種移植でドナーの体重を入れないように注意。目標・必要な細胞数は施設・プロトコルで確認する。</p>
+  </div>
+</section>
+
 <section class="card ae" id="ae">
   <button class="head" type="button">
     <div class="ico">
@@ -2691,6 +2728,7 @@
     <h4>ツールごとのポイント</h4>
     <ul>
       <li><b>CTCAE Grade</b> 項目を選ぶと v5.0 と v6.0 の Grade の基準表を並べて表示し、v6.0 で変わった欄に印をつけます。「まとめて見る」の血球減少・肝障害・腎障害・電解質異常・凝固異常を選ぶと、関係する項目の表を続けて出します。項目の選択欄には血液内科でよく使う項目だけを置いています。CTCAE の全項目（v5.0・v6.0 の 879 項目）は、上の「項目を探す」に日本語・英語・略語（ANC・GOT・γ-GTP・しびれ・低K など）を入れると候補が出ます（日本語は NCI の原文から本アプリで訳したもので、JCOG 版の訳ではありません）。検査値の項目では表の上に「基準値・治療前の値」の欄が出ます。施設の基準値と治療前の値を入れると、表の ULN・LLN・治療前の倍率が実際の数値になるので、手元の検査結果と見比べてください（基準値は JCCLS 共用基準範囲が初期値。肝機能・Cr・フィブリノゲンは治療前の値で使う基準が変わり、どちらで表示しているかを表の上に書きます）。</li>
+      <li><b>CD34陽性細胞数</b>：採取産物の CD34 陽性細胞数（/μL）・容量（mL）・レシピエント体重（kg）を入れると、×10⁶/kg と総数を表示します。体重はほかのツールと共通の欄（患者の体重）なので、ドナーの体重を入れないでください。</li>
       <li><b>HCT-CI</b> 移植前の基準日までの併存症・検査値を入力します。DLco は Hb 補正後の値を優先します。肺機能検査の未入力で点数が確定しないときは範囲を表示します。検査が実施できない場合は該当欄をチェックしてください。</li>
       <li><b>CHLリスク分類</b> I〜II 期は各分類の領域数と、胸郭の最大内径・第5・6胸椎の高さの内径を分けて入力します。III〜IV 期と GHSG で進行期に該当する IIB 期は IPS を表示します。</li>
       <li><b>ATL病型分類</b> 血算・LDH・補正Ca と、ATL 病変の部位・組織で確認した部位を入力します。フローチャートで病型を判定し、該当する予後指標を表示します。組織で確認していない病変で判定したときは「組織未確認」と出るので、生検で確認してください。</li>
@@ -6515,6 +6553,25 @@ function aeChg(t) {
     return `${items.join('・')}を${verb}`;
   });
 }
+/* ---------- CD34陽性細胞数 ---------- */
+// 採取産物の CD34 陽性細胞の濃度（/μL）× 容量（mL）→ 総数、レシピエント体重あたり（×10⁶/kg）。null は未入力・計算できない値
+function cd34Calc(conc, vol, wt) {
+  if (!has(conc, vol, wt) || conc < 0 || vol <= 0 || wt <= 0) return null;
+  const total = conc * vol * 1000;
+  return { total, perKg: total / wt / 1e6 };
+}
+function calcCD() {
+  const conc = num('cd-conc'), vol = num('cd-vol'), wt = num('cd-wt'), r = cd34Calc(conc, vol, wt);
+  if (!r) {
+    const miss = [conc === null && 'CD34 陽性細胞数', vol === null && '容量', wt === null && 'レシピエント体重'].filter(Boolean);
+    box('r-cd-kg', 'CD34 陽性細胞数', null, miss.length ? miss.join('・') + 'を入力' : '0 より大きい値を入力');
+    return;
+  }
+  const e = r.total > 0 ? Math.floor(Math.log10(r.total)) : 0, m = r.total / Math.pow(10, e);
+  box('r-cd-kg', 'CD34 陽性細胞数', `${fmt(r.perKg, 2)}<small> ×10⁶/kg</small>`,
+    `総数 ${r.total > 0 ? `${fmt(m, 2)}×10<sup>${e}</sup>` : '0'} 個（${conc} /μL × ${vol} mL × 1,000）÷ ${wt} kg`);
+}
+
 /* ---------- CTCAE Grade ---------- */
 // 出典：NCI CTCAE v5.0（2017-11-27）と v6.0（2025-07-22 公開、2026-01-20 の Errata を反映）の Excel 版 Clean Copy。
 // 原文の「;」は「または」。いずれかの条件を満たす最も高い Grade をとる。
@@ -7083,7 +7140,7 @@ document.querySelectorAll('main > .card').forEach(card => {
 });
 frApply();
 
-const calcAll = () => { calcML(); calcFL(); calcCL(); calcHL(); calcAT(); calcCM(); calcCQ(); calcMD(); calcPM(); calcMM(); calcMT(); calcMR(); calcLR(); calcRC(); calcKD(); calcRX(); calcVC(); calcBW(); calcNT(); calcGM(); calcOP(); calcCT(); calcTL(); calcDM(); calcHC(); calcAE(); };
+const calcAll = () => { calcML(); calcFL(); calcCL(); calcHL(); calcAT(); calcCM(); calcCQ(); calcMD(); calcPM(); calcMM(); calcMT(); calcMR(); calcLR(); calcRC(); calcKD(); calcRX(); calcVC(); calcBW(); calcNT(); calcGM(); calcOP(); calcCT(); calcTL(); calcDM(); calcHC(); calcCD(); calcAE(); };
 
 /* ---------- 共通項目の同期（年齢・身長・体重・Cr・性別など） ---------- */
 const syncFrom = src => {
@@ -7145,6 +7202,8 @@ try {
     if (!o.includes('op') && o.includes('gm')) o.splice(o.indexOf('gm') + 1, 0, 'op');
     // 体格・体重補正の追加時（2026-11-30）は、既存の並び順でも栄養の前に入れる。
     if (!o.includes('bw') && o.includes('nt')) o.splice(o.indexOf('nt'), 0, 'bw');
+    // CD34陽性細胞数の追加時（2026-11-30）は、既存の並び順でも HCT-CI の後に入れる。
+    if (!o.includes('cd') && o.includes('hc')) o.splice(o.indexOf('hc') + 1, 0, 'cd');
     setOrder([...o, ...DEFAULT_ORDER.filter(id => !o.includes(id))]);   // その他の新項目は末尾に
   }
 } catch (e) {}
@@ -7578,6 +7637,7 @@ const SR_KW = {                                                   // ツール�
   ct: 'cytokine release syndrome サイトカイン放出症候群 immune effector cell-associated neurotoxicity syndrome 神経毒性 ICE スコア ASTCT CAR-T 二重特異性抗体 BiTE トシリズマブ アクテムラ ステロイド グレーディング',
   ae: 'しーてぃーしーえーいー 有害事象 副作用 毒性 グレード Grade 判定 Common Terminology Criteria for Adverse Events NCI JCOG v5 v6 好中球減少 血小板減少 貧血 白血球減少 リンパ球減少 肝機能障害 AST ALT ビリルビン ALP クレアチニン 腎機能障害 電解質 低ナトリウム 高カリウム 低カリウム 高カルシウム 低カルシウム 低マグネシウム 低アルブミン フィブリノゲン 発熱性好中球減少症 FN 悪心 嘔吐 下痢 便秘 口内炎 粘膜炎 末梢神経障害 しびれ ニューロパチー 皮疹 発疹 インフュージョンリアクション 高血圧 肺臓炎 間質性肺炎 血栓 敗血症',
   hc: 'Sorror 造血幹細胞移植 移植 同種移植 併存症 comorbidity HCT-CI/age augmented 移植前評価 NRM',
+  cd: 'CD34 CD34陽性 幹細胞 造血幹細胞 末梢血幹細胞 PBSC PBSCH 採取 アフェレーシス apheresis 自家移植 同種移植 ドナー 細胞数 検算 移植 産物',
 };
 const SR_FEAT = [                                                  // ヘッダーの機能 [ボタン, 名前, 言い換え]
   ['casebtn', '症例リスト', 'しょうれい 症例 保存 呼び出し 上書き 全クリア 新しい症例 ケース'],
