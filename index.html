@@ -113,9 +113,22 @@
   .sr-note { font-size: 11px; color: var(--sub); margin: 12px 4px 0; line-height: 1.5; }
   .sr-flash { animation: srflash 2s ease-out; border-radius: 10px; }
   @keyframes srflash { 0%, 45% { box-shadow: 0 0 0 3px #9CC2EE; background-color: #EAF2FC; } 100% { box-shadow: 0 0 0 3px rgba(156, 194, 238, 0); } }
-  #sortreset, #sortfreq { display: none; margin: 8px 0 0 20px; padding: 6px 12px; border-radius: 999px; background: #fff; font-weight: 600; }
-  #sortfreq { margin-left: 6px; }
-  body.sorting #sortreset, body.sorting #sortfreq { display: inline-block; }
+  #sortbtns { display: none; flex-wrap: wrap; gap: 6px; margin: 8px 20px 0; }
+  body.sorting #sortbtns { display: flex; }
+  #sortbtns .reset { margin: 0; padding: 6px 12px; border-radius: 999px; background: #fff; font-weight: 600; }
+  /* カテゴリの見出し（タイルでは横いっぱい。タップで折りたたむ） */
+  .grp { all: unset; box-sizing: border-box; grid-column: 1 / -1; display: flex; align-items: center; gap: 8px; width: 100%;
+         margin: 14px 0 -2px; padding: 4px 4px; font-size: 13px; font-weight: 700; color: var(--ink); cursor: pointer; }
+  main > .grp:first-child { margin-top: 0; }
+  body:not(.tiles) .grp { margin: 20px 0 -4px; }
+  .grp i { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+  .grp small { font-weight: 500; color: var(--sub); font-size: 11.5px; }
+  .grp em { margin: 0 6px 0 auto; width: 7px; height: 7px; border: solid var(--sub); border-width: 2px 0 0 2px; transform: translateY(2px) rotate(45deg); }
+  .grp.fold em { transform: translateY(-2px) rotate(-135deg); }
+  .grp.fold span { color: var(--sub); }
+  .grp.fold ~ .card.cf + .grp { margin-top: 0; }                   /* 折りたたんだ区切りが続くときは詰める */
+  body.nocat .grp, body.tiles.focus .grp { display: none; }
+  body:not(.focus) main > .card.cf { display: none; }
   .card { position: relative; }
   .mv { display: none; position: absolute; right: 12px; top: 50%; transform: translateY(-50%); gap: 6px; }
   .mv button { all: unset; width: 38px; height: 38px; border-radius: 12px; background: #F4F0F6; display: grid; place-items: center;
@@ -495,7 +508,7 @@
 <body>
 <header>
   <div class="hrow">
-    <h1>Medi<span>Cal</span><em>for Hematologist</em><small id="build">ver 2.23<br>最終更新 2026-12-01 20:16</small></h1>
+    <h1>Medi<span>Cal</span><em>for Hematologist</em><small id="build">ver 2.22<br>最終更新 2026-12-01 21:17</small></h1>
     <div class="hright">
       <div class="icons">
         <button class="icbtn" id="casebtn" type="button" aria-label="症例リスト">
@@ -551,7 +564,7 @@
   </div>
   <p class="cur" id="curcase"></p>
   <p id="sorthint">長押しして、そのままドラッグで移動できます（リスト表示では ▲▼ でも移動可）</p>
-  <button class="reset" id="sortreset" type="button">初期の並び順に戻す</button><button class="reset" id="sortfreq" type="button">使用頻度順に並べる</button>
+  <div id="sortbtns"><button class="reset" id="sortreset" type="button">初期の並び順に戻す</button><button class="reset" id="sortfreq" type="button">使用頻度順に並べる</button><button class="reset" id="sortcat" type="button">カテゴリの区切りを外す</button></div>
 </header>
 <button type="button" class="backbar" id="backbtn">← 一覧に戻る<small>（右へスワイプでも戻れます）</small></button>
 
@@ -2761,6 +2774,7 @@
     <ul>
       <li>ツール（アイコン）を長押しすると持ち上がるので、そのままドラッグして好きな位置で離します。並べ替えボタン（上下の矢印の丸いボタン）を押すとアイコンが揺れ、短い長押しで動かせます（リスト表示では ▲▼ でも移動可）。順番はこの端末に保存されます。「完了」で終了、「初期の並び順に戻す」で元に戻ります。</li>
       <li>並べ替え中の「使用頻度順に並べる」を押すと、この端末で直近60日に開いた回数の多い順に並べ直します（同じ回数・使っていないツールは今の順のまま）。押したときに1回並べるだけで、その後に勝手に並びが変わることはありません。並べた後も長押しで動かせます。回数はツールを開いたときにこの端末にだけ記録され、外には送りません。</li>
+      <li>一覧は「共通・薬剤」「リンパ腫」などのカテゴリの見出しで区切って表示します。見出しをタップするとその区切りを折りたためます（もう一度タップで開く。状態はこの端末に保存）。並べ替え・使用頻度順は区切りの中で効きます（区切りをまたいでは動かせません）。並べ替え中の「カテゴリの区切りを外す」で区切りのない一覧に、「カテゴリで区切る」で元に戻せます。</li>
     </ul>
 
     <h4>要望・報告</h4>
@@ -7559,8 +7573,60 @@ document.querySelectorAll('.card .reset').forEach(b => b.addEventListener('click
 /* ---------- 並べ替え（端末内に保存） ---------- */
 const ORDER_KEY = 'medical-order', main = document.querySelector('main');
 const cards = () => [...main.querySelectorAll(':scope > .card')];
-const DEFAULT_ORDER = cards().map(c => c.id);
-const setOrder = ids => ids.forEach(id => { const c = $(id); if (c) main.appendChild(c); });
+
+/* ---------- カテゴリ（一覧を見出しで区切る。2026-12-01） ---------- */
+// [キー, 見出し, 印の色, ツールの id（初期の並び順）]。新しいツールは必ずどれかに足す（入れ忘れると末尾の「その他」に出る）
+const CATS = [
+  ['common', '共通・薬剤', '#7A9CC6', ['kd', 'bw', 'rx', 'vc', 'gm', 'op', 'nt']],
+  ['ae', '有害事象・支持療法', '#D08A5C', ['ae', 'dm', 'tl']],
+  ['lym', 'リンパ腫', '#8C7CC0', ['ml', 'fl', 'cl', 'hl', 'at', 'lr']],
+  ['mye', '骨髄系腫瘍（CML・MDS・MPN）', '#C9718A', ['cm', 'cq', 'md', 'pm']],
+  ['mm', '多発性骨髄腫', '#5FA08A', ['mm', 'mt', 'mr']],
+  ['tx', '移植・細胞療法', '#5E9DB0', ['hc', 'cd', 'ct']],
+  ['solid', '固形がん', '#9A8F7A', ['rc']],
+  ['other', 'その他', '#A49DB0', []],
+];
+const CAT_KEY = 'medical-cat', CAT_FOLD_KEY = 'medical-cat-fold';
+const catOf = {};
+CATS.forEach(([k, , , ids]) => ids.forEach(id => { catOf[id] = k; }));
+cards().forEach(c => { c.dataset.cat = catOf[c.id] || 'other'; });
+const catFold = new Set((() => { try { const a = JSON.parse(localStorage.getItem(CAT_FOLD_KEY) || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; } })());
+const catOn = () => !document.body.classList.contains('nocat');
+const CAT_HEADS = CATS.map(([k, name, col]) => {
+  const h = document.createElement('button');
+  h.type = 'button'; h.className = 'grp'; h.dataset.cat = k;
+  h.innerHTML = `<i style="background:${col}"></i><span>${name}</span><small></small><em aria-hidden="true"></em>`;
+  h.addEventListener('click', () => {                             // 見出しのタップで折りたたむ／開く（端末に保存）
+    if (catFold.has(k)) catFold.delete(k); else catFold.add(k);
+    try { localStorage.setItem(CAT_FOLD_KEY, JSON.stringify([...catFold])); } catch (e) {}
+    layoutCats();
+  });
+  return h;
+});
+function layoutCats() {                                           // 今の並び順を保ったまま、区切りごとに見出し → ツールの順に置き直す
+  const cs = cards();
+  if (!catOn()) { CAT_HEADS.forEach(h => h.remove()); cs.forEach(c => c.classList.remove('cf')); return; }
+  for (const h of CAT_HEADS) {
+    const k = h.dataset.cat, mine = cs.filter(c => c.dataset.cat === k), f = catFold.has(k);
+    if (!mine.length) { h.remove(); continue; }
+    h.querySelector('small').textContent = mine.length;
+    h.classList.toggle('fold', f); h.setAttribute('aria-expanded', String(!f));
+    main.appendChild(h);
+    mine.forEach(c => { c.classList.toggle('cf', f); main.appendChild(c); });
+  }
+}
+function catUnfold(card) {                                        // 折りたたんだ区切りのツールを（検索などから）開くときは区切りを開く
+  const k = card.dataset.cat;
+  if (!catOn() || !catFold.has(k)) return;
+  catFold.delete(k);
+  try { localStorage.setItem(CAT_FOLD_KEY, JSON.stringify([...catFold])); } catch (e) {}
+  layoutCats();
+}
+try { if (localStorage.getItem(CAT_KEY) === '0') document.body.classList.add('nocat'); } catch (e) {}
+
+// 初期の並び順はカテゴリの順（どのカテゴリにもないツールは HTML の順で末尾）
+const DEFAULT_ORDER = [...CATS.flatMap(g => g[3]), ...cards().map(c => c.id).filter(id => !catOf[id])].filter(id => $(id));
+const setOrder = ids => { ids.forEach(id => { const c = $(id); if (c) main.appendChild(c); }); layoutCats(); };
 const saveOrder = () => { try { localStorage.setItem(ORDER_KEY, JSON.stringify(cards().map(c => c.id))); } catch (e) {} };
 try {
   const o = JSON.parse(localStorage.getItem(ORDER_KEY) || 'null');
@@ -7571,15 +7637,16 @@ try {
     if (!o.includes('bw') && o.includes('nt')) o.splice(o.indexOf('nt'), 0, 'bw');
     // CD34陽性細胞数の追加時（2026-11-30）は、既存の並び順でも HCT-CI の後に入れる。
     if (!o.includes('cd') && o.includes('hc')) o.splice(o.indexOf('hc') + 1, 0, 'cd');
-    setOrder([...o, ...DEFAULT_ORDER.filter(id => !o.includes(id))]);   // その他の新項目は末尾に
-  }
-} catch (e) {}
+    setOrder([...o, ...DEFAULT_ORDER.filter(id => !o.includes(id))]);   // その他の新項目は末尾に（カテゴリ表示ではその区切りの末尾）
+  } else setOrder(DEFAULT_ORDER);
+} catch (e) { setOrder(DEFAULT_ORDER); }
 cards().forEach(c => {
   const mv = document.createElement('div');
   mv.className = 'mv';
   mv.innerHTML = '<button type="button" aria-label="上へ">▲</button><button type="button" aria-label="下へ">▼</button>';
-  mv.children[0].addEventListener('click', () => { const p = c.previousElementSibling; if (p) { main.insertBefore(c, p); saveOrder(); } });
-  mv.children[1].addEventListener('click', () => { const n = c.nextElementSibling; if (n) { main.insertBefore(n, c); saveOrder(); } });
+  // 見出しを越えては動かさない（区切りの中だけで動く）
+  mv.children[0].addEventListener('click', () => { const p = c.previousElementSibling; if (p && p.classList.contains('card')) { main.insertBefore(c, p); saveOrder(); } });
+  mv.children[1].addEventListener('click', () => { const n = c.nextElementSibling; if (n && n.classList.contains('card')) { main.insertBefore(n, c); saveOrder(); } });
   c.appendChild(mv);
 });
 $('sortbtn').addEventListener('click', () => {
@@ -7588,6 +7655,15 @@ $('sortbtn').addEventListener('click', () => {
   $('sortbtn').setAttribute('aria-label', on ? '並べ替えを完了' : '並べ替え');
 });
 $('sortreset').addEventListener('click', () => { setOrder(DEFAULT_ORDER); saveOrder(); });
+const catBtnText = () => { $('sortcat').textContent = catOn() ? 'カテゴリの区切りを外す' : 'カテゴリで区切る'; };
+$('sortcat').addEventListener('click', () => {
+  const on = !catOn();
+  document.body.classList.toggle('nocat', !on);
+  try { localStorage.setItem(CAT_KEY, on ? '1' : '0'); } catch (e) {}
+  layoutCats(); catBtnText();
+  if (on) saveOrder();                                            // 区切ると並びが区切りごとにまとまるので、その順を保存
+});
+catBtnText();
 
 /* ---------- 使用頻度（端末内に保存。並べ替えの「使用頻度順に並べる」で使う） ---------- */
 // localStorage `medical-usage` = { ツールid: { 日番号（UTC の通算日）: 開いた回数 } }。USAGE_DAYS 日より古い分は記録のたびに消す。
@@ -7614,7 +7690,7 @@ $('sortfreq').addEventListener('click', () => {
   // 回数の多い順。同じ回数・使っていないツールは今の並びの順を保つ
   setOrder(cur.map((id, i) => [id, n[id] || 0, i]).sort((a, b) => b[1] - a[1] || a[2] - b[2]).map(x => x[0]));
   saveOrder();
-  toast(`直近${USAGE_DAYS}日に開いた回数の多い順に並べました`);
+  toast(catOn() ? `区切りごとに、直近${USAGE_DAYS}日に開いた回数の多い順に並べました` : `直近${USAGE_DAYS}日に開いた回数の多い順に並べました`);
 });
 
 /* ---------- 長押しドラッグで並べ替え（タイル・リストとも） ---------- */
@@ -7630,6 +7706,7 @@ function reorderAt(x, y) {
   const t = document.elementFromPoint(x, y)?.closest('main > .card');
   c.style.pointerEvents = '';
   if (!t || t === c || t.classList.contains('dragging')) return;
+  if (catOn() && t.dataset.cat !== c.dataset.cat) return;         // カテゴリ表示では区切りを越えて動かさない
   const all = cards();
   main.insertBefore(c, all.indexOf(c) < all.indexOf(t) ? t.nextSibling : t);
 }
@@ -8144,7 +8221,7 @@ const SR_FEAT = [                                                  // ヘッダ�
   ['help-fr', '施設の基準値', 'しせつ きじゅんち 基準値 基準範囲 正常値 ULN LLN 基準上限 基準下限 施設値 既定 JCCLS LDH'],
   ['fbbtn', '要望・報告', 'ようぼう ほうこく 要望 不具合 バグ 報告 間違い 誤り 指摘 問い合わせ フィードバック 意見 追加してほしい'],
   ['viewbtn', '表示の切り替え', 'アイコン表示 リスト表示 タイル 一覧'],
-  ['sortbtn', '並べ替え', 'ならべかえ 並び順 順番 移動 ドラッグ 使用頻度 よく使う順 頻度順'],
+  ['sortbtn', '並べ替え', 'ならべかえ 並び順 順番 移動 ドラッグ 使用頻度 よく使う順 頻度順 カテゴリ 区切り 分類 見出し 折りたたみ'],
 ];
 const SR_PICK = ['rx-drug', 'gm-drug', 'dm-reg', 'ct-drug', 'tl-dz', 'ae-sym'];   // 選ぶとツールの選択欄に入れる項目
 const SR_RECENT_KEY = 'medical-search-recent';
@@ -8286,6 +8363,7 @@ function srRender() {
 }
 function srFlash(el) { el.classList.remove('sr-flash'); void el.offsetWidth; el.classList.add('sr-flash'); setTimeout(() => el.classList.remove('sr-flash'), 2100); }
 function srOpenCard(card, scroll) {
+  catUnfold(card);
   if (document.body.classList.contains('sorting')) $('sortbtn').click();
   if (document.body.classList.contains('tiles')) enterFocus(card);
   else { card.classList.add('open'); if (scroll) setTimeout(() => card.scrollIntoView({ behavior: 'smooth', block: 'start' }), 50); }
