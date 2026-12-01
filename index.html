@@ -113,8 +113,9 @@
   .sr-note { font-size: 11px; color: var(--sub); margin: 12px 4px 0; line-height: 1.5; }
   .sr-flash { animation: srflash 2s ease-out; border-radius: 10px; }
   @keyframes srflash { 0%, 45% { box-shadow: 0 0 0 3px #9CC2EE; background-color: #EAF2FC; } 100% { box-shadow: 0 0 0 3px rgba(156, 194, 238, 0); } }
-  #sortreset { display: none; margin: 4px 20px 0; }
-  body.sorting #sortreset { display: inline-block; }
+  #sortreset, #sortfreq { display: none; margin: 8px 0 0 20px; padding: 6px 12px; border-radius: 999px; background: #fff; font-weight: 600; }
+  #sortfreq { margin-left: 6px; }
+  body.sorting #sortreset, body.sorting #sortfreq { display: inline-block; }
   .card { position: relative; }
   .mv { display: none; position: absolute; right: 12px; top: 50%; transform: translateY(-50%); gap: 6px; }
   .mv button { all: unset; width: 38px; height: 38px; border-radius: 12px; background: #F4F0F6; display: grid; place-items: center;
@@ -494,7 +495,7 @@
 <body>
 <header>
   <div class="hrow">
-    <h1>Medi<span>Cal</span><em>for Hematologist</em><small id="build">ver 2.22<br>最終更新 2026-12-01 20:07</small></h1>
+    <h1>Medi<span>Cal</span><em>for Hematologist</em><small id="build">ver 2.23<br>最終更新 2026-12-01 20:16</small></h1>
     <div class="hright">
       <div class="icons">
         <button class="icbtn" id="casebtn" type="button" aria-label="症例リスト">
@@ -550,7 +551,7 @@
   </div>
   <p class="cur" id="curcase"></p>
   <p id="sorthint">長押しして、そのままドラッグで移動できます（リスト表示では ▲▼ でも移動可）</p>
-  <button class="reset" id="sortreset" type="button">初期の並び順に戻す</button>
+  <button class="reset" id="sortreset" type="button">初期の並び順に戻す</button><button class="reset" id="sortfreq" type="button">使用頻度順に並べる</button>
 </header>
 <button type="button" class="backbar" id="backbtn">← 一覧に戻る<small>（右へスワイプでも戻れます）</small></button>
 
@@ -2759,6 +2760,7 @@
     <h4>並べ替え</h4>
     <ul>
       <li>ツール（アイコン）を長押しすると持ち上がるので、そのままドラッグして好きな位置で離します。並べ替えボタン（上下の矢印の丸いボタン）を押すとアイコンが揺れ、短い長押しで動かせます（リスト表示では ▲▼ でも移動可）。順番はこの端末に保存されます。「完了」で終了、「初期の並び順に戻す」で元に戻ります。</li>
+      <li>並べ替え中の「使用頻度順に並べる」を押すと、この端末で直近60日に開いた回数の多い順に並べ直します（同じ回数・使っていないツールは今の順のまま）。押したときに1回並べるだけで、その後に勝手に並びが変わることはありません。並べた後も長押しで動かせます。回数はツールを開いたときにこの端末にだけ記録され、外には送りません。</li>
     </ul>
 
     <h4>要望・報告</h4>
@@ -7587,6 +7589,34 @@ $('sortbtn').addEventListener('click', () => {
 });
 $('sortreset').addEventListener('click', () => { setOrder(DEFAULT_ORDER); saveOrder(); });
 
+/* ---------- 使用頻度（端末内に保存。並べ替えの「使用頻度順に並べる」で使う） ---------- */
+// localStorage `medical-usage` = { ツールid: { 日番号（UTC の通算日）: 開いた回数 } }。USAGE_DAYS 日より古い分は記録のたびに消す。
+const USAGE_KEY = 'medical-usage', USAGE_DAYS = 60;
+const usageDay = (t = Date.now()) => Math.floor(t / 86400000);
+const usageData = () => { try { const o = JSON.parse(localStorage.getItem(USAGE_KEY) || '{}'); return o && typeof o === 'object' && !Array.isArray(o) ? o : {}; } catch (e) { return {}; } };
+function usageLog(id) {                                           // ツールを開いたときに呼ぶ（srRecent から）
+  const d = usageDay(), from = d - USAGE_DAYS + 1, o = usageData();
+  for (const k of Object.keys(o)) {
+    for (const day of Object.keys(o[k] || {})) if (+day < from) delete o[k][day];
+    if (!o[k] || !Object.keys(o[k]).length) delete o[k];
+  }
+  (o[id] = o[id] || {})[d] = (o[id][d] || 0) + 1;
+  try { localStorage.setItem(USAGE_KEY, JSON.stringify(o)); } catch (e) {}
+}
+function usageCounts() {                                          // 直近 USAGE_DAYS 日の回数 { id: 回数 }
+  const from = usageDay() - USAGE_DAYS + 1, o = usageData(), r = {};
+  for (const [k, days] of Object.entries(o)) r[k] = Object.entries(days || {}).reduce((s, [day, n]) => s + (+day >= from ? +n || 0 : 0), 0);
+  return r;
+}
+$('sortfreq').addEventListener('click', () => {
+  const n = usageCounts(), cur = cards().map(c => c.id);
+  if (!cur.some(id => n[id] > 0)) { toast('まだ使用の記録がありません（ツールを開くと記録されます）'); return; }
+  // 回数の多い順。同じ回数・使っていないツールは今の並びの順を保つ
+  setOrder(cur.map((id, i) => [id, n[id] || 0, i]).sort((a, b) => b[1] - a[1] || a[2] - b[2]).map(x => x[0]));
+  saveOrder();
+  toast(`直近${USAGE_DAYS}日に開いた回数の多い順に並べました`);
+});
+
 /* ---------- 長押しドラッグで並べ替え（タイル・リストとも） ---------- */
 let press = null, drag = null, dragJustEnded = false;
 const LIFT = { sort: 180, normal: 450 };                          // 長押しと判定するまでの時間（ms）
@@ -8114,7 +8144,7 @@ const SR_FEAT = [                                                  // ヘッダ�
   ['help-fr', '施設の基準値', 'しせつ きじゅんち 基準値 基準範囲 正常値 ULN LLN 基準上限 基準下限 施設値 既定 JCCLS LDH'],
   ['fbbtn', '要望・報告', 'ようぼう ほうこく 要望 不具合 バグ 報告 間違い 誤り 指摘 問い合わせ フィードバック 意見 追加してほしい'],
   ['viewbtn', '表示の切り替え', 'アイコン表示 リスト表示 タイル 一覧'],
-  ['sortbtn', '並べ替え', 'ならべかえ 並び順 順番 移動 ドラッグ'],
+  ['sortbtn', '並べ替え', 'ならべかえ 並び順 順番 移動 ドラッグ 使用頻度 よく使う順 頻度順'],
 ];
 const SR_PICK = ['rx-drug', 'gm-drug', 'dm-reg', 'ct-drug', 'tl-dz', 'ae-sym'];   // 選ぶとツールの選択欄に入れる項目
 const SR_RECENT_KEY = 'medical-search-recent';
@@ -8213,7 +8243,8 @@ function srScore(c, terms) {
   return sc;
 }
 const srRecentIds = () => { try { const a = JSON.parse(localStorage.getItem(SR_RECENT_KEY) || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; } };
-function srRecent(id) {
+function srRecent(id) {                                          // ツールを開くたびに呼ばれる（タイル・リスト・検索）。使用頻度もここで数える
+  usageLog(id);
   try { localStorage.setItem(SR_RECENT_KEY, JSON.stringify([id, ...srRecentIds().filter(x => x !== id)].slice(0, 6))); } catch (e) {}
 }
 let srShown = [];
