@@ -40,6 +40,7 @@
     --hl: #F0E3F5;   --hl-d: #865494;
     --at: #F8E5E1;   --at-d: #9F5E57;
     --md: #F5DFE7;   --md-d: #9D536C;
+    --am: #E0EEE8;   --am-d: #44796F;
     --pm: #E1EDE0;   --pm-d: #4D785B;
     --hc: #F4E7CF;   --hc-d: #87653F;
     --ae: #E7ECD6;   --ae-d: #5E6E35;
@@ -227,11 +228,12 @@
   .hl .ico { background: var(--hl); }  .hl { --acc: var(--hl-d); --tint: var(--hl); }
   .at .ico { background: var(--at); }  .at { --acc: var(--at-d); --tint: var(--at); }
   .md .ico { background: var(--md); }  .md { --acc: var(--md-d); --tint: var(--md); }
+  .am .ico { background: var(--am); }  .am { --acc: var(--am-d); --tint: var(--am); }
   .pm .ico { background: var(--pm); }  .pm { --acc: var(--pm-d); --tint: var(--pm); }
   .hc .ico { background: var(--hc); }  .hc { --acc: var(--hc-d); --tint: var(--hc); }
-  :is(.hl, .at, .md, .pm, .hc) .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  :is(.hl, .at, .md, .pm, .hc) select { min-width: 0; text-overflow: ellipsis; }
-  :is(.hl, .at, .md, .pm, .hc) .res { min-width: 0; overflow-wrap: anywhere; }
+  :is(.hl, .at, .md, .am, .pm, .hc) .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  :is(.hl, .at, .md, .am, .pm, .hc) select { min-width: 0; text-overflow: ellipsis; }
+  :is(.hl, .at, .md, .am, .pm, .hc) .res { min-width: 0; overflow-wrap: anywhere; }
   .hc .hc-history { grid-template-columns: minmax(0, 1fr); gap: 6px; }
   .hc-history .chk span { display: block; border-radius: 12px; }
   .hc .chk b { font-weight: inherit; }
@@ -508,7 +510,7 @@
 <body>
 <header>
   <div class="hrow">
-    <h1>Medi<span>Cal</span><em>for Hematologist</em><small id="build">ver 2.22<br>最終更新 2026-12-01 21:17</small></h1>
+    <h1>Medi<span>Cal</span><em>for Hematologist</em><small id="build">ver 2.23<br>最終更新 2026-12-02 18:43</small></h1>
     <div class="hright">
       <div class="icons">
         <button class="icbtn" id="casebtn" type="button" aria-label="症例リスト">
@@ -1725,6 +1727,95 @@
   </div>
 </section>
 
+<section class="card am" id="am">
+  <button class="head" type="button">
+    <div class="ico">
+      <svg viewBox="0 0 64 64" aria-hidden="true">
+        <!-- 薄い細胞質に包まれた大きな核と核小体 -->
+        <path d="M32 8c13 0 23 8 24 21 2 14-6 24-20 26C21 57 9 49 8 35 7 21 18 9 32 8Z" fill="#C3E4DA" stroke="#5A9387" stroke-width="2.1"/>
+        <path d="M33 15c10 0 18 7 18 17 0 10-7 17-17 17-11 0-19-5-19-15 0-10 7-18 18-19Z" fill="#B5ACDA" stroke="#7869A1" stroke-width="1.8"/>
+        <ellipse cx="28" cy="29" rx="4.3" ry="3.4" fill="#E9DEF5" transform="rotate(-28 28 29)"/>
+        <ellipse cx="39" cy="37" rx="3.5" ry="2.8" fill="#E9DEF5" transform="rotate(18 39 37)"/>
+        <path d="M13 27c1-3 3-6 6-8" fill="none" stroke="#F7FFFC" stroke-width="2.3" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div class="ttl"><b>AML&#8203;病型・リスク分類</b><small>急性骨髄性白血病 ・ ELN 2022 ・ ELN 2024</small></div>
+    <svg class="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+  </button>
+  <div class="body">
+    <div class="resets"><span class="rl">入力値をクリア</span><button class="reset" type="button">このツールだけ</button><button class="reset all" type="button">症例全体</button></div>
+    <h3>染色体・融合遺伝子</h3>
+    <div class="grid">
+      <label class="f full">反復性の転座・融合遺伝子<select id="am-fus">
+        <option value="">未検査</option>
+        <option value="none">なし（下のいずれもない）</option>
+        <option value="runx1">t(8;21)/RUNX1::RUNX1T1</option>
+        <option value="cbfb">inv(16) または t(16;16)/CBFB::MYH11</option>
+        <option value="pml">t(15;17)/PML::RARA（APL）</option>
+        <option value="mllt3">t(9;11)/MLLT3::KMT2A</option>
+        <option value="kmt2a">その他の KMT2A 再構成 t(v;11q23.3)（KMT2A-PTD は含めない）</option>
+        <option value="dek">t(6;9)/DEK::NUP214</option>
+        <option value="bcr">t(9;22)/BCR::ABL1</option>
+        <option value="kat6a">t(8;16)/KAT6A::CREBBP</option>
+        <option value="inv3">inv(3) または t(3;3)/GATA2, MECOM</option>
+        <option value="mecom">その他の MECOM 再構成 t(3q26.2;v)</option>
+        <option value="oth">その他の転座・逆位（上記以外）</option>
+      </select></label>
+      <label class="f full">核型（G分染法）<select id="am-kary"><option value="">未検査</option><option value="1">実施</option></select></label>
+    </div>
+    <div id="am-kary-detail" hidden>
+      <div class="checks sub">
+        <label class="chk"><input type="checkbox" id="am-k5"><span>−5 または del(5q)</span></label>
+        <label class="chk"><input type="checkbox" id="am-k7"><span>−7</span></label>
+        <label class="chk"><input type="checkbox" id="am-k17"><span>−17 または 17p の異常（abn(17p)）</span></label>
+        <label class="chk"><input type="checkbox" id="am-kck"><span>複雑核型</span></label>
+        <label class="chk"><input type="checkbox" id="am-kmk"><span>モノソミー核型</span></label>
+      </div>
+      <p class="note">複雑核型は、ほかに病型を規定する反復性の遺伝子異常がない状態での、互いに無関係な3つ以上の染色体異常。構造異常を伴わない3つ以上のトリソミー（ポリソミー）だけの高二倍体は含めない。モノソミー核型は、異なる2つ以上のモノソミー（X・Y の欠失を除く）、または1つの常染色体モノソミーと1つ以上の構造異常（CBF-AML を除く）。</p>
+    </div>
+    <h3>遺伝子変異</h3>
+    <div class="grid heme-genes">
+      <label class="f">NPM1<select class="heme-test" id="am-g-npm1"><option value="">未検査</option><option value="0">陰性</option><option value="1">陽性</option></select></label>
+      <label class="f">FLT3-ITD<select class="heme-test" id="am-g-flt3itd"><option value="">未検査</option><option value="0">陰性</option><option value="1">陽性</option></select></label>
+      <label class="f">TP53<select class="heme-test" id="am-g-tp53"><option value="">未検査</option><option value="0">陰性</option><option value="1">陽性</option></select></label>
+      <label class="f full" id="am-tp53-detail" hidden>TP53 の VAF %<input type="number" inputmode="decimal" min="0" max="100" step="any" id="am-tp53vaf"></label>
+      <label class="f full">CEBPA（bZIP の in-frame 変異）<select class="heme-test" id="am-g-cebpa"><option value="">未検査</option><option value="0">陰性</option><option value="1">陽性</option></select></label>
+    </div>
+    <p class="note">CEBPA は bZIP 領域の in-frame 変異（単アレル・両アレルを問わない）だけを陽性とする。それ以外の CEBPA 変異は陰性として入力。</p>
+    <h4 class="sublbl">骨髄異形成関連（MR）遺伝子</h4>
+    <div class="grid heme-genes">
+      <label class="f">ASXL1<select class="heme-test" id="am-g-asxl1"><option value="">未検査</option><option value="0">陰性</option><option value="1">陽性</option></select></label>
+      <label class="f">BCOR<select class="heme-test" id="am-g-bcor"><option value="">未検査</option><option value="0">陰性</option><option value="1">陽性</option></select></label>
+      <label class="f">EZH2<select class="heme-test" id="am-g-ezh2"><option value="">未検査</option><option value="0">陰性</option><option value="1">陽性</option></select></label>
+      <label class="f">RUNX1<select class="heme-test" id="am-g-runx1"><option value="">未検査</option><option value="0">陰性</option><option value="1">陽性</option></select></label>
+      <label class="f">SF3B1<select class="heme-test" id="am-g-sf3b1"><option value="">未検査</option><option value="0">陰性</option><option value="1">陽性</option></select></label>
+      <label class="f">SRSF2<select class="heme-test" id="am-g-srsf2"><option value="">未検査</option><option value="0">陰性</option><option value="1">陽性</option></select></label>
+      <label class="f">STAG2<select class="heme-test" id="am-g-stag2"><option value="">未検査</option><option value="0">陰性</option><option value="1">陽性</option></select></label>
+      <label class="f">U2AF1<select class="heme-test" id="am-g-u2af1"><option value="">未検査</option><option value="0">陰性</option><option value="1">陽性</option></select></label>
+      <label class="f">ZRSR2<select class="heme-test" id="am-g-zrsr2"><option value="">未検査</option><option value="0">陰性</option><option value="1">陽性</option></select></label>
+    </div>
+    <h4 class="sublbl">その他の遺伝子</h4>
+    <div class="grid heme-genes">
+      <label class="f">IDH1<select class="heme-test" id="am-g-idh1"><option value="">未検査</option><option value="0">陰性</option><option value="1">陽性</option></select></label>
+      <label class="f">IDH2<select class="heme-test" id="am-g-idh2"><option value="">未検査</option><option value="0">陰性</option><option value="1">陽性</option></select></label>
+      <label class="f">DDX41<select class="heme-test" id="am-g-ddx41"><option value="">未検査</option><option value="0">陰性</option><option value="1">陽性</option></select></label>
+      <label class="f">NRAS<select class="heme-test" id="am-g-nras"><option value="">未検査</option><option value="0">陰性</option><option value="1">陽性</option></select></label>
+      <label class="f">KRAS<select class="heme-test" id="am-g-kras"><option value="">未検査</option><option value="0">陰性</option><option value="1">陽性</option></select></label>
+    </div>
+    <button class="addl" type="button" id="am-allneg">未検査をすべて陰性にする</button>
+    <h3>治療歴</h3>
+    <div class="grid">
+      <label class="f full">HMA（アザシチジン・デシタビン）の前治療<select id="am-hma"><option value="0">なし</option><option value="1">あり</option></select></label>
+    </div>
+    <div class="results">
+      <div class="res full txt" id="r-am-eln22"></div>
+      <div class="res full txt" id="r-am-eln24"></div>
+    </div>
+    <p class="note">ELN 2022 は強力化学療法を受けた患者のデータに基づく。MRD の結果で治療中にリスク区分が変わりうる（Döhner H, et al. Blood 2022;140:1345, Table 6）。</p>
+    <p class="note">ELN 2024 は、HMA 単剤、HMA＋ベネクレクスタ（ベネトクラクス）、またはビダーザ（アザシチジン）＋ティブソボ（イボシデニブ。IDH1 変異）で治療する新規診断 AML が対象。HMA の前治療歴があれば適用しない。先行する MPN や HMA 治療歴のある MDS からの AML では有用性が限られる。転座・逆位などのまれな群ではデータが不足している。低用量シタラビン＋ベネクレクスタ（ベネトクラクス）は原著で扱っていない（Döhner H, et al. Blood 2024;144:2169, Table 1）。</p>
+  </div>
+</section>
+
 <section class="card pm" id="pm">
   <button class="head" type="button">
     <div class="ico">
@@ -2792,6 +2883,7 @@
       <li><b>CHLリスク分類</b> I〜II 期は各分類の領域数と、胸郭の最大内径・第5・6胸椎の高さの内径を分けて入力します。III〜IV 期と GHSG で進行期に該当する IIB 期は IPS を表示します。</li>
       <li><b>ATL病型分類</b> 血算・LDH・補正Ca と、ATL 病変の部位・組織で確認した部位を入力します。フローチャートで病型を判定し、該当する予後指標を表示します。組織で確認していない病変で判定したときは「組織未確認」と出るので、生検で確認してください。</li>
       <li><b>MDS病型・リスク分類</b> 診断時・治療前の値を入力します。病型分類（WHO 2022・ICC 2022・WHO 2017）には骨髄・末梢血の芽球と核型が必要です。異形成の系統数や遺伝子所見などを入力すると、病型の判定に反映されます。IPSS-M は遺伝子ごとに陰性・陽性・未検査を選ぶと、欠測を補ったスコアと群の範囲を表示します。</li>
+      <li><b>AML病型・リスク分類</b> 診断時の融合遺伝子・核型・遺伝子変異と HMA の前治療歴を入力します。強力化学療法は ELN 2022、強度を下げた治療は ELN 2024 の区分を参照します。未検査で区分が変わりうるときは、出うる区分と確認が必要な項目を表示します。</li>
       <li><b>PMFリスク分類</b> HMR 遺伝子ごとに検査結果を選ぶと、未検査の項目に応じてスコアの範囲を表示します。PV・ET 後の骨髄線維症では MYSEC-PM に二次性骨髄線維症の診断時年齢を使います。</li>
       <li><b>MLリスク分類</b>：IPI 系は上の欄、FLIPI・MIPI は下の欄を追加で入れます（年齢・LDH・病期などは共用）。</li>
       <li><b>ML治療効果判定</b>：Lugano 分類で判定します。上の切り替えで PET-CT と CT を選びます。PET-CT は、治療前に病変があった部位のうち<b>今回の PET で最も集積が高い部位</b>の SUVmax と、今回の肝・縦隔の SUVmax を入れると、Deauville スコアを自動で付けて判定します（肝以下なら CMR の範囲）。視覚評価と違うときはスコアを手で選びます。4・5 のときだけ治療前の PET と比べた集積の変化を選びます。新たな集積・骨髄も選ぶと CMR／PMR／NMR／PMD が確定します（治療終了時の PMR は残存病変として赤）。CT は標的病変（最大6個）の長径・短径を治療前と現在で入れます（cm）。いったん縮小した後の再増大を PD と判定するときは「＋ 最小時を追加」で最小時も入れます。</li>
@@ -6170,6 +6262,249 @@ function calcMD() {
       outside || best !== worst ? 'warn' : scores.mean > 0 ? 'alert' : '');
 }
 
+/* ---------- AML 遺伝子リスク分類 ---------- */
+const AML_MR_GENES = ['asxl1', 'bcor', 'ezh2', 'runx1', 'sf3b1', 'srsf2', 'stag2', 'u2af1', 'zrsr2'];
+const AML_ELN24_GENES = ['tp53', 'ddx41', 'idh1', 'flt3itd', 'nras', 'kras'];
+const AML_KARYOTYPE = {
+  k5: '−5 or del(5q)', k7: '−7', k17: '−17/abn(17p)', kck: 'Complex karyotype', kmk: 'Monosomal karyotype'
+};
+const AML_RISKS = { fav: ['良好', 'Favorable'], int: ['中間', 'Intermediate'], adv: ['不良', 'Adverse'] };
+const AML_APL = 'APL は ELN 2022 のリスク分類の対象外（APL の ELN 勧告に従う）';
+const AML_ELN22_CONTEXT = '初診時の遺伝学的リスク。主に強力化学療法を受けた患者のデータに基づき、治療中は MRD で見直されうる。';
+const AML_ELN24_CONTEXT = '強度を下げた治療（HMA 単剤・HMA＋ベネトクラクス・AZA＋IVO）を想定。';
+// ELN 2022 Table 6 脚注 a の閾値。ELN 2024 では低 VAF の注記のみに使う。
+const AML_TP53_THRESHOLD = 10;
+const amlGeneLabel = key => key === 'flt3itd' ? 'FLT3-ITD' : key.toUpperCase();
+const amlGeneChoices = (g, keys) => keys.filter(key => g[key] === '').map(key =>
+  [[amlGeneLabel(key)], ['0', '1'].map(value => ({ g: { [key]: value } }))]);
+
+// 未検査項目の候補を展開し、ほかの条件が同じ場合に区分を変える項目を特定する。
+function amlExpand(x, fields, classify) {
+  const outcomes = new Set(), relevant = new Set(), matches = [];
+  function visit(input, depth) {
+    if (depth === fields.length) {
+      const result = classify(input);
+      const key = result.cats.join('/');
+      outcomes.add(key);
+      matches.push(result);
+      return [key];
+    }
+    const [, variants] = fields[depth];
+    const groups = variants.map(patch => {
+      const next = { ...input, ...patch, g: { ...input.g, ...patch.g } };
+      return visit(next, depth + 1);
+    });
+    if (groups.slice(1).some(group => group.some((key, i) => key !== groups[0][i]))) relevant.add(depth);
+    return groups.flat();
+  }
+  visit(x, 0);
+  const possible = new Set([...outcomes].flatMap(key => key.split('/')));
+  const cats = Object.keys(AML_RISKS).filter(cat => possible.has(cat));
+  const rows = matches.map(m => m.row.split('\n'));
+  const common = rows[0].filter(row => rows.every(rs => rs.includes(row)));
+  const notes = matches[0].notes.filter(note => matches.every(m => m.notes.includes(note)));
+  if (outcomes.size > 1) {
+    const unexamined = fields.flatMap(([labels], i) => relevant.has(i) ? labels : []);
+    return { cats, row: common.join('\n'), notes, unexamined };
+  }
+  const row = common.length ? common.join('\n') : '該当しうる行：' + [...new Set(rows.flat())].join(' ／ ');
+  return { cats, row, notes };
+}
+
+// Döhner H, et al. Blood 2022;140:1345（Table 6・脚注、Genetic risk classification の本文）。
+function amlEln2022(x) {
+  if (x.fus === 'pml') return { cats: [], row: '', notes: [AML_APL, AML_ELN22_CONTEXT] };
+
+  const fields = [];
+  if (x.fus === '') fields.push([['反復性の転座・融合遺伝子'], ['none', 'runx1', 'mllt3', 'dek'].map(fus => ({ fus }))]);
+  if (x.kary === '') {
+    const normal = { kary: '1', k5: false, k7: false, k17: false, kck: false, kmk: false };
+    fields.push([['核型'], [normal, { ...normal, k7: true }]]);
+  }
+  fields.push(...amlGeneChoices(x.g, ['npm1', 'flt3itd', 'cebpa']));
+  // 5 と 50 は VAF 閾値の両側を試すための代表値。
+  if (x.g.tp53 === '') {
+    fields.push([['TP53'], [{ g: { tp53: '0' } }, ...[5, 50].map(tp53vaf => ({ g: { tp53: '1' }, tp53vaf }))]]);
+  } else if (x.g.tp53 === '1' && x.tp53vaf == null) {
+    fields.push([['TP53 の VAF'], [5, 50].map(tp53vaf => ({ tp53vaf }))]);
+  }
+  // MR はいずれか1つで区分が変わるため、未検査群から1つだけ陽性にすれば全組み合わせを代表できる。
+  const missingMR = AML_MR_GENES.filter(key => x.g[key] === '');
+  if (missingMR.length && !AML_MR_GENES.some(key => x.g[key] === '1')) {
+    fields.push([missingMR.map(amlGeneLabel), [{}, { g: { [missingMR[0]]: '1' } }]]);
+  }
+  const result = amlExpand(x, fields, amlEln2022Known);
+  if (x.g.tp53 === '1' && x.tp53vaf != null && x.tp53vaf < AML_TP53_THRESHOLD) {
+    result.notes.push('VAF <10% の TP53 変異は不良に数えない（脚注）。');
+  }
+  result.notes.push(AML_ELN22_CONTEXT);
+  return result;
+}
+
+const AML_ELN22_FUS = {
+  runx1: 't(8;21)/RUNX1::RUNX1T1',
+  cbfb: 'inv(16) or t(16;16)/CBFB::MYH11',
+  mllt3: 't(9;11)/MLLT3::KMT2A',
+  kmt2a: 't(v;11q23.3)/KMT2A-rearranged',
+  dek: 't(6;9)/DEK::NUP214',
+  bcr: 't(9;22)/BCR::ABL1',
+  kat6a: 't(8;16)/KAT6A::CREBBP',
+  inv3: 'inv(3) or t(3;3)/GATA2, MECOM',
+  mecom: 't(3q26.2;v)/MECOM-rearranged'
+};
+function amlEln2022Known(x) {
+  const { fus, g } = x;
+  const tp53a = g.tp53 === '1' && x.tp53vaf >= AML_TP53_THRESHOLD;
+  const flt3 = g.flt3itd === '1';
+  const mr = AML_MR_GENES.filter(key => g[key] === '1');
+  const cyto = Object.keys(AML_KARYOTYPE).filter(key => x.kary === '1' && x[key]);
+  const cytoRows = keys => keys.map(key => AML_KARYOTYPE[key]);
+  const mrNote = 'MR 遺伝子変異が併存しても良好リスクの病型では区分を変えない（脚注‡‡）。';
+  const tp53Rows = tp53a ? ['Mutated TP53'] : [];
+  const result = (cats, rows, notes = []) => ({ cats, row: rows.join('\n'), notes });
+
+  if (fus === 'runx1' || fus === 'cbfb') {
+    const adverse = [...tp53Rows, ...cytoRows(cyto.filter(key => key !== 'kck' && key !== 'kmk'))];
+    const notes = ['KIT・FLT3 変異が併存しても区分を変えない（脚注‡）。', mrNote];
+    if (cyto.includes('kck') || cyto.includes('kmk')) notes.push('CBF-AML は定義上、複雑核型・モノソミー核型に数えない。');
+    return result(adverse.length ? ['fav', 'adv'] : ['fav'], [AML_ELN22_FUS[fus], ...adverse], notes);
+  }
+  if (fus === 'mllt3') {
+    const adverse = cytoRows(cyto.filter(key => key !== 'kck'));
+    const notes = ['t(9;11) は併存するまれな不良遺伝子変異より優先する（脚注¶）。'];
+    if (cyto.includes('kck')) notes.push('t(9;11) は病型を規定する異常なので、定義上の複雑核型に当たらない。');
+    return result(adverse.length ? ['int', 'adv'] : ['int'], [AML_ELN22_FUS[fus], ...adverse], notes);
+  }
+  if (Object.hasOwn(AML_ELN22_FUS, fus)) {
+    const notes = fus === 'kmt2a' ? ['KMT2A-PTD は含めない（脚注#）。'] : [];
+    return result(['adv'], [AML_ELN22_FUS[fus]], notes);
+  }
+  if (g.npm1 === '1') {
+    if (cyto.length) return result(['adv'], cytoRows(cyto), ['NPM1 変異があっても不良核型なら不良（脚注§）。']);
+    if (flt3) {
+      const row = 'Mutated NPM1 with FLT3-ITD';
+      // 本文：FLT3-ITD は不良の遺伝子異常がなければ、NPM1 変異の有無にかかわらず中間。
+      if (tp53a) return result(['adv'], [...tp53Rows, row], ['FLT3-ITD が中間になるのは不良の遺伝子異常がない場合に限る（本文。NPM1 変異の有無を問わない）。']);
+      if (mr.length) return result(['int', 'adv'], [row, 'Mutated ASXL1, BCOR, EZH2, RUNX1, SF3B1, SRSF2, STAG2, U2AF1, and/or ZRSR2'],
+        ['MR 遺伝子変異：' + mr.map(amlGeneLabel).join('、'), 'FLT3-ITD の中間は不良の遺伝子異常がない場合に限る（本文）一方、MR 遺伝子変異が NPM1 変異 AML の予後を悪くするかは検討中（本文）。']);
+      return result(['int'], [row], []);
+    }
+    return result(tp53a ? ['fav', 'adv'] : ['fav'], ['Mutated NPM1 without FLT3-ITD', ...tp53Rows], [mrNote]);
+  }
+  const flt3Row = 'Wild-type NPM1 with FLT3-ITD (without adverse-risk genetic lesions)';
+  if (g.cebpa === '1') {
+    const cats = ['fav'], rows = ['bZIP in-frame mutated CEBPA'];
+    const notes = [mrNote, 'bZIP 領域の in-frame 変異が該当する（単アレル・両アレルを問わない）。'];
+    const adverse = [...tp53Rows, ...cytoRows(cyto)];
+    if (flt3) {
+      if (adverse.length) notes.push('FLT3-ITD の中間リスクの行は不良所見がないことを条件とする。');
+      else { cats.push('int'); rows.push(flt3Row); }
+    }
+    if (adverse.length) { cats.push('adv'); rows.push(...adverse); }
+    return result(cats, rows, notes);
+  }
+  if (tp53a || mr.length || cyto.length) {
+    const mrRows = mr.length ? ['Mutated ASXL1, BCOR, EZH2, RUNX1, SF3B1, SRSF2, STAG2, U2AF1, and/or ZRSR2'] : [];
+    const notes = mr.length ? ['MR 遺伝子変異：' + mr.map(amlGeneLabel).join('、')] : [];
+    return result(['adv'], [...tp53Rows, ...mrRows, ...cytoRows(cyto)], notes);
+  }
+  return result(['int'], [flt3 ? flt3Row : 'Cytogenetic and/or molecular abnormalities not classified as favorable or adverse']);
+}
+
+// Döhner H, et al. Blood 2024;144:2169（Table 1・脚注、本文）。APL の除外は本アプリで共通の扱い。
+function amlEln2024(x) {
+  if (x.fus === 'pml') return { cats: [], row: '', notes: [AML_APL + '。本アプリでは ELN 2024 も対象外とする。', AML_ELN24_CONTEXT] };
+  if (x.hma === '1') return { cats: [], row: '', notes: ['HMA の前治療歴がある患者には適用しない（表注）。', AML_ELN24_CONTEXT] };
+
+  // NPM1・IDH2 は該当行の説明に使う。未検査の転座・融合は指定の代表値に APL を含まない。
+  const result = amlExpand(x, amlGeneChoices(x.g, AML_ELN24_GENES), amlEln2024Known);
+  if (x.g.tp53 === '1' && x.tp53vaf != null && x.tp53vaf < AML_TP53_THRESHOLD) {
+    result.notes.push('ELN 2024 は VAF の閾値を定めていない（ELN 2022 は ≥10%）。');
+  }
+  result.notes.push(AML_ELN24_CONTEXT);
+  return result;
+}
+
+function amlEln2024Known(x) {
+  const { g } = x;
+  const ddx41Note = 'ヘテロ接合に近い VAF なら生殖細胞系列の DDX41 変異を考える（脚注†）。';
+  if (g.tp53 === '1') {
+    if (g.ddx41 === '1') return { cats: ['fav', 'adv'], row: 'Mutated DDX41\nMutated TP53', notes: [ddx41Note] };
+    return { cats: ['adv'], row: 'Mutated TP53', notes: [] };
+  }
+  const notes = [];
+  if (x.kary === '1' && Object.keys(AML_KARYOTYPE).some(key => x[key])) {
+    notes.push('不良核型（複雑核型・−7 など）があっても、TP53 野生型なら ELN 2024 の区分は変わらない。');
+  }
+  if (g.ddx41 === '1') return { cats: ['fav'], row: 'Mutated DDX41', notes: [ddx41Note, ...notes] };
+  const sig = g.flt3itd === '1' || g.nras === '1' || g.kras === '1';
+  const intRow = 'Other cytogenetic and molecular abnormalities (FLT3-ITDpos and/or NRASmut and/or KRASmut; TP53wt)';
+  if (g.idh1 === '1') {
+    const note = 'ビダーザ（アザシチジン）＋ティブソボ（イボシデニブ）で治療する場合は良好（脚注*：活性化シグナル遺伝子変異の有無を問わない）。';
+    return { cats: [sig ? 'int' : 'fav'], row: sig ? intRow : 'Mutated IDH1 (TP53wt)', notes: [note, ...notes] };
+  }
+  if (sig) return { cats: ['int'], row: intRow, notes };
+  const profile = ' (FLT3-ITDneg, NRASwt, KRASwt, TP53wt)';
+  if (g.npm1 === '1') return { cats: ['fav'], row: 'Mutated NPM1' + profile, notes };
+  if (g.idh2 === '1') return { cats: ['fav'], row: 'Mutated IDH2' + profile, notes };
+  notes.unshift('データの少ない異常は暫定的に良好・中間に分けている（脚注‡）。');
+  return { cats: ['fav'], row: 'Other cytogenetic and/or molecular abnormalities' + profile, notes };
+}
+
+const AML_GENE_FIELDS = [...$('am').querySelectorAll('select[id^="am-g-"]')];
+function amlInput() {
+  const kary = $('am-kary').value;
+  const g = Object.fromEntries(AML_GENE_FIELDS.map(el => [el.id.slice(5), el.value]));
+  const cyto = Object.fromEntries(Object.keys(AML_KARYOTYPE).map(key => [key, kary === '1' && chk('am-' + key)]));
+  return { fus: $('am-fus').value, kary, ...cyto, g, tp53vaf: g.tp53 === '1' ? num('am-tp53vaf') : null, hma: $('am-hma').value };
+}
+
+function calcAM() {
+  const x = amlInput();
+  $('am-kary-detail').hidden = x.kary !== '1';
+  $('am-tp53-detail').hidden = x.g.tp53 !== '1';
+  const empty = x.fus === '' && x.kary === '' && x.hma === '0' && Object.values(x.g).every(value => value === '');
+  function render(id, title, result) {
+    let value = null, cls = '';
+    const lines = [];
+    if (result) {
+      const { cats, row, notes, unexamined } = result;
+      const labels = cats.map(cat => AML_RISKS[cat][0]);
+      if (unexamined) {
+        value = '判定保留';
+        cls = 'warn';
+        const range = cats.length === 3 ? labels[0] + '〜' + labels.at(-1)
+          : labels.join(cats.includes('int') ? '〜' : '・');
+        lines.push('出うる区分：' + range, '未検査：' + unexamined.join('、'));
+      } else if (cats.length > 1) {
+        value = labels.join('・');
+        cls = 'warn';
+        lines.push('原著に優先順位の規定がない組み合わせ。');
+      } else if (cats.length === 1) {
+        const [label, english] = AML_RISKS[cats[0]];
+        value = label + '（' + english + '）';
+        if (cats[0] === 'adv') cls = 'alert';
+      } else {
+        value = '対象外';
+      }
+      if (row) lines.push(...row.split('\n'));
+      lines.push(...notes);
+    }
+    const desc = lines.map(esc).join('<br>');
+    const el = $(id), next = JSON.stringify([value, desc, cls]);
+    if (el.dataset.amlOutput !== next) {
+      box(id, title, value, desc, cls);
+      el.dataset.amlOutput = next;
+    }
+  }
+  render('r-am-eln22', 'ELN 2022（強力化学療法）', empty ? null : amlEln2022(x));
+  render('r-am-eln24', 'ELN 2024（強度を下げた治療）', empty ? null : amlEln2024(x));
+}
+$('am-allneg').addEventListener('click', () => {
+  for (const el of AML_GENE_FIELDS) if (el.value === '') el.value = '0';
+  calcAM();
+});
+
 /* ---------- 骨髄線維症 リスク分類 ---------- */
 // DIPSS-plus は造血器腫瘍診療ガイドライン 2024 年版 表8、VHR は Tefferi A, et al. J Clin Oncol 2018 と Leukemia 2018。
 const PMF_CYTO = {
@@ -7520,7 +7855,7 @@ document.querySelectorAll('main > .card').forEach(card => {
 });
 frApply();
 
-const calcAll = () => { calcML(); calcFL(); calcCL(); calcHL(); calcAT(); calcCM(); calcCQ(); calcMD(); calcPM(); calcMM(); calcMT(); calcMR(); calcLR(); calcRC(); calcKD(); calcRX(); calcVC(); calcBW(); calcNT(); calcGM(); calcOP(); calcCT(); calcTL(); calcDM(); calcHC(); calcCD(); calcAE(); };
+const calcAll = () => { calcML(); calcFL(); calcCL(); calcHL(); calcAT(); calcCM(); calcCQ(); calcMD(); calcAM(); calcPM(); calcMM(); calcMT(); calcMR(); calcLR(); calcRC(); calcKD(); calcRX(); calcVC(); calcBW(); calcNT(); calcGM(); calcOP(); calcCT(); calcTL(); calcDM(); calcHC(); calcCD(); calcAE(); };
 
 /* ---------- 共通項目の同期（年齢・身長・体重・Cr・性別など） ---------- */
 const syncFrom = src => {
@@ -7580,7 +7915,7 @@ const CATS = [
   ['common', '共通・薬剤', '#7A9CC6', ['kd', 'bw', 'rx', 'vc', 'gm', 'op', 'nt']],
   ['ae', '有害事象・支持療法', '#D08A5C', ['ae', 'dm', 'tl']],
   ['lym', 'リンパ腫', '#8C7CC0', ['ml', 'fl', 'cl', 'hl', 'at', 'lr']],
-  ['mye', '骨髄系腫瘍（CML・MDS・MPN）', '#C9718A', ['cm', 'cq', 'md', 'pm']],
+  ['mye', '骨髄系腫瘍（CML・MDS・AML・MPN）', '#C9718A', ['cm', 'cq', 'md', 'am', 'pm']],
   ['mm', '多発性骨髄腫', '#5FA08A', ['mm', 'mt', 'mr']],
   ['tx', '移植・細胞療法', '#5E9DB0', ['hc', 'cd', 'ct']],
   ['solid', '固形がん', '#9A8F7A', ['rc']],
@@ -8201,6 +8536,7 @@ const SR_KW = {                                                   // ツール�
   cm: 'chronic myeloid leukemia 慢性骨髄性白血病 ELTS Sokal Hasford EUTOS 病期 慢性期 移行期 急性転化 ELN ICC 付加的染色体異常 ACA',
   cq: 'chronic myeloid leukemia 慢性骨髄性白血病 BCR-ABL BCR::ABL1 IS 国際標準値 分子遺伝学的効果 MMR MR4 MR4.5 DMR TKI 中止 TFR 無治療寛解 ELN Optimal Warning Failure',
   md: 'myelodysplastic 骨髄異形成症候群 骨髄異形成腫瘍 IPSS IPSS-R IPSS-M 核型 染色体 遺伝子変異 TP53 SF3B1 予後',
+  am: 'AML 急性骨髄性白血病 ELN ELN2022 ELN2024 リスク分類 予後 NPM1 FLT3 TP53',
   pm: 'primary myelofibrosis 原発性骨髄線維症 骨髄線維症 MF DIPSS DIPSS-plus MIPSS70 MIPSS70+ GIPSS MYSEC-PM JAK2 CALR MPL 二次性骨髄線維症 PV ET',
   lr: 'malignant lymphoma Lugano PET PET-CT Deauville 5-point scale SUVmax SPD CMR PMR 効果判定 治療効果 リンパ腫',
   mm: 'multiple myeloma 多発性骨髄腫 骨髄腫 ISS R-ISS R2-ISS Durie-Salmon 病期 FISH 染色体 高リスク 予後',
