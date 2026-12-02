@@ -239,7 +239,17 @@
   .hl .ico { background: var(--hl); }  .hl { --acc: var(--hl-d); --tint: var(--hl); }
   .at .ico { background: var(--at); }  .at { --acc: var(--at-d); --tint: var(--at); }
   .atf { margin-top: 10px; }
-  .atf summary { font-size: 14px; font-weight: 600; color: var(--acc); cursor: pointer; padding: 6px 2px; }
+  .atf summary { list-style: none; display: flex; align-items: center; gap: 10px; cursor: pointer; padding: 11px 14px; border-radius: 14px;
+                 background: var(--acc); color: #fff; box-shadow: 0 2px 6px rgba(159, 94, 87, .28); }
+  .atf summary::-webkit-details-marker { display: none; }
+  .atf summary:active { filter: brightness(.92); }
+  .atf summary .ic { flex: none; width: 26px; height: 26px; }
+  .atf summary .tx { flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.3; }
+  .atf summary .tx b { font-size: 15px; font-weight: 700; }
+  .atf summary .tx small { font-size: 12px; opacity: .9; }
+  .atf summary .cv { flex: none; width: 20px; height: 20px; transition: transform .2s; }
+  .atf[open] summary .cv { transform: rotate(180deg); }
+  .atf[open] summary { margin-bottom: 4px; }
   .atf-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 4px 0 6px; font-size: 12px; color: var(--sub); }
   .atf-lg i { display: inline-block; width: 22px; height: 0; vertical-align: middle; margin: 0 2px 0 6px; border-top: 1.6px solid #9A919F; }
   .atf-lg i.n { border-top-style: dashed; }
@@ -1433,7 +1443,7 @@
       <div class="res full txt" id="r-at-type"></div>
     </div>
     <details class="atf" id="at-flow">
-      <summary>フローチャートで判定の経路を見る</summary>
+      <summary><svg class="ic" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="2" width="10" height="6" rx="1.5"/><rect x="2" y="18" width="9" height="6" rx="1.5"/><rect x="15" y="18" width="9" height="6" rx="1.5" fill="currentColor"/><path d="M13 8v4M6.5 18v-6h13v6"/></svg><span class="tx"><b>フローチャートで経路を見る</b><small id="at-flow-sub">元の図でたどった矢印を表示</small></span><svg class="cv" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></summary>
       <div class="atf-bar"><span class="atf-lg"><i class="y"></i>はい <i class="n"></i>いいえ <i class="p"></i>判定の経路</span><button type="button" class="atf-zoom" id="at-flow-zoom">全体を表示</button></div>
       <div class="atf-wrap" id="at-flow-wrap"><div id="at-flow-svg"></div></div>
       <p class="note">Ishitsuka K, et al. Lancet Oncol 2014;15:e517 の図をもとに作図。慢性型の予後不良因子は造血器腫瘍診療ガイドライン 2024 年版にもとづく。<span class="atf-unc">組織未確認</span>は組織で確認していない病変で分岐を進めたところ、<span class="atf-unc">未入力</span>は判定に使う検査値が未入力のところ（LDH・補正Ca が未入力で結果が同じときは両方の分岐を示す）。</p>
@@ -2940,7 +2950,7 @@
       <li><b>CD34陽性細胞数</b>：採取産物の CD34 陽性細胞数（/μL）・容量（mL）・レシピエント体重（kg）を入れると、×10⁶/kg と総数を表示します。体重はほかのツールと共通の欄（患者の体重）なので、ドナーの体重を入れないでください。</li>
       <li><b>HCT-CI</b> 移植前の基準日までの併存症・検査値を入力します。DLco は Hb 補正後の値を優先します。肺機能検査の未入力で点数が確定しないときは範囲を表示します。検査が実施できない場合は該当欄をチェックしてください。</li>
       <li><b>CHLリスク分類</b> I〜II 期は各分類の領域数と、胸郭の最大内径・第5・6胸椎の高さの内径を分けて入力します。III〜IV 期と GHSG で進行期に該当する IIB 期は IPS を表示します。</li>
-      <li><b>ATL病型分類</b> 血算・LDH・補正Ca と、ATL 病変の部位・組織で確認した部位を入力します。フローチャートで病型を判定し、該当する予後指標を表示します。「フローチャートで判定の経路を見る」を開くと、元の図のどの矢印をたどって病型に至ったかを色で示します。組織で確認していない病変で判定したときは「組織未確認」と出るので、生検で確認してください。</li>
+      <li><b>ATL病型分類</b> 血算・LDH・補正Ca と、ATL 病変の部位・組織で確認した部位を入力します。フローチャートで病型を判定し、該当する予後指標を表示します。「フローチャートで経路を見る」を開くと、元の図のどの矢印をたどって病型に至ったかを色で示します。組織で確認していない病変で判定したときは「組織未確認」と出るので、生検で確認してください。</li>
       <li><b>MDS病型・リスク分類</b> 診断時・治療前の値を入力します。病型分類（WHO 2022・ICC 2022・WHO 2017）には骨髄・末梢血の芽球と核型が必要です。異形成の系統数や遺伝子所見などを入力すると、病型の判定に反映されます。IPSS-M は遺伝子ごとに陰性・陽性・未検査を選ぶと、欠測を補ったスコアと群の範囲を表示します。</li>
       <li><b>AML病型・リスク分類</b> 診断時の骨髄・末梢血芽球、年齢、融合遺伝子・核型・遺伝子変異、病歴を入力します。WHO 2022（第5版）と ICC 2022 の病型・修飾語を表示します。ICC の MDS/AML は血球減少が前提です。強力化学療法は ELN 2022、強度を下げた治療は HMA の前治療歴を入力して ELN 2024 を参照します。融合遺伝子は「なし」、核型は「正常核型」、遺伝子は「陰性」が初期値です（核型に異常があれば「異常あり」を選んで当てはまる異常に印を付ける）（検査していない項目は「未検査」を選ぶ）。未検査で判定が変わりうるときは、確認が必要な項目を表示します。</li>
       <li><b>PMFリスク分類</b> HMR 遺伝子ごとに検査結果を選ぶと、未検査の項目に応じてスコアの範囲を表示します。PV・ET 後の骨髄線維症では MYSEC-PM に二次性骨髄線維症の診断時年齢を使います。</li>
@@ -7211,6 +7221,8 @@ function drawAtlFlow(edges, tags) {
   const { svg, finals } = atlFlowSvg(edges, tags);
   $('at-flow-svg').innerHTML = svg;
   atlFlowPath = { finals, edges };
+  const names = [...new Set(finals.map(id => ATL_FLOW.nodes[id].lines.join('')))];
+  $('at-flow-sub').textContent = names.length ? '判定：' + names.join('／') : '元の図でたどった矢印を表示';
   // 結果が変わったときだけ、拡大表示で結果の病型が見える位置まで横に送る
   const key = finals.join() + '|' + edges.join();
   if (key !== atlFlowLast) { atlFlowLast = key; atlFlowScroll(); }
