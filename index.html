@@ -510,7 +510,7 @@
 <body>
 <header>
   <div class="hrow">
-    <h1>Medi<span>Cal</span><em>for Hematologist</em><small id="build">ver 2.25<br>最終更新 2026-12-02 19:14</small></h1>
+    <h1>Medi<span>Cal</span><em>for Hematologist</em><small id="build">ver 2.26<br>最終更新 2026-12-02 19:28</small></h1>
     <div class="hright">
       <div class="icons">
         <button class="icbtn" id="casebtn" type="button" aria-label="症例リスト">
@@ -1768,14 +1768,17 @@
         <option value="inv3">inv(3) または t(3;3)/GATA2, MECOM</option>
         <option value="mecom">その他の MECOM 再構成 t(3q26.2;v)</option>
         <option value="nup98">NUP98 再構成</option>
-        <option value="oth">その他のまれな融合遺伝子（上記以外）</option>
+        <option value="oth5">CBFA2T3::GLIS2・FUS::ERG・MNX1::ETV6・NPM1::MLF1</option>
+        <option value="othicc">PRDM16::RPN1・PICALM::MLLT10・RUNX1::CBFA2T3</option>
+        <option value="oth">上記以外の転座・融合遺伝子</option>
         <option value="">未検査</option>
       </select></label>
       <label class="f full">核型（G分染法）<select id="am-kary"><option value="1">実施</option><option value="">未検査</option></select></label>
     </div>
     <div id="am-kary-detail">
       <div class="checks sub">
-        <label class="chk"><input type="checkbox" id="am-k5"><span>−5・del(5q)・5q の不均衡転座（t(5q)/add(5q)）</span></label>
+        <label class="chk"><input type="checkbox" id="am-km5"><span>−5</span></label>
+        <label class="chk"><input type="checkbox" id="am-k5"><span>del(5q)・5q の不均衡転座（t(5q)/add(5q)）</span></label>
         <label class="chk"><input type="checkbox" id="am-k7"><span>−7</span></label>
         <label class="chk"><input type="checkbox" id="am-k7q"><span>del(7q)</span></label>
         <label class="chk"><input type="checkbox" id="am-k8"><span>+8</span></label>
@@ -1783,13 +1786,14 @@
         <label class="chk"><input type="checkbox" id="am-k12p"><span>del(12p)・t(12p)・add(12p)（12p の欠失・不均衡転座）</span></label>
         <label class="chk"><input type="checkbox" id="am-k13"><span>−13 または del(13q)</span></label>
         <label class="chk"><input type="checkbox" id="am-ki17q"><span>i(17q)</span></label>
-        <label class="chk"><input type="checkbox" id="am-k17"><span>−17・del(17p)・17p の不均衡転座（add(17p)）</span></label>
+        <label class="chk"><input type="checkbox" id="am-km17"><span>−17</span></label>
+        <label class="chk"><input type="checkbox" id="am-k17"><span>del(17p)・17p の不均衡転座（add(17p)）</span></label>
         <label class="chk"><input type="checkbox" id="am-k20q"><span>del(20q)</span></label>
         <label class="chk"><input type="checkbox" id="am-kidx"><span>idic(X)(q13)</span></label>
         <label class="chk"><input type="checkbox" id="am-kck"><span>複雑核型</span></label>
         <label class="chk"><input type="checkbox" id="am-kmk"><span>モノソミー核型</span></label>
       </div>
-      <p class="note">ELN 2022 の複雑核型は、ほかに病型を規定する反復性の遺伝子異常がない状態での、互いに無関係な3つ以上の染色体異常。構造異常を伴わない3つ以上のトリソミー（ポリソミー）だけの高二倍体は含めない。モノソミー核型は、異なる2つ以上のモノソミー（X・Y の欠失を除く）、または1つの常染色体モノソミーと1つ以上の構造異常（CBF-AML を除く）。WHO と ICC の複雑核型は各分類の定義を参照する。</p>
+      <p class="note">ELN 2022 の複雑核型は、ほかに病型を規定する反復性の遺伝子異常がない状態での、互いに無関係な3つ以上の染色体異常。構造異常を伴わない3つ以上のトリソミー（ポリソミー）だけの高二倍体は含めない。モノソミー核型は、異なる2つ以上のモノソミー（X・Y の欠失を除く）、または1つの常染色体モノソミーと1つ以上の構造異常（CBF-AML を除く）。WHO と ICC の複雑核型は各分類の定義を参照する。−5 と −17 は ELN 2022 では不良（−5 or del(5q)、−17/abn(17p)）。MR の核型には、WHO（Table 8）は 5q・17p の欠失と不均衡転座を挙げて −5・−17 を挙げず、ICC は −17 を含み −5 を含まない。</p>
     </div>
     <h3>遺伝子変異</h3>
     <div class="grid heme-genes">
@@ -6294,6 +6298,10 @@ const AML_KARYOTYPE = {
 };
 const AML_RISKS = { fav: ['良好', 'Favorable'], int: ['中間', 'Intermediate'], adv: ['不良', 'Adverse'] };
 const AML_APL = 'APL は ELN 2022 のリスク分類の対象外（APL の ELN 勧告に従う）';
+const AML_APL_FUS = ['pml', 'rara'];
+const AML_RARA_APL = 'PML 以外の RARA 再構成も APL として扱う（ICC・ELN 2022 Table 1：APL with other RARA rearrangements）。';
+// ELN 2022 Table 6 の「−5 or del(5q)」「−17/abn(17p)」は −5・−17 を含む。
+const amlElnKaryotype = x => ({ ...x, k5: !!(x.k5 || x.km5), k17: !!(x.k17 || x.km17) });
 const AML_ELN22_CONTEXT = '初診時の遺伝学的リスク。主に強力化学療法を受けた患者のデータに基づき、治療中は MRD で見直されうる。';
 const AML_ELN24_CONTEXT = '強度を下げた治療（HMA 単剤・HMA＋ベネトクラクス・AZA＋IVO）を想定。';
 // ELN 2022 Table 6 脚注 a の閾値。ELN 2024 では低 VAF の注記のみに使う。
@@ -6340,15 +6348,15 @@ function amlExpand(x, fields, classify) {
   return { cats, row, notes };
 }
 
-// MR の定義は WHO Table 8 と ICC Table 25。5q・17p は画面で所見をまとめた選択肢を使う。
+// MR の定義は WHO Table 8 と ICC Table 25。−5・−17 は別の欄（km5・km17）：WHO は両方とも含めず、ICC は −17 だけ含める。
 const AML_WHO_MR_GENES = AML_MR_GENES.filter(key => key !== 'runx1');
 const AML_MR_KARY_LABELS = {
-  kck: '複雑核型', k5: '−5・del(5q)・5q の不均衡転座', k7: '−7', k7q: 'del(7q)', k8: '+8', k11q: 'del(11q)',
-  k12p: '12p の欠失・不均衡転座', k13: '−13 または del(13q)', k17: '−17・del(17p)・17p の不均衡転座',
+  kck: '複雑核型', k5: 'del(5q)・5q の不均衡転座', k7: '−7', k7q: 'del(7q)', k8: '+8', k11q: 'del(11q)',
+  k12p: '12p の欠失・不均衡転座', k13: '−13 または del(13q)', k17: 'del(17p)・17p の不均衡転座', km17: '−17',
   ki17q: 'i(17q)', k20q: 'del(20q)', kidx: 'idic(X)(q13)'
 };
 const AML_WHO_MR_KARY = ['kck', 'k5', 'k7', 'k7q', 'k11q', 'k12p', 'k13', 'k17', 'ki17q', 'kidx'];
-const AML_ICC_MR_KARY = ['kck', 'k5', 'k7', 'k7q', 'k8', 'k12p', 'ki17q', 'k17', 'k20q', 'kidx'];
+const AML_ICC_MR_KARY = ['kck', 'k5', 'k7', 'k7q', 'k8', 'k12p', 'ki17q', 'k17', 'km17', 'k20q', 'kidx'];
 const AML_WHO_FUS = {
   pml: 'Acute promyelocytic leukaemia with PML::RARA fusion',
   runx1: 'Acute myeloid leukaemia with RUNX1::RUNX1T1 fusion',
@@ -6362,7 +6370,19 @@ const AML_WHO_FUS = {
   mecom: 'Acute myeloid leukaemia with MECOM rearrangement',
   nup98: 'Acute myeloid leukaemia with NUP98 rearrangement'
 };
-const AML_WHO_RARE_FUS = ['kat6a', 'rara', 'oth'];
+// WHO オンライン版（Blue Book 2024）の other defined genetic alterations：芽球 ≥20% と下の5融合
+// （Umeda M, et al. Haematologica 2025;110(9)、doi:10.3324/haematol.2024.285644 の記載。Blue Book は有料で直接は未確認）。
+const AML_WHO_RARE_FUS = ['kat6a', 'oth5'];
+const AML_WHO_RARE_NOTE = 'WHO オンライン版の定義：芽球 ≥20% と CBFA2T3::GLIS2・KAT6A::CREBBP・FUS::ERG・MNX1::ETV6・NPM1::MLF1 のいずれか（Umeda 2025 の総説による）。';
+const AML_WHO_RARA_NOTE = 'WHO 第5版には PML 以外の RARA 再構成の病型がない（Table 7 は PML::RARA のみ。オンライン版の other defined genetic alterations の5融合にも入らない〔Umeda 2025〕）ので、ほかの所見で分類した。WHO の本文（有料）での扱いは未確認。ICC では APL with other RARA rearrangements。';
+// ICC のまれな反復性転座 12種（ELN 2022 Table 1 脚注。Rørvik SD, et al. Ann Hematol 2024;103:1103 の Table 1 と一致）。
+const AML_ICC_RARE_DETAIL = {
+  kat6a: 't(8;16)(p11.2;p13.3)/KAT6A::CREBBP',
+  rbm15: 't(1;22)(p13.3;q13.1)/RBM15::MRTFA（megakaryoblastic）',
+  nup98: 't(5;11)(q35.2;p15.4)/NUP98::NSD1、t(11;12)(p15.4;p13.3)/NUP98::KDM5A、その他の NUP98 融合',
+  oth5: 'inv(16)(p13.3q24.3)/CBFA2T3::GLIS2、t(16;21)(p11.2;q22.2)/FUS::ERG、t(7;12)(q36.3;p13.2)/ETV6::MNX1、t(3;5)(q25.3;q35.1)/NPM1::MLF1',
+  othicc: 't(1;3)(p36.3;q21.3)/PRDM16::RPN1、t(10;11)(p12.3;q14.2)/PICALM::MLLT10、t(16;21)(q24.3;q22.1)/RUNX1::CBFA2T3'
+};
 const AML_ICC_RARE_NAME = 'AML with other rare recurring translocations';
 const AML_ICC_FUS = {
   pml: 'APL with t(15;17)(q24.1;q21.2)/PML::RARA',
@@ -6374,7 +6394,7 @@ const AML_ICC_FUS = {
   dek: 'AML with t(6;9)(p22.3;q34.1)/DEK::NUP214',
   inv3: 'AML with inv(3)(q21.3q26.2) or t(3;3)(q21.3;q26.2)/GATA2; MECOM(EVI1)',
   mecom: 'AML with other MECOM rearrangements',
-  kat6a: AML_ICC_RARE_NAME, rbm15: AML_ICC_RARE_NAME, nup98: AML_ICC_RARE_NAME, oth: AML_ICC_RARE_NAME,
+  kat6a: AML_ICC_RARE_NAME, rbm15: AML_ICC_RARE_NAME, nup98: AML_ICC_RARE_NAME, oth5: AML_ICC_RARE_NAME, othicc: AML_ICC_RARE_NAME,
   bcr: 'AML with t(9;22)(q34.1;q11.2)/BCR::ABL1'
 };
 const AML_NO_DIAGNOSIS = 'AML の基準を満たさない';
@@ -6445,6 +6465,10 @@ function amlWho2022(x) {
     if (x.tx === '1' && result.name !== AML_WHO_POST_CT) result.qual.push('post cytotoxic therapy');
     if (x.germ === '1') result.qual.push('associated with germline predisposition（原因の遺伝子名を付ける）');
   }
+  if (x.fus === 'rara' && x.hx !== 'mpn' && !(x.age != null && x.age < 18)) {
+    result.notes.push(AML_WHO_RARA_NOTE);
+    if (!result.cls) result.cls = 'warn';
+  }
   if (x.g.tp53 === '1' && x.hx !== 'mpn' && !(x.age != null && x.age < 18)) {
     result.notes.push('WHO 2022 に TP53 で定義される AML の病型はない（上位の病型に該当せず芽球 ≥20% で複雑核型があれば AML-MR。赤芽球優位なら acute erythroid leukaemia を検討）。');
   }
@@ -6479,13 +6503,11 @@ function amlWho2022Known(x) {
     if (reasons.length) return amlSubtype('Acute myeloid leukaemia, myelodysplasia-related',
       [...reasons, '赤芽球系が優位（通常 ≥80%、うち前赤芽球 ≥30%）なら acute erythroid leukaemia が優先する（形態で判断）。']);
   }
-  if (AML_WHO_RARE_FUS.includes(fus)) {
-    return amlSubtype('Acute myeloid leukaemia with other defined genetic alterations',
-      ['まれな融合遺伝子の受け皿。原著は対象の融合の一覧と芽球の条件を明記していない（CAP のプロトコルは芽球 ≥20% を求めるとされる。未確認）。',
-        ...(fus === 'rara' ? ['PML 以外の RARA 再構成を WHO がどの病型に入れるかは原著で確かめられていない（未確認）。'] : [])], low ? 'warn' : '');
-  }
-  if (low) return amlBelowThreshold(bl, g.tp53 === '1'
-    ? ['acute erythroid leukaemia は芽球 20% 未満でも診断しうる（赤芽球系 ≥80%、うち前赤芽球 ≥30%）。'] : []);
+  const rare = AML_WHO_RARE_FUS.includes(fus);
+  if (rare && !low) return amlSubtype('Acute myeloid leukaemia with other defined genetic alterations', [AML_WHO_RARE_NOTE]);
+  if (low) return amlBelowThreshold(bl, [
+    ...(rare ? ['AML with other defined genetic alterations は芽球 ≥20% が必要（' + AML_WHO_RARE_NOTE.replace(/。$/, '') + '）。'] : []),
+    ...(g.tp53 === '1' ? ['acute erythroid leukaemia は芽球 20% 未満でも診断しうる（赤芽球系 ≥80%、うち前赤芽球 ≥30%）。'] : [])]);
   if (tx === '1') return amlSubtype(AML_WHO_POST_CT, ['WHO の分化による病型は細胞傷害性治療後の骨髄系腫瘍を除く（Table 9）。']);
   return amlSubtype('Acute myeloid leukaemia, defined by differentiation',
     ['分化による病型（minimal differentiation・without/with maturation・myelomonocytic・monocytic・erythroid・megakaryoblastic・basophilic）は形態・免疫形質で決める。']);
@@ -6534,13 +6556,14 @@ function amlIcc2022Known(x) {
   const mr = amlMrFindings(x, AML_MR_GENES, AML_ICC_MR_KARY);
   if (recurring) {
     const rare = recurring === AML_ICC_RARE_NAME;
-    const notes = rare ? ['ICC の補足表 Table 5 に載っている転座に限る（本アプリでは未照合）。'] : [];
+    const notes = rare ? ['ICC は具体的な異常名を付けて報告する：' + AML_ICC_RARE_DETAIL[fus] + '（ELN 2022 Table 1 脚注の一覧）。'] : [];
+    if (fus === 'rara') notes.push('融合相手を付けて報告する（例：APL with t(11;17)(q23.2;q21.2)/ZBTB16::RARA。ELN 2022 Table 1 脚注）。');
     if (g.tp53 === '1') notes.push('TP53 変異を病型に併記する（本文）。');
     if (mr.genes || mr.kary) {
       notes.push('単一の遺伝子変異・融合遺伝子の病型が MR より優先。MR の所見は予後に関わりうるので併記（本文）。',
         ...[mr.genes, mr.kary].filter(Boolean));
     }
-    return amlSubtype(recurring, notes, rare ? 'warn' : '');
+    return amlSubtype(recurring, notes);
   }
   const prefix = bl < 20 ? 'MDS/AML' : 'AML';
   const notes = bl < 20 ? ['血球減少があることが前提（MDS/AML は血球減少のある骨髄系腫瘍）。', ...erythroid] : [];
@@ -6552,7 +6575,10 @@ function amlIcc2022Known(x) {
 
 // Döhner H, et al. Blood 2022;140:1345（Table 6・脚注、Genetic risk classification の本文）。
 function amlEln2022(x) {
-  if (x.fus === 'pml') return { cats: [], row: '', notes: [AML_APL, AML_ELN22_CONTEXT] };
+  x = amlElnKaryotype(x);
+  if (AML_APL_FUS.includes(x.fus)) {
+    return { cats: [], row: '', notes: [AML_APL, ...(x.fus === 'rara' ? [AML_RARA_APL] : []), AML_ELN22_CONTEXT] };
+  }
 
   const fields = [];
   if (x.fus === '') fields.push([['反復性の転座・融合遺伝子'], ['none', 'runx1', 'mllt3', 'dek'].map(fus => ({ fus }))]);
@@ -6652,7 +6678,11 @@ function amlEln2022Known(x) {
 
 // Döhner H, et al. Blood 2024;144:2169（Table 1・脚注、本文）。APL の除外は本アプリで共通の扱い。
 function amlEln2024(x) {
-  if (x.fus === 'pml') return { cats: [], row: '', notes: [AML_APL + '。本アプリでは ELN 2024 も対象外とする。', AML_ELN24_CONTEXT] };
+  x = amlElnKaryotype(x);
+  if (AML_APL_FUS.includes(x.fus)) {
+    return { cats: [], row: '', notes: [AML_APL + '。本アプリでは ELN 2024 も対象外とする。',
+      ...(x.fus === 'rara' ? [AML_RARA_APL] : []), AML_ELN24_CONTEXT] };
+  }
   if (x.hma === '1') return { cats: [], row: '', notes: ['HMA の前治療歴がある患者には適用しない（表注）。', AML_ELN24_CONTEXT] };
 
   // NPM1・IDH2 は該当行の説明に使う。未検査の転座・融合は指定の代表値に APL を含まない。
@@ -6691,7 +6721,7 @@ function amlEln2024Known(x) {
 }
 
 const AML_GENE_FIELDS = [...$('am').querySelectorAll('select[id^="am-g-"]')];
-const AML_KARY_FIELDS = [...new Set([...Object.keys(AML_KARYOTYPE), ...Object.keys(AML_MR_KARY_LABELS)])];
+const AML_KARY_FIELDS = [...new Set([...Object.keys(AML_KARYOTYPE), ...Object.keys(AML_MR_KARY_LABELS), 'km5'])];
 function amlInput() {
   const kary = $('am-kary').value;
   const g = Object.fromEntries(AML_GENE_FIELDS.map(el => [el.id.slice(5), el.value]));
