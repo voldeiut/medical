@@ -129,6 +129,17 @@
   .grp.fold span { color: var(--sub); }
   .grp.fold ~ .card.cf + .grp { margin-top: 0; }                   /* 折りたたんだ区切りが続くときは詰める */
   body.nocat .grp, body.tiles.focus .grp { display: none; }
+  /* 区切りごとの並べ替え（2026-12-02）：並べ替えモードで見出しに ▲▼、長押しドラッグ中はツールを隠して見出しだけを並べる */
+  .grp { position: relative; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+  .gmv { display: none; gap: 6px; margin-left: 2px; }
+  body.sorting .gmv { display: flex; }
+  .gmv span { width: 34px; height: 30px; border-radius: 10px; background: #F4F0F6; display: grid; place-items: center; font-size: 13px; color: var(--ink); cursor: pointer; }
+  .gmv span:active { background: var(--line); }
+  .gmv span.off { opacity: .3; pointer-events: none; }
+  .grp[data-cat="other"] .gmv { display: none; }
+  body.catdrag main > .card { display: none; }
+  body.catdrag main > .grp { margin: 6px 0; padding: 10px 8px; border-radius: 14px; background: #fff; }
+  .grp.dragging { z-index: 30; box-shadow: 0 12px 30px rgba(74, 68, 88, .28); transition: none; }
   body:not(.focus) main > .card.cf { display: none; }
   .card { position: relative; }
   .mv { display: none; position: absolute; right: 12px; top: 50%; transform: translateY(-50%); gap: 6px; }
@@ -510,7 +521,7 @@
 <body>
 <header>
   <div class="hrow">
-    <h1>Medi<span>Cal</span><em>for Hematologist</em><small id="build">ver 2.26<br>最終更新 2026-12-02 19:28</small></h1>
+    <h1>Medi<span>Cal</span><em>for Hematologist</em><small id="build">ver 2.27<br>最終更新 2026-12-02 22:57</small></h1>
     <div class="hright">
       <div class="icons">
         <button class="icbtn" id="casebtn" type="button" aria-label="症例リスト">
@@ -565,7 +576,7 @@
     </div>
   </div>
   <p class="cur" id="curcase"></p>
-  <p id="sorthint">長押しして、そのままドラッグで移動できます（リスト表示では ▲▼ でも移動可）</p>
+  <p id="sorthint">ツールやカテゴリの見出しを長押しして、そのままドラッグで移動できます（見出しとリスト表示のツールは ▲▼ でも移動可）</p>
   <div id="sortbtns"><button class="reset" id="sortreset" type="button">初期の並び順に戻す</button><button class="reset" id="sortfreq" type="button">使用頻度順に並べる</button><button class="reset" id="sortcat" type="button">カテゴリの区切りを外す</button></div>
 </header>
 <button type="button" class="backbar" id="backbtn">← 一覧に戻る<small>（右へスワイプでも戻れます）</small></button>
@@ -2893,7 +2904,7 @@
     <ul>
       <li>ツール（アイコン）を長押しすると持ち上がるので、そのままドラッグして好きな位置で離します。並べ替えボタン（上下の矢印の丸いボタン）を押すとアイコンが揺れ、短い長押しで動かせます（リスト表示では ▲▼ でも移動可）。順番はこの端末に保存されます。「完了」で終了、「初期の並び順に戻す」で元に戻ります。</li>
       <li>並べ替え中の「使用頻度順に並べる」を押すと、この端末で直近60日に開いた回数の多い順に並べ直します（同じ回数・使っていないツールは今の順のまま）。押したときに1回並べるだけで、その後に勝手に並びが変わることはありません。並べた後も長押しで動かせます。回数はツールを開いたときにこの端末にだけ記録され、外には送りません。</li>
-      <li>一覧は「共通・薬剤」「リンパ腫」などのカテゴリの見出しで区切って表示します。見出しをタップするとその区切りを折りたためます（もう一度タップで開く。状態はこの端末に保存）。並べ替え・使用頻度順は区切りの中で効きます（区切りをまたいでは動かせません）。並べ替え中の「カテゴリの区切りを外す」で区切りのない一覧に、「カテゴリで区切る」で元に戻せます。</li>
+      <li>一覧は「共通・薬剤」「リンパ腫」などのカテゴリの見出しで区切って表示します。見出しをタップするとその区切りを折りたためます（もう一度タップで開く。状態はこの端末に保存）。ツールの並べ替え・使用頻度順は区切りの中で効きます（ツールは区切りをまたいでは動かせません）。<b>区切りの順番</b>は、見出しを長押しして上下にドラッグ（ドラッグ中はツールが隠れて見出しだけになります）するか、並べ替え中に見出しの右の ▲▼ で変えられます。区切りの中のツールはまとめて動きます。「初期の並び順に戻す」で区切りの順番も元に戻ります。並べ替え中の「カテゴリの区切りを外す」で区切りのない一覧に、「カテゴリで区切る」で元に戻せます。</li>
     </ul>
 
     <h4>要望・報告</h4>
@@ -8200,8 +8211,13 @@ const CATS = [
   ['solid', '固形がん', '#9A8F7A', ['rc']],
   ['other', 'その他', '#A49DB0', []],
 ];
-const CAT_KEY = 'medical-cat', CAT_FOLD_KEY = 'medical-cat-fold';
+const CAT_KEY = 'medical-cat', CAT_FOLD_KEY = 'medical-cat-fold', CAT_ORDER_KEY = 'medical-cat-order';
 const catOf = {};
+// 区切りの順番（端末に保存。2026-12-02）。「その他」は常に末尾。後から増えた区切りは「その他」の前に入る
+const CAT_DEFAULT = CATS.map(g => g[0]).filter(k => k !== 'other');
+const catOrderFix = a => { const s = (Array.isArray(a) ? a : []).filter((k, i, x) => CAT_DEFAULT.includes(k) && x.indexOf(k) === i); return [...s, ...CAT_DEFAULT.filter(k => !s.includes(k)), 'other']; };
+let catOrder = catOrderFix((() => { try { return JSON.parse(localStorage.getItem(CAT_ORDER_KEY) || 'null'); } catch (e) { return null; } })());
+const saveCatOrder = () => { try { localStorage.setItem(CAT_ORDER_KEY, JSON.stringify(catOrder.filter(k => k !== 'other'))); } catch (e) {} };
 CATS.forEach(([k, , , ids]) => ids.forEach(id => { catOf[id] = k; }));
 cards().forEach(c => { c.dataset.cat = catOf[c.id] || 'other'; });
 const catFold = new Set((() => { try { const a = JSON.parse(localStorage.getItem(CAT_FOLD_KEY) || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; } })());
@@ -8209,8 +8225,11 @@ const catOn = () => !document.body.classList.contains('nocat');
 const CAT_HEADS = CATS.map(([k, name, col]) => {
   const h = document.createElement('button');
   h.type = 'button'; h.className = 'grp'; h.dataset.cat = k;
-  h.innerHTML = `<i style="background:${col}"></i><span>${name}</span><small></small><em aria-hidden="true"></em>`;
+  h.innerHTML = `<i style="background:${col}"></i><span>${name}</span><small></small><em aria-hidden="true"></em>`
+    + '<b class="gmv"><span role="button" aria-label="区切りを上へ">▲</span><span role="button" aria-label="区切りを下へ">▼</span></b>';
+  h.querySelectorAll('.gmv span').forEach((b, i) => b.addEventListener('click', e => { e.stopPropagation(); catMove(k, i ? 1 : -1); }));
   h.addEventListener('click', () => {                             // 見出しのタップで折りたたむ／開く（端末に保存）
+    if (dragJustEnded) return;
     if (catFold.has(k)) catFold.delete(k); else catFold.add(k);
     try { localStorage.setItem(CAT_FOLD_KEY, JSON.stringify([...catFold])); } catch (e) {}
     layoutCats();
@@ -8220,14 +8239,32 @@ const CAT_HEADS = CATS.map(([k, name, col]) => {
 function layoutCats() {                                           // 今の並び順を保ったまま、区切りごとに見出し → ツールの順に置き直す
   const cs = cards();
   if (!catOn()) { CAT_HEADS.forEach(h => h.remove()); cs.forEach(c => c.classList.remove('cf')); return; }
-  for (const h of CAT_HEADS) {
-    const k = h.dataset.cat, mine = cs.filter(c => c.dataset.cat === k), f = catFold.has(k);
+  const vis = catVisible();
+  for (const k of catOrder) {
+    const h = CAT_HEADS.find(x => x.dataset.cat === k), mine = cs.filter(c => c.dataset.cat === k), f = catFold.has(k);
     if (!mine.length) { h.remove(); continue; }
     h.querySelector('small').textContent = mine.length;
     h.classList.toggle('fold', f); h.setAttribute('aria-expanded', String(!f));
+    const [up, dn] = h.querySelectorAll('.gmv span'), i = vis.indexOf(k);
+    up.classList.toggle('off', i <= 0); dn.classList.toggle('off', i < 0 || i >= vis.length - 1);
     main.appendChild(h);
     mine.forEach(c => { c.classList.toggle('cf', f); main.appendChild(c); });
   }
+}
+// ツールがあって動かせる区切り（「その他」以外）を今の順番で
+const catVisible = () => catOrder.filter(k => k !== 'other' && cards().some(c => c.dataset.cat === k));
+function catSetVisible(vis) {                                     // 見えている区切りの新しい順番を catOrder の同じ枠に入れ直す
+  const slots = catOrder.map((k, i) => vis.includes(k) ? i : -1).filter(i => i >= 0);
+  slots.forEach((s, j) => { catOrder[s] = vis[j]; });
+  saveCatOrder();
+}
+function catMove(k, dir) {                                        // ▲▼：隣の区切りと入れ替える（見出しの画面上の位置は保つ）
+  const vis = catVisible(), i = vis.indexOf(k), j = i + dir;
+  if (i < 0 || j < 0 || j >= vis.length) return;
+  [vis[i], vis[j]] = [vis[j], vis[i]];
+  const h = CAT_HEADS.find(x => x.dataset.cat === k), y0 = h.getBoundingClientRect().top;
+  catSetVisible(vis); layoutCats(); saveOrder();
+  window.scrollBy(0, h.getBoundingClientRect().top - y0);
 }
 function catUnfold(card) {                                        // 折りたたんだ区切りのツールを（検索などから）開くときは区切りを開く
   const k = card.dataset.cat;
@@ -8268,7 +8305,7 @@ $('sortbtn').addEventListener('click', () => {
   const on = document.body.classList.toggle('sorting');
   $('sortbtn').setAttribute('aria-label', on ? '並べ替えを完了' : '並べ替え');
 });
-$('sortreset').addEventListener('click', () => { setOrder(DEFAULT_ORDER); saveOrder(); });
+$('sortreset').addEventListener('click', () => { catOrder = catOrderFix(null); saveCatOrder(); setOrder(DEFAULT_ORDER); saveOrder(); });   // 区切りの順番も初期に戻す
 const catBtnText = () => { $('sortcat').textContent = catOn() ? 'カテゴリの区切りを外す' : 'カテゴリで区切る'; };
 $('sortcat').addEventListener('click', () => {
   const on = !catOn();
@@ -8316,6 +8353,15 @@ function placeDragged() {                                         // 指の位�
   c.style.transform = `translate(${drag.x - drag.ox - r.left}px, ${drag.y - drag.oy - r.top}px) scale(1.04)`;
 }
 function reorderAt(x, y) {
+  if (drag.cat) {                                                 // 区切りの見出しのドラッグ：ほかの見出しの上に来たら入れ替える
+    const g = drag.card; g.style.pointerEvents = 'none';
+    const t = document.elementFromPoint(x, y)?.closest('main > .grp');
+    g.style.pointerEvents = '';
+    if (!t || t === g || t.dataset.cat === 'other') return;
+    const hs = [...main.querySelectorAll(':scope > .grp')];
+    main.insertBefore(g, hs.indexOf(g) < hs.indexOf(t) ? t.nextSibling : t);
+    return;
+  }
   const c = drag.card; c.style.pointerEvents = 'none';
   const t = document.elementFromPoint(x, y)?.closest('main > .card');
   c.style.pointerEvents = '';
@@ -8337,15 +8383,44 @@ function startDrag(card, x, y) {
   card.classList.add('dragging'); document.body.classList.add('dragging');
   placeDragged(); drag.raf = requestAnimationFrame(dragLoop);
 }
+function startCatDrag(h, x, y) {                                 // 区切りの見出しを持ち上げる：ツールを隠して見出しだけにする
+  press = null;
+  const y0 = h.getBoundingClientRect().top;
+  document.body.classList.add('catdrag');
+  // ツールが隠れてページが短くなるので、上下に一時的な余白を足して見出しを指の下に残す（離すと外す）
+  main.style.paddingBottom = innerHeight + 'px';
+  window.scrollBy(0, h.getBoundingClientRect().top - y0);
+  const gap = y0 - h.getBoundingClientRect().top;
+  if (gap > 1) main.style.marginTop = gap + 'px';
+  const r = h.getBoundingClientRect();
+  drag = { card: h, cat: true, x, y, ox: x - r.left, oy: y - r.top };
+  h.classList.add('dragging'); document.body.classList.add('dragging');
+  placeDragged(); drag.raf = requestAnimationFrame(dragLoop);
+}
 function endDrag() {
   if (press) { clearTimeout(press.t); press = null; }
   if (!drag) return;
   cancelAnimationFrame(drag.raf);
   drag.card.style.transform = ''; drag.card.classList.remove('dragging'); document.body.classList.remove('dragging');
+  if (drag.cat) {                                                 // 見出しの並びを区切りの順番として保存し、ツールを戻す
+    const h = drag.card, y0 = h.getBoundingClientRect().top;
+    catSetVisible([...main.querySelectorAll(':scope > .grp')].map(g => g.dataset.cat).filter(k => k !== 'other'));
+    document.body.classList.remove('catdrag'); main.style.paddingBottom = main.style.marginTop = '';
+    layoutCats();
+    window.scrollBy(0, h.getBoundingClientRect().top - y0);
+  }
   drag = null; saveOrder();
   dragJustEnded = true; setTimeout(() => { dragJustEnded = false; }, 350);
 }
 main.addEventListener('pointerdown', e => {
+  const g = e.target.closest('main > .grp');
+  if (g) {                                                        // 区切りの見出しの長押し（▲▼ の上・区切りが1つ以下・「その他」は除く）
+    if (e.target.closest('.gmv') || g.dataset.cat === 'other' || catVisible().length < 2 || document.body.classList.contains('focus') || (e.pointerType === 'mouse' && e.button !== 0)) return;
+    const x = e.clientX, y = e.clientY;
+    press = { x, y, t: setTimeout(() => startCatDrag(g, press ? press.x : x, press ? press.y : y),
+                                  document.body.classList.contains('sorting') ? LIFT.sort : LIFT.normal) };
+    return;
+  }
   const head = e.target.closest('main > .card > .head');
   if (!head || document.body.classList.contains('focus') || (e.pointerType === 'mouse' && e.button !== 0)) return;
   const card = head.parentElement, x = e.clientX, y = e.clientY;
