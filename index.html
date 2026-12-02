@@ -521,7 +521,7 @@
 <body>
 <header>
   <div class="hrow">
-    <h1>Medi<span>Cal</span><em>for Hematologist</em><small id="build">ver 2.27<br>最終更新 2026-12-02 22:57</small></h1>
+    <h1>Medi<span>Cal</span><em>for Hematologist</em><small id="build">ver 2.28<br>最終更新 2026-12-03 00:37</small></h1>
     <div class="hright">
       <div class="icons">
         <button class="icbtn" id="casebtn" type="button" aria-label="症例リスト">
@@ -1784,9 +1784,10 @@
         <option value="oth">上記以外の転座・融合遺伝子</option>
         <option value="">未検査</option>
       </select></label>
-      <label class="f full">核型（G分染法）<select id="am-kary"><option value="1">実施</option><option value="">未検査</option></select></label>
+      <label class="f full">核型（G分染法）<select id="am-kary"><option value="n">正常核型</option><option value="1">異常あり</option><option value="">未検査</option></select></label>
     </div>
-    <div id="am-kary-detail">
+    <div id="am-kary-detail" hidden>
+      <p class="note">当てはまる異常に印を付ける。一覧にない異常だけなら印なしのまま（正常核型と同じ区分になる）。</p>
       <div class="checks sub">
         <label class="chk"><input type="checkbox" id="am-km5"><span>−5</span></label>
         <label class="chk"><input type="checkbox" id="am-k5"><span>del(5q)・5q の不均衡転座（t(5q)/add(5q)）</span></label>
@@ -1835,7 +1836,7 @@
       <label class="f">NRAS<select class="heme-test" id="am-g-nras"><option value="0">陰性</option><option value="1">陽性</option><option value="">未検査</option></select></label>
       <label class="f">KRAS<select class="heme-test" id="am-g-kras"><option value="0">陰性</option><option value="1">陽性</option><option value="">未検査</option></select></label>
     </div>
-    <p class="note">初期値は、融合遺伝子「なし」・核型「実施」（異常の印なし）・遺伝子「陰性」。検査していない項目は「未検査」を選ぶ（未検査のまま区分が変わりうるときは判定保留になる）。</p>
+    <p class="note">初期値は、融合遺伝子「なし」・核型「正常核型」・遺伝子「陰性」。検査していない項目は「未検査」を選ぶ（未検査のまま区分が変わりうるときは判定保留になる）。</p>
     <h3>病歴・修飾語</h3>
     <div class="grid">
       <label class="f full">先行する骨髄系腫瘍<select id="am-hx"><option value="none">なし</option><option value="mds">MDS</option><option value="mdsmpn">MDS/MPN</option><option value="mpn">MPN</option></select></label>
@@ -2922,7 +2923,7 @@
       <li><b>CHLリスク分類</b> I〜II 期は各分類の領域数と、胸郭の最大内径・第5・6胸椎の高さの内径を分けて入力します。III〜IV 期と GHSG で進行期に該当する IIB 期は IPS を表示します。</li>
       <li><b>ATL病型分類</b> 血算・LDH・補正Ca と、ATL 病変の部位・組織で確認した部位を入力します。フローチャートで病型を判定し、該当する予後指標を表示します。組織で確認していない病変で判定したときは「組織未確認」と出るので、生検で確認してください。</li>
       <li><b>MDS病型・リスク分類</b> 診断時・治療前の値を入力します。病型分類（WHO 2022・ICC 2022・WHO 2017）には骨髄・末梢血の芽球と核型が必要です。異形成の系統数や遺伝子所見などを入力すると、病型の判定に反映されます。IPSS-M は遺伝子ごとに陰性・陽性・未検査を選ぶと、欠測を補ったスコアと群の範囲を表示します。</li>
-      <li><b>AML病型・リスク分類</b> 診断時の骨髄・末梢血芽球、年齢、融合遺伝子・核型・遺伝子変異、病歴を入力します。WHO 2022（第5版）と ICC 2022 の病型・修飾語を表示します。ICC の MDS/AML は血球減少が前提です。強力化学療法は ELN 2022、強度を下げた治療は HMA の前治療歴を入力して ELN 2024 を参照します。融合遺伝子は「なし」、核型は「実施」、遺伝子は「陰性」が初期値です（検査していない項目は「未検査」を選ぶ）。未検査で判定が変わりうるときは、確認が必要な項目を表示します。</li>
+      <li><b>AML病型・リスク分類</b> 診断時の骨髄・末梢血芽球、年齢、融合遺伝子・核型・遺伝子変異、病歴を入力します。WHO 2022（第5版）と ICC 2022 の病型・修飾語を表示します。ICC の MDS/AML は血球減少が前提です。強力化学療法は ELN 2022、強度を下げた治療は HMA の前治療歴を入力して ELN 2024 を参照します。融合遺伝子は「なし」、核型は「正常核型」、遺伝子は「陰性」が初期値です（核型に異常があれば「異常あり」を選んで当てはまる異常に印を付ける）（検査していない項目は「未検査」を選ぶ）。未検査で判定が変わりうるときは、確認が必要な項目を表示します。</li>
       <li><b>PMFリスク分類</b> HMR 遺伝子ごとに検査結果を選ぶと、未検査の項目に応じてスコアの範囲を表示します。PV・ET 後の骨髄線維症では MYSEC-PM に二次性骨髄線維症の診断時年齢を使います。</li>
       <li><b>MLリスク分類</b>：IPI 系は上の欄、FLIPI・MIPI は下の欄を追加で入れます（年齢・LDH・病期などは共用）。</li>
       <li><b>ML治療効果判定</b>：Lugano 分類で判定します。上の切り替えで PET-CT と CT を選びます。PET-CT は、治療前に病変があった部位のうち<b>今回の PET で最も集積が高い部位</b>の SUVmax と、今回の肝・縦隔の SUVmax を入れると、Deauville スコアを自動で付けて判定します（肝以下なら CMR の範囲）。視覚評価と違うときはスコアを手で選びます。4・5 のときだけ治療前の PET と比べた集積の変化を選びます。新たな集積・骨髄も選ぶと CMR／PMR／NMR／PMD が確定します（治療終了時の PMR は残存病変として赤）。CT は標的病変（最大6個）の長径・短径を治療前と現在で入れます（cm）。いったん縮小した後の再増大を PD と判定するときは「＋ 最小時を追加」で最小時も入れます。</li>
@@ -6734,11 +6735,13 @@ function amlEln2024Known(x) {
 const AML_GENE_FIELDS = [...$('am').querySelectorAll('select[id^="am-g-"]')];
 const AML_KARY_FIELDS = [...new Set([...Object.keys(AML_KARYOTYPE), ...Object.keys(AML_MR_KARY_LABELS), 'km5'])];
 function amlInput() {
-  const kary = $('am-kary').value;
+  // 画面の選択肢：n＝正常核型、1＝異常あり、''＝未検査。判定の関数には実施（'1'）か未検査（''）で渡す。
+  const karyRaw = $('am-kary').value;
+  const kary = karyRaw === 'n' ? '1' : karyRaw;
   const g = Object.fromEntries(AML_GENE_FIELDS.map(el => [el.id.slice(5), el.value]));
-  const cyto = Object.fromEntries(AML_KARY_FIELDS.map(key => [key, kary === '1' && chk('am-' + key)]));
+  const cyto = Object.fromEntries(AML_KARY_FIELDS.map(key => [key, karyRaw === '1' && chk('am-' + key)]));
   return {
-    bm: num('am-bmbl'), pb: num('am-pbbl'), age: num('am-age'), fus: $('am-fus').value, kary, ...cyto, g,
+    bm: num('am-bmbl'), pb: num('am-pbbl'), age: num('am-age'), fus: $('am-fus').value, kary, karyRaw, ...cyto, g,
     tp53vaf: g.tp53 === '1' ? num('am-tp53vaf') : null,
     hx: $('am-hx').value, tx: $('am-tx').value, germ: $('am-germ').value, hma: $('am-hma').value
   };
@@ -6746,9 +6749,9 @@ function amlInput() {
 
 function calcAM() {
   const x = amlInput();
-  $('am-kary-detail').hidden = x.kary !== '1';
+  $('am-kary-detail').hidden = x.karyRaw !== '1';
   $('am-tp53-detail').hidden = x.g.tp53 !== '1';
-  const empty = x.fus === 'none' && x.kary === '1' && AML_KARY_FIELDS.every(key => !x[key]) && x.hma === '0'
+  const empty = x.fus === 'none' && x.karyRaw === 'n' && x.hma === '0'
     && Object.values(x.g).every(value => value === '0');
   const emptySubtype = empty && x.bm === null && x.pb === null && x.hx === 'none' && x.tx === '0' && x.germ === '0';
   function draw(id, title, value, lines, cls) {
@@ -8515,6 +8518,8 @@ const restore = ({ data, edited }) => {                          // 保存にな
       else if (sources.length) data[key] = '';
     }
   }
+  // 旧版の AML 核型「実施」（'1'）で異常の印がなければ、正常核型（'n'）として読む（2026-12-03〜）。
+  if (data['am-kary'] === '1' && !Object.keys(data).some(key => /^am-k(?!ary)/.test(key) && data[key] === true)) data['am-kary'] = 'n';
   // 旧版の肥満チェックは成人基準だけを表していた。
   if (!('hc-nopft' in data) && hctciPediatric(data['hc-age'])) delete data['hc-obese'];
   const put = el => {
