@@ -238,6 +238,19 @@
   .cq .ico { background: var(--cq); }  .cq { --acc: var(--cq-d); --tint: var(--cq); }
   .hl .ico { background: var(--hl); }  .hl { --acc: var(--hl-d); --tint: var(--hl); }
   .at .ico { background: var(--at); }  .at { --acc: var(--at-d); --tint: var(--at); }
+  .atf { margin-top: 10px; }
+  .atf summary { font-size: 14px; font-weight: 600; color: var(--acc); cursor: pointer; padding: 6px 2px; }
+  .atf-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 4px 0 6px; font-size: 12px; color: var(--sub); }
+  .atf-lg i { display: inline-block; width: 22px; height: 0; vertical-align: middle; margin: 0 2px 0 6px; border-top: 1.6px solid #9A919F; }
+  .atf-lg i.n { border-top-style: dashed; }
+  .atf-lg i.p { border-top: 3.5px solid var(--acc); }
+  .atf-lg i:first-child { margin-left: 0; }
+  .atf-zoom { border: 1.5px solid var(--line); background: #fff; border-radius: 999px; padding: 5px 12px; font: inherit; font-size: 12px; color: var(--ink); cursor: pointer; white-space: nowrap; }
+  .atf-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid var(--line); border-radius: 12px; background: #fff; padding: 6px; }
+  .atf-wrap svg { display: block; width: 1000px; height: auto; max-width: none; }
+  .atf-wrap.fit svg { width: 100%; }
+  .atf-unc { color: #A0660A; font-weight: 600; }
+  .atf svg text { font-family: inherit; }
   .md .ico { background: var(--md); }  .md { --acc: var(--md-d); --tint: var(--md); }
   .am .ico { background: var(--am); }  .am { --acc: var(--am-d); --tint: var(--am); }
   .pm .ico { background: var(--pm); }  .pm { --acc: var(--pm-d); --tint: var(--pm); }
@@ -1419,6 +1432,12 @@
     <div class="results">
       <div class="res full txt" id="r-at-type"></div>
     </div>
+    <details class="atf" id="at-flow">
+      <summary>フローチャートで判定の経路を見る</summary>
+      <div class="atf-bar"><span class="atf-lg"><i class="y"></i>はい <i class="n"></i>いいえ <i class="p"></i>判定の経路</span><button type="button" class="atf-zoom" id="at-flow-zoom">全体を表示</button></div>
+      <div class="atf-wrap" id="at-flow-wrap"><div id="at-flow-svg"></div></div>
+      <p class="note">Ishitsuka K, et al. Lancet Oncol 2014;15:e517 の図をもとに作図。慢性型の予後不良因子は造血器腫瘍診療ガイドライン 2024 年版にもとづく。<span class="atf-unc">組織未確認</span>は組織で確認していない病変で分岐を進めたところ、<span class="atf-unc">未入力</span>は判定に使う検査値が未入力のところ（LDH・補正Ca が未入力で結果が同じときは両方の分岐を示す）。</p>
+    </details>
     <h3>慢性型の予後不良因子</h3>
     <div class="grid">
       <label class="f">BUN <span class="unit">mg/dL</span><input type="number" inputmode="decimal" id="at-bun"></label>
@@ -2921,7 +2940,7 @@
       <li><b>CD34陽性細胞数</b>：採取産物の CD34 陽性細胞数（/μL）・容量（mL）・レシピエント体重（kg）を入れると、×10⁶/kg と総数を表示します。体重はほかのツールと共通の欄（患者の体重）なので、ドナーの体重を入れないでください。</li>
       <li><b>HCT-CI</b> 移植前の基準日までの併存症・検査値を入力します。DLco は Hb 補正後の値を優先します。肺機能検査の未入力で点数が確定しないときは範囲を表示します。検査が実施できない場合は該当欄をチェックしてください。</li>
       <li><b>CHLリスク分類</b> I〜II 期は各分類の領域数と、胸郭の最大内径・第5・6胸椎の高さの内径を分けて入力します。III〜IV 期と GHSG で進行期に該当する IIB 期は IPS を表示します。</li>
-      <li><b>ATL病型分類</b> 血算・LDH・補正Ca と、ATL 病変の部位・組織で確認した部位を入力します。フローチャートで病型を判定し、該当する予後指標を表示します。組織で確認していない病変で判定したときは「組織未確認」と出るので、生検で確認してください。</li>
+      <li><b>ATL病型分類</b> 血算・LDH・補正Ca と、ATL 病変の部位・組織で確認した部位を入力します。フローチャートで病型を判定し、該当する予後指標を表示します。「フローチャートで判定の経路を見る」を開くと、元の図のどの矢印をたどって病型に至ったかを色で示します。組織で確認していない病変で判定したときは「組織未確認」と出るので、生検で確認してください。</li>
       <li><b>MDS病型・リスク分類</b> 診断時・治療前の値を入力します。病型分類（WHO 2022・ICC 2022・WHO 2017）には骨髄・末梢血の芽球と核型が必要です。異形成の系統数や遺伝子所見などを入力すると、病型の判定に反映されます。IPSS-M は遺伝子ごとに陰性・陽性・未検査を選ぶと、欠測を補ったスコアと群の範囲を表示します。</li>
       <li><b>AML病型・リスク分類</b> 診断時の骨髄・末梢血芽球、年齢、融合遺伝子・核型・遺伝子変異、病歴を入力します。WHO 2022（第5版）と ICC 2022 の病型・修飾語を表示します。ICC の MDS/AML は血球減少が前提です。強力化学療法は ELN 2022、強度を下げた治療は HMA の前治療歴を入力して ELN 2024 を参照します。融合遺伝子は「なし」、核型は「正常核型」、遺伝子は「陰性」が初期値です（核型に異常があれば「異常あり」を選んで当てはまる異常に印を付ける）（検査していない項目は「未検査」を選ぶ）。未検査で判定が変わりうるときは、確認が必要な項目を表示します。</li>
       <li><b>PMFリスク分類</b> HMR 遺伝子ごとに検査結果を選ぶと、未検査の項目に応じてスコアの範囲を表示します。PV・ET 後の骨髄線維症では MYSEC-PM に二次性骨髄線維症の診断時年齢を使います。</li>
@@ -6975,52 +6994,72 @@ function atlType(x) {
   const caHigh = has(x.ca) ? x.ca > 11 : null;
   const above = ldhHigh === true || caHigh === true ? true : ldhHigh === false && caHigh === false ? false : null;
 
+  // 経路は図（ATL_FLOW）の矢印の名前で記録する。uncNode は組織未確認の病変で判定した分岐。
   function walk(high) {
     const reasons = [lymphocytes];
-    let unconfirmed = '';
-    const finish = (type, ...path) => ({ type, reasons: [...reasons, ...path], missing: [], unconfirmed });
+    const edges = ['start>alc', left ? 'alc>L1' : 'alc>R1'];
+    let unconfirmed = '', uncNode = '';
+    const go = (...e) => edges.push(...e);
+    const finish = (type, ...path) => ({ type, reasons: [...reasons, ...path], missing: [], unconfirmed, edges, uncNode });
     if (!left) {
       if (lnAny) {
         const label = x.hln ? 'リンパ節の組織病変あり' : 'リンパ節の病変あり（組織未確認）';
-        if (!x.hln) unconfirmed = 'リンパ節';
+        if (!x.hln) { unconfirmed = 'リンパ節'; uncNode = 'R1'; }
+        go('R1>R2', x.abn > 1 ? 'R2>acute' : 'R2>lym');
         return x.abn > 1 ? finish('acute', label, '異常リンパ球 >1%') : finish('lymphoma', label, '異常リンパ球 ≤1%');
       }
       reasons.push('リンパ節の病変なし');
-      if (spread.length) return finish('acute', spread.join('・') + 'の病変あり');
+      go('R1>R3');
+      if (spread.length) { go('R3>acute'); return finish('acute', spread.join('・') + 'の病変あり'); }
       reasons.push('中枢神経などの病変なし');
+      go('R3>R4');
     }
+    const ldhNode = left ? 'L1' : 'R4';
     if (high) {
       const lab = [ldhHigh === true && `LDH >${threshold}N`, caHigh === true && '補正Ca >11.0'].filter(Boolean);
       reasons.push(lab.join('・') || `LDH >${threshold}N または補正Ca >11.0`);
-      if (x.abn >= 5) return finish('acute', '異常リンパ球 ≥5%');
-      if (hist && !histConfirmed) unconfirmed = lesionSites();
+      const [abnNode, histNode, otherNode] = left ? ['L2', 'L4', 'O1'] : ['R5', 'R7', 'O3'];
+      go(`${ldhNode}>${abnNode}`);
+      if (x.abn >= 5) { go(`${abnNode}>acute`); return finish('acute', '異常リンパ球 ≥5%'); }
+      go(`${abnNode}>${histNode}`, hist ? `${histNode}>acute` : `${histNode}>${otherNode}`);
+      if (hist && !histConfirmed) { unconfirmed = lesionSites(); uncNode = histNode; }
       return finish(hist ? 'acute' : 'other', '異常リンパ球 <5%',
         histConfirmed ? '組織病変あり' : hist ? `${lesionSites()}の病変あり（組織未確認）` : 'ATL 病変なし');
     }
     reasons.push(`LDH ≤${threshold}N・補正Ca ≤11.0`);
     if (left) {
-      if (spread.length) return finish('acute', spread.join('・') + 'の病変あり');
+      go('L1>L3');
+      if (spread.length) { go('L3>acute'); return finish('acute', spread.join('・') + 'の病変あり'); }
       reasons.push('中枢神経などの病変なし');
-      if (x.abn >= 5) return finish('chronic', '異常リンパ球 ≥5%');
+      go('L3>L5');
+      if (x.abn >= 5) { go('L5>chr'); return finish('chronic', '異常リンパ球 ≥5%'); }
+      go('L5>L6', otherSites.length ? 'L6>chr' : 'L6>O2');
       return finish(otherSites.length ? 'chronic' : 'other', '異常リンパ球 <5%',
         otherSites.length ? otherSites.join('・') + 'の病変あり' : '肝・脾・皮膚・肺・リンパ節の病変なし');
     }
-    if (x.abn >= 5) return finish('smoldering', '異常リンパ球 ≥5%');
-    if (skinLungAny && !skinLungConfirmed) unconfirmed = [x.skin && '皮膚', x.lung && '肺'].filter(Boolean).join('・');
+    go('R4>R6');
+    if (x.abn >= 5) { go('R6>smo'); return finish('smoldering', '異常リンパ球 ≥5%'); }
+    go('R6>R8', skinLungAny ? 'R8>smo' : 'R8>car');
+    if (skinLungAny && !skinLungConfirmed) {
+      unconfirmed = [x.skin && '皮膚', x.lung && '肺'].filter(Boolean).join('・'); uncNode = 'R8';
+    }
     return finish(skinLungAny ? 'smoldering' : 'carrier', '異常リンパ球 <5%',
       skinLungConfirmed ? '皮膚または肺の組織病変あり' : skinLungAny ? '皮膚または肺の病変あり（組織未確認）' : '皮膚・肺の病変なし');
   }
 
   if (above !== null) return walk(above);
+  // LDH・補正Ca が未入力：両方の分岐をたどる。図では未入力の分岐（pending）から先を両方とも示す。
   const high = walk(true), low = walk(false);
+  const pending = left ? 'L1' : 'R4';
   const missing = hemeMissing(x, { ldh: 'LDH', uln: 'LDH 基準上限', ca: '補正Ca' });
   if (has(x.uln) && x.uln <= 0) missing.push('LDH 基準上限（正の値）');
   if (high.type === low.type) {
     if (high.reasons.join() === low.reasons.join()) return high;
-    return { ...high, unconfirmed: high.unconfirmed || low.unconfirmed,
+    return { ...high, unconfirmed: high.unconfirmed || low.unconfirmed, pending,
+      edges: [...new Set([...high.edges, ...low.edges])], uncNodes: [high.uncNode, low.uncNode],
       reasons: [lymphocytes, `${missing.join('・')}が未入力でも、LDH・補正Caのどちらの分岐も同じ結果`] };
   }
-  return { type: null, reasons: [], missing };
+  return { type: null, reasons: [], missing, pending, edges: high.edges.filter(e => low.edges.includes(e)) };
 }
 
 // 造血器腫瘍診療ガイドライン 2024 年版 表1 の注。Tsukasaki K, et al. J Clin Oncol 2009。
@@ -7051,6 +7090,161 @@ function atlIndolentPi(sil2r) {
   return { score: 1.51 * Math.log10(sil2r), group: sil2r <= 1000 ? '低' : sil2r <= 6000 ? '中間' : '高' };
 }
 
+// ATL 病型のフローチャート（Ishitsuka K, et al. Lancet Oncol 2014;15:e517 の図 1 をもとに作図）。
+// 節点は中心 x・上端 y・幅 w・高さ h。end は病型（終点）。矢印の名前は atlType() が記録する経路と対応する。
+const ATL_FLOW = (() => {
+  const N = {
+    start: [565, 8, 300, 28, 'HTLV-1 キャリアで ATL の発症が疑われる'],
+    alc: [565, 58, 340, 28, '末梢血の総リンパ球数（正常＋異常）≥ 4,000/μL'],
+    L1: [270, 112, 180, 40, 'LDH > 施設上限の 2 倍|または 補正Ca > 11.0'],
+    R1: [830, 112, 200, 40, '組織学的に|リンパ節に ATL 病変'],
+    L2: [110, 184, 150, 28, '異常リンパ球 ≥ 5%'],
+    L3: [380, 184, 200, 40, '中枢神経・骨・胸水・腹水・|消化管に ATL 病変'],
+    R2: [650, 184, 150, 28, '異常リンパ球 > 1%'],
+    R3: [900, 184, 200, 40, '中枢神経・骨・胸水・腹水・|消化管に ATL 病変'],
+    L4: [140, 262, 140, 40, '組織学的に|ATL 病変'],
+    L5: [410, 262, 150, 28, '異常リンパ球 ≥ 5%'],
+    R4: [940, 262, 190, 40, 'LDH > 施設上限の 1.5 倍|または 補正Ca > 11.0'],
+    L6: [455, 332, 180, 40, '肝・脾・皮膚・肺・|リンパ節に ATL 病変'],
+    R5: [860, 332, 150, 28, '異常リンパ球 ≥ 5%'],
+    R6: [1040, 332, 150, 28, '異常リンパ球 ≥ 5%'],
+    O1: [150, 420, 120, 40, 'ATL 以外の|可能性を考慮', 1],
+    chr: [340, 420, 90, 28, '慢性型', 1],
+    O2: [495, 420, 120, 40, 'ATL 以外の|可能性を考慮', 1],
+    R7: [880, 420, 130, 40, '組織学的に|ATL 病変'],
+    R8: [1070, 420, 140, 40, '組織学的に皮膚・|肺に ATL 病変'],
+    C1: [380, 490, 190, 40, 'LDH・BUN > 施設上限|または Alb < 施設下限'],
+    O3: [915, 500, 110, 40, 'ATL 以外の|可能性を考慮', 1],
+    poor: [320, 570, 130, 40, '予後不良因子を|有する慢性型', 1],
+    fav: [460, 570, 130, 40, '予後不良因子を|有しない慢性型', 1],
+    lym: [700, 570, 110, 28, 'リンパ腫型', 1],
+    smo: [980, 570, 96, 28, 'くすぶり型', 1],
+    car: [1100, 570, 116, 28, 'HTLV-1 キャリア', 1],
+    acute: [435, 640, 830, 30, '急性型', 1]
+  };
+  const nodes = Object.fromEntries(Object.entries(N).map(([id, [x, y, w, h, t, end]]) =>
+    [id, { x, y, w, h, lines: t.split('|'), end: !!end }]));
+  const B = (id, x) => [x, nodes[id].y + nodes[id].h], T = (id, x) => [x, nodes[id].y];
+  const L = id => [nodes[id].x - nodes[id].w / 2, nodes[id].y + nodes[id].h / 2];
+  const A = x => [x, nodes.acute.y];
+  // [名前, はい=true／いいえ=false, 点の並び]
+  const E = [
+    ['start>alc', true, [B('start', 565), T('alc', 565)]],
+    ['alc>L1', true, [B('alc', 480), [480, 98], [270, 98], T('L1', 270)]],
+    ['alc>R1', false, [B('alc', 650), [650, 98], [830, 98], T('R1', 830)]],
+    ['L1>L2', true, [B('L1', 200), [200, 168], [110, 168], T('L2', 110)]],
+    ['L1>L3', false, [B('L1', 330), [330, 168], [380, 168], T('L3', 380)]],
+    ['L2>acute', true, [B('L2', 45), A(45)]],
+    ['L2>L4', false, [B('L2', 140), T('L4', 140)]],
+    ['L4>acute', true, [B('L4', 80), A(80)]],
+    ['L4>O1', false, [B('L4', 170), T('O1', 170)]],
+    ['L3>acute', true, [L('L3'), [228, 204], A(228)]],
+    ['L3>L5', false, [B('L3', 410), T('L5', 410)]],
+    ['L5>chr', true, [B('L5', 345), T('chr', 345)]],
+    ['L5>L6', false, [B('L5', 440), T('L6', 440)]],
+    ['L6>chr', true, [B('L6', 378), T('chr', 378)]],
+    ['L6>O2', false, [B('L6', 510), T('O2', 510)]],
+    ['chr>C1', true, [B('chr', 340), T('C1', 340)]],
+    ['C1>poor', true, [B('C1', 320), T('poor', 320)]],
+    ['C1>fav', false, [B('C1', 455), T('fav', 455)]],
+    ['R1>R2', true, [B('R1', 780), [780, 168], [650, 168], T('R2', 650)]],
+    ['R1>R3', false, [B('R1', 880), [880, 168], [900, 168], T('R3', 900)]],
+    ['R2>acute', true, [B('R2', 600), A(600)]],
+    ['R2>lym', false, [B('R2', 690), T('lym', 690)]],
+    ['R3>acute', true, [L('R3'), [770, 204], A(770)]],
+    ['R3>R4', false, [B('R3', 930), T('R4', 930)]],
+    ['R4>R5', true, [B('R4', 890), [890, 314], [860, 314], T('R5', 860)]],
+    ['R4>R6', false, [B('R4', 1000), [1000, 314], [1040, 314], T('R6', 1040)]],
+    ['R5>acute', true, [B('R5', 800), A(800)]],
+    ['R5>R7', false, [B('R5', 880), T('R7', 880)]],
+    ['R7>acute', true, [B('R7', 830), A(830)]],
+    ['R7>O3', false, [B('R7', 920), T('O3', 920)]],
+    ['R6>smo', true, [B('R6', 985), T('smo', 985)]],
+    ['R6>R8', false, [B('R6', 1080), T('R8', 1080)]],
+    ['R8>smo', true, [B('R8', 1015), T('smo', 1015)]],
+    ['R8>car', false, [B('R8', 1110), T('car', 1110)]]
+  ];
+  return { nodes, edges: E.map(([id, yes, pts]) => ({ id, yes, pts })), w: 1165, h: 678 };
+})();
+
+// edges：たどった矢印、tags：{節点: 注記}。経路がないときは図だけを描く。
+function atlFlowSvg(edges = [], tags = {}) {
+  const { nodes, w, h } = ATL_FLOW;
+  const on = new Set(edges), any = on.size > 0;
+  const hitNodes = new Set(edges.flatMap(e => e.split('>')));
+  const outFrom = new Set(edges.map(e => e.split('>')[0]));
+  const finals = new Set([...hitNodes].filter(n => nodes[n].end && !outFrom.has(n)));
+  const acc = '#9F5E57', gray = '#9A919F';
+  const marker = (id, c) => `<marker id="${id}" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="${c === gray ? 8 : 11}" markerHeight="${c === gray ? 8 : 11}" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="${c}"/></marker>`;
+  let g = `<svg viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ATL 臨床病型のフローチャート"><defs>${marker('atf-a', gray)}${marker('atf-b', acc)}</defs>`;
+  const edgeSvg = e => {
+    const hit = on.has(e.id);
+    return `<polyline points="${e.pts.map(p => p.join(',')).join(' ')}" fill="none" stroke="${hit ? acc : gray}" stroke-width="${hit ? 3.4 : 1.4}"` +
+      `${e.yes ? '' : ` stroke-dasharray="${hit ? '7 4' : '4 3'}"`} marker-end="url(#${hit ? 'atf-b' : 'atf-a'})" opacity="${!any || hit ? 1 : 0.35}"/>`;
+  };
+  // 経路の矢印を上に重ねる
+  g += ATL_FLOW.edges.filter(e => !on.has(e.id)).map(edgeSvg).join('') + ATL_FLOW.edges.filter(e => on.has(e.id)).map(edgeSvg).join('');
+  for (const [id, n] of Object.entries(nodes)) {
+    const hit = hitNodes.has(id), fin = finals.has(id);
+    const fill = fin ? acc : n.end ? '#F8E5E1' : '#FFFFFF';
+    const stroke = hit ? acc : n.end ? '#C99A94' : '#C9BFCC';
+    const x0 = n.x - n.w / 2;
+    g += `<g opacity="${!any || hit ? 1 : 0.4}"><rect x="${x0}" y="${n.y}" width="${n.w}" height="${n.h}" rx="6" fill="${fill}" stroke="${stroke}" stroke-width="${hit ? 2.4 : 1.2}"/>`;
+    const fs = id === 'acute' ? 15 : 12.5;
+    n.lines.forEach((t, i) => {
+      const ty = n.lines.length === 1 ? n.y + n.h / 2 + fs * 0.36 : n.y + 16 + i * 15;
+      g += `<text x="${n.x}" y="${ty}" text-anchor="middle" font-size="${fs}" font-weight="${fin || n.end ? 700 : 400}" fill="${fin ? '#FFFFFF' : '#4A4458'}">${esc(t)}</text>`;
+    });
+    g += '</g>';
+  }
+  for (const [id, t] of Object.entries(tags)) {
+    const n = nodes[id];
+    if (!n || !t) continue;
+    g += `<rect x="${n.x - n.w / 2 - 3}" y="${n.y - 3}" width="${n.w + 6}" height="${n.h + 6}" rx="8" fill="none" stroke="#E0A040" stroke-width="2" stroke-dasharray="5 3"/>` +
+      `<text x="${n.x + n.w / 2}" y="${n.y - 6}" text-anchor="end" font-size="11.5" font-weight="700" fill="#A0660A" stroke="#FFFFFF" stroke-width="4" paint-order="stroke">${esc(t)}</text>`;
+  }
+  return { svg: g + '</svg>', finals: [...finals] };
+}
+
+let atlFlowLast = '', atlFlowPath = { finals: [], edges: [] };
+function drawAtlFlow(edges, tags) {
+  const { svg, finals } = atlFlowSvg(edges, tags);
+  $('at-flow-svg').innerHTML = svg;
+  atlFlowPath = { finals, edges };
+  // 結果が変わったときだけ、拡大表示で結果の病型が見える位置まで横に送る
+  const key = finals.join() + '|' + edges.join();
+  if (key !== atlFlowLast) { atlFlowLast = key; atlFlowScroll(); }
+}
+function atlFlowScroll() {
+  const wrap = $('at-flow-wrap'), svg = wrap.querySelector('svg');
+  if (!svg || wrap.classList.contains('fit') || !$('at-flow').open) return;
+  const { finals, edges } = atlFlowPath, id = finals[0];
+  let cx = ATL_FLOW.w / 2;
+  if (id === 'acute') {
+    // 急性型の帯は横に長いので、たどった矢印が帯に入る位置に送る
+    const e = ATL_FLOW.edges.find(e => e.id.endsWith('>acute') && edges.includes(e.id));
+    if (e) cx = e.pts[e.pts.length - 1][0];
+  } else if (id) cx = ATL_FLOW.nodes[id].x;
+  wrap.scrollLeft = Math.max(0, cx * svg.getBoundingClientRect().width / ATL_FLOW.w - wrap.clientWidth / 2);
+}
+// 拡大表示（横にスクロール）と全体表示を切り替える。幅の広い画面は全体表示から始める
+const ATL_FLOW_FIT_KEY = 'medical-atl-flow-fit';
+function atlFlowSetFit(fit) {
+  $('at-flow-wrap').classList.toggle('fit', fit);
+  $('at-flow-zoom').textContent = fit ? '拡大して表示' : '全体を表示';
+  try { localStorage.setItem(ATL_FLOW_FIT_KEY, fit ? '1' : '0'); } catch (e) {}
+  atlFlowScroll();
+}
+(() => {
+  let saved = null;
+  try { saved = localStorage.getItem(ATL_FLOW_FIT_KEY); } catch (e) {}
+  const fit = saved === null ? window.matchMedia('(min-width: 760px)').matches : saved === '1';
+  $('at-flow-wrap').classList.toggle('fit', fit);
+  $('at-flow-zoom').textContent = fit ? '拡大して表示' : '全体を表示';
+  $('at-flow-zoom').addEventListener('click', () => atlFlowSetFit(!$('at-flow-wrap').classList.contains('fit')));
+  $('at-flow').addEventListener('toggle', () => { if ($('at-flow').open) atlFlowScroll(); });
+})();
+
 function calcAT() {
   const x = {
     alc: num('at-alc'), abn: num('at-abn'), ldh: num('at-ldh'), uln: num('at-uln'), ca: num('at-ca'),
@@ -7058,8 +7252,14 @@ function calcAT() {
     stage: $('at-stage').value, ps: num('at-ps'), age: num('at-age'), sil2r: num('at-sil2r'),
     ...Object.fromEntries(Object.keys(ATL_SITE).map(site => [site, chk('at-' + site)]))
   };
-  const { type, reasons, missing, unconfirmed } = atlType(x);
+  const { type, reasons, missing, unconfirmed, edges = [], uncNode, uncNodes, pending } = atlType(x);
   const chronic = type === 'chronic' ? atlChronic(x) : null;
+  const flowEdges = [...edges], flowTags = {};
+  if (chronic) flowEdges.push('chr>C1', ...(chronic.state === 'poor' ? ['C1>poor'] : chronic.state === 'favorable' ? ['C1>fav'] : []));
+  for (const n of uncNodes || [uncNode]) if (n) flowTags[n] = '組織未確認';
+  if (pending) flowTags[pending] = '未入力';
+  if (chronic?.state === 'pending') flowTags.C1 = '未入力';
+  drawAtlFlow(flowEdges, flowTags);
   const acuteOrLymphoma = type === 'acute' || type === 'lymphoma';
   const aggressive = acuteOrLymphoma || chronic?.state === 'poor';
   const showPi = acuteOrLymphoma || !type, showJcog = aggressive || !type;
@@ -8891,7 +9091,7 @@ const SR_KW = {                                                   // ツール�
   fl: 'follicular lymphoma 濾胞性リンパ腫 GELF BNLI 治療適応 low tumor burden 高腫瘍量 watch and wait 経過観察',
   cl: 'chronic lymphocytic leukemia 慢性リンパ性白血病 Rai Binet iwCLL 治療適応 病期',
   hl: 'Hodgkin ホジキンリンパ腫 classical Hodgkin lymphoma GHSG EORTC NCCN IPS Hasenclever 限局期 進行期 bulky',
-  at: 'adult T-cell leukemia-lymphoma 成人T細胞白血病リンパ腫 HTLV-1 Shimoyama 下山分類 急性型 リンパ腫型 慢性型 くすぶり型 ATL-PI JCOG-PI 予後指標 sIL-2R',
+  at: 'adult T-cell leukemia-lymphoma 成人T細胞白血病リンパ腫 HTLV-1 Shimoyama 下山分類 急性型 リンパ腫型 慢性型 くすぶり型 ATL-PI JCOG-PI 予後指標 sIL-2R フローチャート',
   cm: 'chronic myeloid leukemia 慢性骨髄性白血病 ELTS Sokal Hasford EUTOS 病期 慢性期 移行期 急性転化 ELN ICC 付加的染色体異常 ACA',
   cq: 'chronic myeloid leukemia 慢性骨髄性白血病 BCR-ABL BCR::ABL1 IS 国際標準値 分子遺伝学的効果 MMR MR4 MR4.5 DMR TKI 中止 TFR 無治療寛解 ELN Optimal Warning Failure',
   md: 'myelodysplastic 骨髄異形成症候群 骨髄異形成腫瘍 IPSS IPSS-R IPSS-M 核型 染色体 遺伝子変異 TP53 SF3B1 予後',
