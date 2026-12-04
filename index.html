@@ -54,7 +54,10 @@
     padding: env(safe-area-inset-top) 0 calc(env(safe-area-inset-bottom) + 24px);
   }
   header { padding: 20px 20px 8px; }
-  header h1 { margin: 0; font-size: 28px; letter-spacing: .02em; }
+  header h1 { margin: 0; font-size: 28px; letter-spacing: .02em; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: opacity .12s; }
+  header h1:active { opacity: .55; }                               /* タイトルのタップでトップ（一覧の先頭）へ戻る */
+  body.sorting header h1 { cursor: default; }
+  body.sorting header h1:active { opacity: 1; }
   header h1 span { color: var(--mm-d); }
   header h1 em { display: block; font-style: normal; font-size: 14px; font-weight: 600; color: var(--sub); margin-top: -2px; letter-spacing: .03em; }
   header h1 small { display: block; font-size: 11px; font-weight: 500; color: var(--sub); opacity: .75; margin-top: 3px; line-height: 1.45; letter-spacing: .03em; white-space: nowrap; font-variant-numeric: tabular-nums; }
@@ -513,7 +516,14 @@
   body.tiles:not(.focus) .card .chev,
   body.tiles:not(.focus) .card .body { display: none; }
   body.tiles.focus .card:not(.focused) { display: none; }
-  body.tiles.focus .card .chev { display: none; }                  /* タイルから開いたときは開閉の矢印を出さない（一覧に戻る・スワイプで閉じる） */
+  body.tiles.focus .card .chev { display: none; }                  /* タイルから開いたときは開閉の矢印の代わりに ✕（一覧に戻る）を出す */
+  /* 1枚表示の ✕（見出しの右端。リスト表示の ▼ の位置）。2026-12-04 本人の指示で、見出しのタップで閉じる動きと「← 一覧に戻る」の帯から置き換えた */
+  .fclose { all: unset; display: none; position: absolute; right: 12px; top: 46px; transform: translateY(-50%); width: 38px; height: 38px; border-radius: 50%;
+            background: #F4F0F6; color: var(--sub); place-items: center; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .fclose svg { width: 16px; height: 16px; }
+  .fclose:active { background: var(--line); }
+  body.tiles.focus:not(.sorting) .card.focused > .fclose { display: grid; }
+  body.tiles.focus .card > button.head { padding-right: 60px; cursor: default; }
   /* 並べ替え・ドラッグ */
   body.tiles.sorting .mv { display: none; }
   body.tiles.sorting .card > button.head { padding-right: 2px; }
@@ -525,10 +535,6 @@
   body.dragging, body.dragging * { -webkit-user-select: none; user-select: none; cursor: grabbing; }
   #sorthint { display: none; margin: 4px 20px 0; font-size: 12px; color: var(--sub); }
   body.sorting #sorthint { display: block; }
-  .backbar { all: unset; display: none; margin: 6px 14px 0; padding: 9px 16px; border-radius: 999px; background: #fff; font-size: 14px; color: var(--ink);
-             box-shadow: 0 1px 6px rgba(120, 100, 140, .12); cursor: pointer; }
-  body.tiles.focus .backbar { display: inline-block; }
-  .backbar small { font-size: 11px; color: var(--sub); margin-left: 2px; }
   /* 右スワイプで閉じるときの印と、使い方の案内 */
   #swpeek { position: fixed; left: 10px; top: 50%; transform: translateY(-50%); z-index: 40; padding: 8px 13px; border-radius: 999px;
             background: #fff; color: var(--sub); font-size: 13px; font-weight: 600; box-shadow: 0 2px 10px rgba(120, 100, 140, .2);
@@ -544,7 +550,7 @@
 <body>
 <header>
   <div class="hrow">
-    <h1>Medi<span>Cal</span><em>for Hematologist</em><small id="build">ver 2.29<br>最終更新 2026-12-04 19:08</small></h1>
+    <h1 id="apptitle" title="トップへ戻る">Medi<span>Cal</span><em>for Hematologist</em><small id="build">ver 2.30<br>最終更新 2026-12-04 19:41</small></h1>
     <div class="hright">
       <div class="icons">
         <button class="icbtn" id="casebtn" type="button" aria-label="症例リスト">
@@ -602,7 +608,6 @@
   <p id="sorthint">ツールやカテゴリの見出しを長押しして、そのままドラッグで移動できます（見出しとリスト表示のツールは ▲▼ でも移動可）</p>
   <div id="sortbtns"><button class="reset" id="sortreset" type="button">初期の並び順に戻す</button><button class="reset" id="sortfreq" type="button">使用頻度順に並べる</button><button class="reset" id="sortcat" type="button">カテゴリの区切りを外す</button></div>
 </header>
-<button type="button" class="backbar" id="backbtn">← 一覧に戻る<small>（右へスワイプでも戻れます）</small></button>
 
 <main>
 
@@ -1481,7 +1486,7 @@
       <div class="res full txt" id="r-at-jcog"></div>
       <div class="res full txt" id="r-at-iatl"></div>
     </div>
-    <p class="note">病型は Ishitsuka K, et al. Lancet Oncol 2014;15:e517 のフローチャート（下山分類〔Shimoyama M. Br J Haematol 1991〕にもとづく）で判定する。抗 HTLV-1 抗体陽性（HTLV-1 キャリア）で ATL の発症が疑われるときに使う。チェックのない病変は「なし」として判定する。組織で確認したリンパ節・皮膚・肺は、病変のある部位にも含める。図で組織学的な確認が条件の分岐（総リンパ球 &lt;4,000 のリンパ節、異常リンパ球 &lt;5% のときの病変）は、組織で確認していない「ATL 病変のある部位」でも判定し、その場合は「組織未確認」と表示する（生検で確認する）。<br>慢性型の予後不良因子は BUN・LDH の上昇または Alb の低下（造血器腫瘍診療ガイドライン 2024 年版 表1 の注、Tsukasaki K, et al. J Clin Oncol 2009）。BUN・Alb の基準値の初期値は JCCLS 共用基準範囲。施設の基準値に置き換える。<br>皮膚に腫瘤を作る原発性皮膚腫瘤型（PCT-ATL）は下山分類でくすぶり型に入りうるが、改訂国際コンセンサス（Cook, J Clin Oncol 2019）は経過観察の対象にせず積極的治療を検討するとしている。<br>簡易 ATL-PI は III〜IV 期を2点、PS 2〜4・年齢 &gt;70・Alb &lt;3.5・sIL-2R &gt;20,000 を各1点（Katsuya H, et al. J Clin Oncol 2012;30:1635）。JCOG-PI は補正Ca ≥11.0 または PS 2〜4 で高リスク（Fukushima T, et al. Br J Haematol 2014;166:739）。iATL-PI は 1.51×log₁₀(sIL-2R)。sIL-2R ≤1,000、&gt;1,000〜6,000、&gt;6,000 で3群（Katsuya H, et al. Blood 2017;130:39）。計算結果は目安。</p>
+    <p class="note">病型は Ishitsuka K, et al. Lancet Oncol 2014;15:e517 のフローチャート（下山分類〔Shimoyama M. Br J Haematol 1991〕にもとづく）で判定する（補正Ca ≥11.0 で高値。総リンパ球 &lt;4,000 の枝では肝臓・脾臓の病変も急性型の条件）。抗 HTLV-1 抗体陽性（HTLV-1 キャリア）で ATL の発症が疑われるときに使う。チェックのない病変は「なし」として判定する。組織で確認したリンパ節・皮膚・肺は、病変のある部位にも含める。図で組織学的な確認が条件の分岐（総リンパ球 &lt;4,000 のリンパ節、異常リンパ球 &lt;5% のときの病変）は、組織で確認していない「ATL 病変のある部位」でも判定し、その場合は「組織未確認」と表示する（生検で確認する）。<br>慢性型の予後不良因子は BUN・LDH の上昇または Alb の低下（造血器腫瘍診療ガイドライン 2024 年版 表1 の注、Tsukasaki K, et al. J Clin Oncol 2009）。BUN・Alb の基準値の初期値は JCCLS 共用基準範囲。施設の基準値に置き換える。<br>皮膚に腫瘤を作る原発性皮膚腫瘤型（PCT-ATL）は下山分類でくすぶり型に入りうるが、改訂国際コンセンサス（Cook, J Clin Oncol 2019）は経過観察の対象にせず積極的治療を検討するとしている。<br>簡易 ATL-PI は III〜IV 期を2点、PS 2〜4・年齢 &gt;70・Alb &lt;3.5・sIL-2R &gt;20,000 を各1点（Katsuya H, et al. J Clin Oncol 2012;30:1635）。JCOG-PI は補正Ca ≥11.0 または PS 2〜4 で高リスク（Fukushima T, et al. Br J Haematol 2014;166:739）。iATL-PI は 1.51×log₁₀(sIL-2R)。sIL-2R ≤1,000、&gt;1,000〜6,000、&gt;6,000 で3群（Katsuya H, et al. Blood 2017;130:39）。計算結果は目安。</p>
   </div>
 </section>
 
@@ -2927,7 +2932,8 @@
 
     <h4>表示の切り替え</h4>
     <ul>
-      <li>並べ替えボタン（上下の矢印）の左のタイルのボタンで、ツールをアイコンだけの一覧（1行に4個）に切り替えます。アイコンをタップするとそのツールだけが開き、「← 一覧に戻る」かツールの見出し、または<b>画面の左半分から右へのスワイプ</b>で一覧に戻ります（薬剤投与量の左右スライドなど、横に動かせる部分の上ではそちらが優先。左端からならどこでも戻れます）。リスト表示でも、開いているツールの上で同じようにスワイプするとそのツールが閉じます。もう一度押すと元のリスト表示に戻ります。アプリを開いたときはアイコン表示から始まります。</li>
+      <li>画面上の<b>タイトル「MediCal」をタップ</b>すると、ツールを1枚で開いているときは一覧に戻り、ページの先頭までスクロールします（一覧を見ているときは先頭へ戻るだけ）。</li>
+      <li>並べ替えボタン（上下の矢印）の左のタイルのボタンで、ツールをアイコンだけの一覧（1行に4個）に切り替えます。アイコンをタップするとそのツールだけが開き、見出しの右端の<b>✕</b>か、<b>画面の左半分から右へのスワイプ</b>、タイトル「MediCal」のタップで一覧に戻ります（薬剤投与量の左右スライドなど、横に動かせる部分の上ではそちらが優先。左端からならどこでも戻れます）。リスト表示でも、開いているツールの上で同じようにスワイプするとそのツールが閉じます。もう一度押すと元のリスト表示に戻ります。アプリを開いたときはアイコン表示から始まります。</li>
     </ul>
 
     <h4>並べ替え</h4>
@@ -7008,7 +7014,8 @@ function atlType(x) {
 
   const left = x.alc >= 4000;
   const lymphocytes = left ? '総リンパ球 ≥4,000' : '総リンパ球 <4,000';
-  const spread = ['cns', 'bone', 'eff', 'asc', 'gi'].filter(site => x[site]).map(site => ATL_SITE[site]);
+  // 中枢神経などの病変の判定。原本の図では、総リンパ球 <4,000 の枝（右）だけ肝臓・脾臓も含む（左は肝・脾を慢性型の判定で使う）
+  const spread = (left ? ['cns', 'bone', 'eff', 'asc', 'gi'] : ['cns', 'bone', 'eff', 'asc', 'gi', 'liver', 'spl']).filter(site => x[site]).map(site => ATL_SITE[site]);
   const otherSites = ['liver', 'spl', 'skin', 'lung', 'ln']
     .filter(site => x[site] || x['h' + site]).map(site => ATL_SITE[site]);
   // 組織で確認した病変がなくても「ATL 病変のある部位」で判定し、組織未確認の部位で決まったときは unconfirmed に記録する。
@@ -7020,7 +7027,7 @@ function atlType(x) {
   const skinLungConfirmed = x.hskin || x.hlung, skinLungAny = skinLungConfirmed || x.skin || x.lung;
   const threshold = left ? 2 : 1.5;
   const ldhHigh = has(x.ldh) && x.uln > 0 ? x.ldh > threshold * x.uln : null;
-  const caHigh = has(x.ca) ? x.ca > 11 : null;
+  const caHigh = has(x.ca) ? x.ca >= 11 : null;   // 原本の図は「corrected serum Ca ≥11·0 mg/dL」
   const above = ldhHigh === true || caHigh === true ? true : ldhHigh === false && caHigh === false ? false : null;
 
   // 経路は図（ATL_FLOW）の矢印の名前で記録する。uncNode は組織未確認の病変で判定した分岐。
@@ -7040,13 +7047,13 @@ function atlType(x) {
       reasons.push('リンパ節の病変なし');
       go('R1>R3');
       if (spread.length) { go('R3>acute'); return finish('acute', spread.join('・') + 'の病変あり'); }
-      reasons.push('中枢神経などの病変なし');
+      reasons.push('中枢神経・肝・脾などの病変なし');
       go('R3>R4');
     }
     const ldhNode = left ? 'L1' : 'R4';
     if (high) {
-      const lab = [ldhHigh === true && `LDH >${threshold}N`, caHigh === true && '補正Ca >11.0'].filter(Boolean);
-      reasons.push(lab.join('・') || `LDH >${threshold}N または補正Ca >11.0`);
+      const lab = [ldhHigh === true && `LDH >${threshold}N`, caHigh === true && '補正Ca ≥11.0'].filter(Boolean);
+      reasons.push(lab.join('・') || `LDH >${threshold}N または補正Ca ≥11.0`);
       const [abnNode, histNode, otherNode] = left ? ['L2', 'L4', 'O1'] : ['R5', 'R7', 'O3'];
       go(`${ldhNode}>${abnNode}`);
       if (x.abn >= 5) { go(`${abnNode}>acute`); return finish('acute', '異常リンパ球 ≥5%'); }
@@ -7055,7 +7062,7 @@ function atlType(x) {
       return finish(hist ? 'acute' : 'other', '異常リンパ球 <5%',
         histConfirmed ? '組織病変あり' : hist ? `${lesionSites()}の病変あり（組織未確認）` : 'ATL 病変なし');
     }
-    reasons.push(`LDH ≤${threshold}N・補正Ca ≤11.0`);
+    reasons.push(`LDH ≤${threshold}N・補正Ca <11.0`);
     if (left) {
       go('L1>L3');
       if (spread.length) { go('L3>acute'); return finish('acute', spread.join('・') + 'の病変あり'); }
@@ -7125,15 +7132,15 @@ const ATL_FLOW = (() => {
   const N = {
     start: [565, 8, 300, 28, 'HTLV-1 キャリアで ATL の発症が疑われる'],
     alc: [565, 58, 340, 28, '末梢血の総リンパ球数（正常＋異常）≥ 4,000/μL'],
-    L1: [270, 112, 180, 40, 'LDH > 施設上限の 2 倍|または 補正Ca > 11.0'],
+    L1: [270, 112, 180, 40, 'LDH > 施設上限の 2 倍|または 補正Ca ≥ 11.0'],
     R1: [830, 112, 200, 40, '組織学的に|リンパ節に ATL 病変'],
     L2: [110, 184, 150, 28, '異常リンパ球 ≥ 5%'],
     L3: [380, 184, 200, 40, '中枢神経・骨・胸水・腹水・|消化管に ATL 病変'],
     R2: [650, 184, 150, 28, '異常リンパ球 > 1%'],
-    R3: [900, 184, 200, 40, '中枢神経・骨・胸水・腹水・|消化管に ATL 病変'],
+    R3: [900, 184, 230, 40, '中枢神経・骨・胸水・腹水・|消化管・肝臓・脾臓に ATL 病変'],
     L4: [140, 262, 140, 40, '組織学的に|ATL 病変'],
     L5: [410, 262, 150, 28, '異常リンパ球 ≥ 5%'],
-    R4: [940, 262, 190, 40, 'LDH > 施設上限の 1.5 倍|または 補正Ca > 11.0'],
+    R4: [940, 262, 190, 40, 'LDH > 施設上限の 1.5 倍|または 補正Ca ≥ 11.0'],
     L6: [455, 332, 180, 40, '肝・脾・皮膚・肺・|リンパ節に ATL 病変'],
     R5: [860, 332, 150, 28, '異常リンパ球 ≥ 5%'],
     R6: [1040, 332, 150, 28, '異常リンパ球 ≥ 5%'],
@@ -7303,7 +7310,6 @@ function calcAT() {
     const notes = [[...reasons, ATL_TYPES[type]].join(' → '), aggressive && 'aggressive ATL',
       unconfirmed && `ただし ${unconfirmed} の ATL 病変は組織学的に未確認（図では組織学的な確認が条件）。生検で確認を`];
     if (type === 'smoldering') {
-      if (x.liver || x.spl || x.ln) notes.push('下山分類の表ではくすぶり型に肝・脾・リンパ節の病変はない。所見を確認');
       if (x.skin || x.hskin) notes.push(ATL_PCT_NOTE);
     }
     box('r-at-type', '病型の判定', ATL_TYPES[type] + (unconfirmed ? ' <small>（組織未確認）</small>' : ''),
@@ -8406,8 +8412,8 @@ document.addEventListener('change', calcAll);
 document.querySelectorAll('.card > .head').forEach(h => h.addEventListener('click', () => {
   if (document.body.classList.contains('sorting') || dragJustEnded) return;
   const card = h.parentElement;
-  if (document.body.classList.contains('tiles')) {                 // アイコン表示：タップしたツールだけを開く／見出しで一覧に戻る
-    if (document.body.classList.contains('focus')) leaveFocus(); else { enterFocus(card); srRecent(card.id); }
+  if (document.body.classList.contains('tiles')) {                 // アイコン表示：タップしたツールだけを開く（1枚表示の見出しのタップでは何もしない。閉じるのは ✕・スワイプ・タイトル）
+    if (!document.body.classList.contains('focus')) { enterFocus(card); srRecent(card.id); }
     return;
   }
   card.classList.toggle('open');
@@ -8989,12 +8995,21 @@ function enterFocus(card) {
   window.scrollTo({ top: 0 });
   swHint(card, 'focus');
 }
-function leaveFocus() {
+function leaveFocus(toTop) {
   if (!document.body.classList.contains('focus')) return;
   const c = document.querySelector('main > .card.focused');
   document.body.classList.remove('focus');
-  if (c) { c.classList.remove('focused', 'open'); setTimeout(() => c.scrollIntoView({ block: 'center' }), 30); }
+  if (c) { c.classList.remove('focused', 'open'); if (toTop !== true) setTimeout(() => c.scrollIntoView({ block: 'center' }), 30); }
 }
+// タイトル「MediCal」のタップ：1枚表示なら一覧に戻り、ページの先頭へスクロールする（2026-12-04 要望・報告から。案1を本人が採用）。
+// 開いているパネルやリスト表示で開いたツールはそのまま。並べ替え中は何もしない
+function goTop() {
+  if (document.body.classList.contains('sorting')) return;
+  const wasFocus = document.body.classList.contains('focus');
+  leaveFocus(true);
+  window.scrollTo({ top: 0, behavior: wasFocus ? 'auto' : 'smooth' });
+}
+$('apptitle').addEventListener('click', goTop);
 function setView(grid) {
   leaveFocus();
   document.body.classList.toggle('tiles', grid);
@@ -9002,7 +9017,14 @@ function setView(grid) {
   $('viewbtn').setAttribute('aria-label', grid ? 'リスト表示に切り替え' : 'アイコン表示に切り替え');
 }
 $('viewbtn').addEventListener('click', () => setView(!document.body.classList.contains('tiles')));
-$('backbtn').addEventListener('click', leaveFocus);
+// 1枚表示の ✕：各ツールの見出しの右端に置く（見出しは button なので中に入れず、カードの直下に絶対配置）
+document.querySelectorAll('main > .card').forEach(c => {
+  const b = document.createElement('button');
+  b.type = 'button'; b.className = 'fclose'; b.setAttribute('aria-label', '一覧に戻る');
+  b.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+  b.addEventListener('click', () => leaveFocus());
+  c.querySelector(':scope > .head').after(b);
+});
 
 /* ---------- 右スワイプで閉じる（1枚表示：一覧に戻る／リスト表示：そのツールを閉じる） ---------- */
 // 画面の左半分（SWIPE.zone）で始めた右向きの移動を拾う。ただし横にスクロールできる部分（薬剤投与量の左右スライド・横に長い表）や
